@@ -1,4 +1,4 @@
-# wiso-steuer-mcp
+# wiso-steuer-web-mcp
 
 Cross-platform **MCP server, CLI & reusable agent skill** over **WISO Steuer Web** (`steuer-web.de`)'s REST API for structured receipt preparation and draft tax return entry.
 
@@ -41,8 +41,8 @@ Cross-platform **MCP server, CLI & reusable agent skill** over **WISO Steuer Web
 - Ein **Buhl-Konto / WISO Steuer Web**-Zugang (für das kostenlose anonyme `Musterfall`-Testing ist kein Login erforderlich)
 
 ```bash
-git clone https://github.com/patrickwerz/wiso-steuer-mcp.git
-cd wiso-steuer-mcp
+git clone https://github.com/patrickwerz/wiso-steuer-web-mcp.git
+cd wiso-steuer-web-mcp
 
 # Abhängigkeiten (inkl. Playwright für Buhl-SSO-Login & Pytest) installieren
 uv sync --extra auth --extra dev
@@ -82,7 +82,7 @@ uv run pytest
       "args": [
         "run",
         "--directory",
-        "/ABSOLUTER/PFAD/ZU/wiso-steuer-mcp",
+        "/ABSOLUTER/PFAD/ZU/wiso-steuer-web-mcp",
         "wiso-steuer-mcp"
       ]
     }
