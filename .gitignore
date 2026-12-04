@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+.DS_Store
+
+# Session state, browser profile, secrets, and env files
+.session/
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Never commit personal tax documents or staging data!
+*.steuer*
+*.pdf
+*.har
+*.csv
+*staging*.json
+*belege*/
+*lohnsteuer*/
+*kontoausz*/

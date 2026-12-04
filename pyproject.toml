@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wiso-steuer-mcp"
+version = "0.1.0"
+description = "Unofficial draft-only MCP server, CLI, and agent skill over WISO Steuer Web's REST API (no ELSTER/ABA submission)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27",
+    "typer>=0.12",
+    "mcp>=2.0.0",
+]
+
+[project.optional-dependencies]
+auth = ["playwright>=1.44"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+wiso-steuer = "wiso_steuer_mcp.cli:app"
+wiso-steuer-mcp = "wiso_steuer_mcp.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wiso_steuer_mcp"]
