@@ -107,6 +107,8 @@ ln -s "$(pwd)/skill/wiso-steuer-assistant" ~/.agents/skills/wiso-steuer-assistan
 ```bash
 # Sichere Exploration gegen einen anonymen Musterfall (ohne Login)
 uv run wiso-steuer sample start --sample-type SINGLE
+uv run wiso-steuer search "Handwerker" --type DIALOG
+uv run wiso-steuer search-keywords "Abfind"
 uv run wiso-steuer nav
 uv run wiso-steuer nav --dialog-path AA
 uv run wiso-steuer dialog 'AA[M]\AA0001'
@@ -135,7 +137,7 @@ uv run wiso-steuer declarations save --close
 
 ## Verfügbare MCP-Tools
 
-Alle 34 MCP-Tools spiegeln sich auch in der CLI (`uv run wiso-steuer ...`) wider. Verbindliche ELSTER-/ABA- oder Formularabgabe-Endpunkte sind absichtlich **nicht** enthalten.
+Alle 36 MCP-Tools spiegeln sich auch in der CLI (`uv run wiso-steuer ...`) wider. Verbindliche ELSTER-/ABA- oder Formularabgabe-Endpunkte sind absichtlich **nicht** enthalten.
 
 ### Auth & Session
 
@@ -162,6 +164,8 @@ Alle 34 MCP-Tools spiegeln sich auch in der CLI (`uv run wiso-steuer ...`) wider
 | Tool | Typ | Beschreibung |
 | :--- | :--- | :--- |
 | `get_navigation(dialog_path?)` | Read | Liest den Formular-Navigationsbaum (ohne Parameter: Wurzeln; mit z. B. `'AA'` den Teilbaum) |
+| `search_wiso(term, search_types?, include_legal?, max_per_group?, include_info?)` | Read | Durchsucht die WISO-Suche nach Eingabemasken (`DIALOG`), erfassten Werten (`CONTENT` inkl. `control_name`), Hilfe, Musterschreiben & Videos |
+| `get_search_keywords(term)` | Read | Liefert offizielle WISO-Suchvorschläge / Schlagwörter zur Autovervollständigung |
 | `get_dialog(dialog_path, include_display_only?)` | Read | Liest alle Felder, deutschen Labels, Werte, `ComboBox`-Optionen und Plausis eines Dialogs |
 | `get_tax_value(tax_value_type?)` | Read | Liest die live berechnete Erstattung / Nachzahlung (`END_BETRAG`, `GEMERKTER_ENDBETRAG`, `BESCHEIDBETRAG`) |
 | `validate_declaration(validation_mode?)` | Read | Führt die Backend-Plausibilitäts- und ELSTER-Vorprüfung aus (`CHECK_AND_OPTIMIZE`, `FILING_ELSTER`, …) |

@@ -243,3 +243,123 @@ def test_extract_nested_text_block_and_parse_check_and_optimize() -> None:
     assert "Innerer Hinweis." in warn["message"]
     assert "{'sections'" not in warn["message"]
     assert res["deep_link_options"][0]["dialog_path"] == "FA[M]\\CL"
+
+
+def test_parse_search_results() -> None:
+    raw = [
+        {
+            "type": "DIALOG",
+            "entries": [
+                {
+                    "title": "Handwerker, Hilfen und Dienstleistungen ",
+                    "target": None,
+                    "breadcrumb": ["Allgemeine Ausgaben"],
+                    "editingState": "ES_DEFAULT",
+                    "info": "Nur Arbeitskosten absetzen.",
+                    "entries": [
+                        {
+                            "title": "Sonnenweg 33",
+                            "target": "SA[M]\\SA0055\\SA0055A{1@4}",
+                            "editingState": "ES_FILLED",
+                        },
+                        {
+                            "title": "Handwerker, Hilfen und Dienstleistungen ",
+                            "target": "SA[M]\\SA0055",
+                            "editingState": "ES_FILLED",
+                        },
+                    ],
+                },
+                {
+                    "title": "Private Veräußerungen",
+                    "target": "SO[M]\\SPE0000",
+                    "breadcrumb": ["Andere Einnahmen"],
+                    "editingState": "ES_DEFAULT",
+                },
+            ],
+        },
+        {
+            "type": "CONTENT",
+            "entries": [
+                {
+                    "title": "Max",
+                    "target": "AA[M]\\AA0001#aa1_Name",
+                    "breadcrumb": ["Persönliches"],
+                    "editingState": "ES_FILLED",
+                    "textBlock": {"headline": "Persönliche Daten"},
+                }
+            ],
+        },
+        {
+            "type": "HELP_ALL_ST",
+            "helpURL": "https://www.steuer-web.de/hilfe/allgemein/2026/",
+            "entries": [
+                {
+                    "title": "PV Handwerker",
+                    "target": "tricks/trick_pv.html",
+                    "breadcrumb": ["Tipps und Tricks"],
+                }
+            ],
+        },
+        {
+            "type": "TEMPLATES",
+            "templatesURL": "https://www.steuer-web.de/hilfe/musterschreiben/",
+            "entries": [],
+        },
+        {
+            "type": "VIDEO",
+            "videoURL": "https://www.steuer-web.de/hilfe/videos/2026/",
+            "entries": [
+                {
+                    "title": "Steuerbonus",
+                    "target": "35300",
+                    "videoId": 35300,
+                    "youTubeId": "abc123",
+                }
+            ],
+        },
+    ]
+
+    parsed = parser.parse_search_results(raw, max_per_group=1, include_info=False)
+    assert parsed["total_count"] == 5
+    assert parsed["counts"] == {
+        "DIALOG": 2,
+        "CONTENT": 1,
+        "HELP_ALL_ST": 1,
+        "TEMPLATES": 0,
+        "VIDEO": 1,
+    }
+    assert [g["type"] for g in parsed["groups"]] == [
+        "DIALOG",
+        "CONTENT",
+        "HELP_ALL_ST",
+        "VIDEO",
+    ]
+
+    dlg_group = parsed["groups"][0]
+    assert dlg_group["label"] == "Eingabemasken"
+    assert dlg_group["total"] == 2
+    assert dlg_group["truncated"] is True
+    assert len(dlg_group["entries"]) == 1
+    parent = dlg_group["entries"][0]
+    assert parent["dialog_path"] is None
+    assert "info" not in parent
+    assert len(parent["entries"]) == 2
+    assert parent["entries"][0]["dialog_path"] == "SA[M]\\SA0055\\SA0055A{1@4}"
+
+    content_entry = parsed["groups"][1]["entries"][0]
+    assert content_entry["dialog_path"] == "AA[M]\\AA0001"
+    assert content_entry["control_name"] == "aa1_Name"
+
+    help_entry = parsed["groups"][2]["entries"][0]
+    assert help_entry["url"] == "https://www.steuer-web.de/hilfe/allgemein/2026/tricks/trick_pv.html"
+
+    video_entry = parsed["groups"][3]["entries"][0]
+    assert video_entry["url"] == "https://www.steuer-web.de/hilfe/videos/2026/video/35300"
+    assert video_entry["video_id"] == 35300
+    assert video_entry["youtube_id"] == "abc123"
+
+    with_info = parser.parse_search_results(raw, max_per_group=None, include_info=True)
+    assert len(with_info["groups"][0]["entries"]) == 2
+    assert with_info["groups"][0]["truncated"] is False
+    assert with_info["groups"][0]["entries"][0]["info"] == "Nur Arbeitskosten absetzen."
+    assert with_info["groups"][1]["entries"][0]["info"] == "Persönliche Daten"

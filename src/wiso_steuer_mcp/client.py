@@ -72,6 +72,44 @@ SP_SESSION_REQUIRED_PREFIXES = (
 )
 AUTH_REQUIRED_PREFIXES = ("/customer",)
 
+SEARCH_TYPES_EDITOR_DEFAULT: tuple[str, ...] = (
+    "DIALOG",
+    "CONTENT",
+    "VIDEO",
+    "TEMPLATES",
+    "HELP_ALL_ST",
+)
+SEARCH_TYPES_EDITOR_ADDITIONAL: tuple[str, ...] = (
+    "HELP_GES",
+    "HELP_URT",
+    "HELP_BFH",
+    "HELP_VERW",
+)
+SEARCH_TYPES_MANAGEMENT: tuple[str, ...] = (
+    "HELP_ALL_ST",
+    "VIDEO",
+    "TEMPLATES",
+)
+VALID_SEARCH_TYPES: frozenset[str] = frozenset(
+    {
+        "DIALOG",
+        "CONTENT",
+        "VIDEO",
+        "TEMPLATES",
+        "HELP_GST",
+        "HELP_EST",
+        "HELP_UST",
+        "HELP_ALL_ST",
+        "HELP_GES",
+        "HELP_URT",
+        "HELP_BFH",
+        "HELP_TEST",
+        "HELP_ALL_LAW",
+        "HELP_VERW",
+        "ALL",
+    }
+)
+
 
 def product_year_for_type(tax_type: str, tax_year: int) -> int:
     """Return the WISO product year backing ``(tax_type, tax_year)``."""
@@ -1082,6 +1120,65 @@ class WisoClient:
 
     def get_personal_data(self) -> Any:
         return self._request("GET", "/editor", "getPersonalData")
+
+    # ------------------------------------------------------------------
+    # Search (/search)
+    # ------------------------------------------------------------------
+
+    def get_search_keywords(self, term: str) -> list[str]:
+        """Return official WISO search keyword suggestions for ``term``."""
+        cleaned = term.strip()
+        if not cleaned:
+            return []
+        res = self._request(
+            "GET",
+            "/search",
+            "getSearchKeywords",
+            params={"term": cleaned},
+            requires_auth=False,
+            requires_sp_session=False,
+        )
+        return [str(x) for x in res] if isinstance(res, list) else []
+
+    def search(
+        self,
+        term: str,
+        *,
+        search_types: Optional[list[str] | tuple[str, ...]] = None,
+        include_legal: bool = False,
+    ) -> list[dict[str, Any]]:
+        """Search WISO Steuer Web dialogs, entered data, help articles, templates, and videos."""
+        cleaned = term.strip()
+        if not cleaned:
+            return []
+
+        if search_types is None:
+            if self.mode == "editor" or self.rest_state.has_editor_session:
+                types = list(SEARCH_TYPES_EDITOR_DEFAULT)
+            else:
+                types = list(SEARCH_TYPES_MANAGEMENT)
+            if include_legal:
+                types.extend(t for t in SEARCH_TYPES_EDITOR_ADDITIONAL if t not in types)
+        else:
+            types = [t.strip().upper() for t in search_types if t and t.strip()]
+            if not types:
+                raise WisoError("search_types must contain at least one valid search type.")
+            invalid = [t for t in types if t not in VALID_SEARCH_TYPES]
+            if invalid:
+                raise WisoError(
+                    f"Unsupported search type(s): {', '.join(invalid)}. "
+                    f"Valid types: {', '.join(sorted(VALID_SEARCH_TYPES))}"
+                )
+
+        res = self._request(
+            "GET",
+            "/search",
+            "search",
+            params={"term": cleaned, "type": types},
+            requires_auth=False,
+            requires_sp_session=False,
+        )
+        return res if isinstance(res, list) else []
 
     # ------------------------------------------------------------------
     # Draft Preview (NO SUBMISSION)

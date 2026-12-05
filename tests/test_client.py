@@ -15,6 +15,9 @@ from wiso_steuer_mcp.client import (
     MANAGEMENT_APP_ID,
     PasswordRequiredError,
     RestState,
+    SEARCH_TYPES_EDITOR_ADDITIONAL,
+    SEARCH_TYPES_EDITOR_DEFAULT,
+    SEARCH_TYPES_MANAGEMENT,
     SessionConflictError,
     WisoClient,
     WisoError,
@@ -437,3 +440,65 @@ def test_app_secret_discovery_failure_raises() -> None:
     ) as client:
         with pytest.raises(WisoError, match="Could not discover WISO management appSecret"):
             client.get_tax_years()
+
+
+def test_search_and_keywords() -> None:
+    calls: list[tuple[str, list[tuple[str, str]]]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/config.json":
+            return httpx.Response(200, json=SAMPLE_CONFIG)
+        if request.url.path == "/version.json":
+            return httpx.Response(200, json={"version": "34.1.0"})
+        if request.url.path == "/web2026/version.json":
+            return httpx.Response(200, json={"version": "33.10.2"})
+        calls.append((request.url.path, list(request.url.params.multi_items())))
+        if request.url.path.endswith("/search/getSearchKeywords"):
+            return httpx.Response(200, json=["Handwerker", "Handwerkerleistungen"])
+        if request.url.path.endswith("/search/search"):
+            return httpx.Response(200, json=[{"type": "DIALOG", "entries": []}])
+        return httpx.Response(404)
+
+    with WisoClient(
+        mode="editor",
+        product_year=2026,
+        rest_state=RestState(session_id="s1"),
+        app_secrets_cache={"management": "m", "editor:2026": "e"},
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        assert client.search("   ") == []
+        assert client.get_search_keywords("   ") == []
+        assert calls == []
+
+        kw = client.get_search_keywords(" Handwerk ")
+        assert kw == ["Handwerker", "Handwerkerleistungen"]
+        assert calls[-1][0] == "/cluster/33100/rest/search/getSearchKeywords"
+        assert ("term", "Handwerk") in calls[-1][1]
+
+        res = client.search("Handwerker")
+        assert res == [{"type": "DIALOG", "entries": []}]
+        types_sent = [v for k, v in calls[-1][1] if k == "type"]
+        assert types_sent == list(SEARCH_TYPES_EDITOR_DEFAULT)
+
+        client.search("Handwerker", include_legal=True)
+        types_legal = [v for k, v in calls[-1][1] if k == "type"]
+        assert types_legal == list(SEARCH_TYPES_EDITOR_DEFAULT + SEARCH_TYPES_EDITOR_ADDITIONAL)
+
+        client.search("Handwerker", search_types=[" dialog ", "CONTENT"])
+        types_custom = [v for k, v in calls[-1][1] if k == "type"]
+        assert types_custom == ["DIALOG", "CONTENT"]
+
+        with pytest.raises(WisoError, match="Unsupported search type"):
+            client.search("Handwerker", search_types=["INVALID_TYPE"])
+        with pytest.raises(WisoError, match="at least one valid search type"):
+            client.search("Handwerker", search_types=["   "])
+
+    with WisoClient(
+        mode="management",
+        product_year=2026,
+        app_secrets_cache={"management": "m"},
+        transport=httpx.MockTransport(handler),
+    ) as mgmt_client:
+        mgmt_client.search("Einspruch")
+        types_mgmt = [v for k, v in calls[-1][1] if k == "type"]
+        assert types_mgmt == list(SEARCH_TYPES_MANAGEMENT)

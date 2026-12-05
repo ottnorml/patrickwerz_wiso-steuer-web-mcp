@@ -28,7 +28,8 @@ mcp = MCPServer(
     "wiso-steuer",
     instructions=(
         "Draft-only MCP server over WISO Steuer Web's REST API. "
-        "Always inspect a dialog with `get_dialog` first. Both `update_field` and "
+        "Use `search_wiso` to quickly locate form dialogs (`DIALOG`) or already-entered values (`CONTENT`), "
+        "and always inspect a dialog with `get_dialog` before editing. Both `update_field` and "
         "`fill_fields` default to `dry_run=True` (diff preview) with "
         "`allow_overwrite=False` (protects existing VaSt / prior entries), and "
         "accept either technical `control_name` or German field labels."
@@ -232,6 +233,73 @@ def get_navigation(dialog_path: Optional[str] = None) -> dict[str, Any]:
         with session.build_client(mode="editor") as client:
             raw = client.get_navigation(dialog_path=dialog_path)
         return parser.parse_navigation(raw)
+
+    return _guarded(_run)
+
+
+@mcp.tool()
+def search_wiso(
+    term: str,
+    search_types: Optional[list[str]] = None,
+    include_legal: bool = False,
+    max_per_group: int = 10,
+    include_info: bool = False,
+) -> dict[str, Any]:
+    """Search WISO Steuer Web's native index for dialogs, entered data, help, templates, and videos.
+
+    When an editor session is active (``open_declaration`` or ``start_sample_declaration``),
+    searches ``DIALOG`` (form masks including hidden/unused topics), ``CONTENT``
+    (already-entered declaration values with ``dialog_path`` + ``control_name``),
+    ``VIDEO``, ``TEMPLATES``, and ``HELP_ALL_ST``. Set ``include_legal=True`` to also
+    search ``HELP_GES``, ``HELP_URT``, ``HELP_BFH``, and ``HELP_VERW``. Without an
+    active editor session, runs in management mode (help/templates/videos only).
+    """
+
+    def _run() -> dict[str, Any]:
+        mode = _gpt_mode()
+        with session.build_client(mode=mode) as client:
+            raw = client.search(
+                term,
+                search_types=search_types,
+                include_legal=include_legal,
+            )
+        parsed = parser.parse_search_results(
+            raw,
+            max_per_group=(max_per_group if max_per_group > 0 else None),
+            include_info=include_info,
+        )
+        parsed["term"] = term.strip()
+        parsed["mode"] = mode
+        requested_upper = (
+            {t.strip().upper() for t in search_types if t and t.strip()}
+            if search_types is not None
+            else None
+        )
+        if mode != "editor" and (
+            requested_upper is None
+            or bool(requested_upper & {"DIALOG", "CONTENT"})
+        ):
+            parsed["note"] = (
+                "No active editor session; DIALOG and CONTENT results require "
+                "open_declaration or start_sample_declaration first."
+            )
+        return parsed
+
+    return _guarded(_run)
+
+
+@mcp.tool()
+def get_search_keywords(term: str) -> dict[str, Any]:
+    """Fetch WISO's official search keyword autocomplete suggestions for ``term``."""
+
+    def _run() -> dict[str, Any]:
+        with session.build_client(mode=_gpt_mode()) as client:
+            keywords = client.get_search_keywords(term)
+        return {
+            "term": term.strip(),
+            "count": len(keywords),
+            "keywords": keywords,
+        }
 
     return _guarded(_run)
 

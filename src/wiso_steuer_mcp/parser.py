@@ -625,3 +625,153 @@ def run_ask_steuer_gpt(
                 client.delete_steuer_gpt_chat(cid)
             except Exception:
                 pass
+
+
+_SEARCH_TYPE_LABELS: dict[str, str] = {
+    "DIALOG": "Eingabemasken",
+    "CONTENT": "Daten",
+    "HELP_ALL_ST": "Hilfe",
+    "HELP_GES": "Gesetze",
+    "HELP_URT": "Urteile",
+    "HELP_BFH": "Laufende Verfahren",
+    "HELP_VERW": "Verwaltungsanweisungen",
+    "HELP_EST": "Einkommensteuer",
+    "HELP_UST": "Umsatzsteuer",
+    "HELP_GST": "Gewerbesteuer",
+    "HELP_TEST": "Test",
+    "HELP_ALL_LAW": "Recht",
+    "TEMPLATES": "Musterschreiben",
+    "VIDEO": "Videos",
+}
+
+_HELP_SEARCH_TYPES: frozenset[str] = frozenset(
+    {
+        "HELP_ALL_ST",
+        "HELP_GST",
+        "HELP_EST",
+        "HELP_UST",
+        "HELP_GES",
+        "HELP_URT",
+        "HELP_BFH",
+        "HELP_VERW",
+        "HELP_TEST",
+        "HELP_ALL_LAW",
+    }
+)
+
+
+def _parse_search_entry(
+    entry: dict[str, Any],
+    group_type: str,
+    base_url: Optional[str],
+    *,
+    include_info: bool = False,
+) -> dict[str, Any]:
+    """Normalize a single entry returned by ``/search/search``."""
+    out: dict[str, Any] = {"title": _clean_text(entry.get("title"))}
+    breadcrumb = [_clean_text(b) for b in (entry.get("breadcrumb") or []) if b]
+    if breadcrumb:
+        out["breadcrumb"] = breadcrumb
+
+    target = entry.get("target")
+    if group_type in ("DIALOG", "CONTENT"):
+        if isinstance(target, str) and target:
+            if "#" in target:
+                dlg_path, ctrl_name = target.split("#", 1)
+                out["dialog_path"] = dlg_path
+                out["control_name"] = ctrl_name
+            else:
+                out["dialog_path"] = target
+        else:
+            out["dialog_path"] = None
+
+        if entry.get("editingState"):
+            out["editing_state"] = entry["editingState"]
+
+        sub_entries = [
+            _parse_search_entry(sub, group_type, base_url, include_info=include_info)
+            for sub in (entry.get("entries") or [])
+            if isinstance(sub, dict)
+        ]
+        if sub_entries:
+            out["entries"] = sub_entries
+    elif group_type in _HELP_SEARCH_TYPES or group_type == "TEMPLATES":
+        url = f"{base_url}{target}" if (base_url and target) else target
+        if url:
+            out["url"] = url
+    elif group_type == "VIDEO":
+        url = f"{base_url}video/{target}" if (base_url and target) else target
+        if url:
+            out["url"] = url
+        if entry.get("videoId") is not None:
+            out["video_id"] = entry["videoId"]
+        if entry.get("youTubeId"):
+            out["youtube_id"] = entry["youTubeId"]
+    elif target is not None:
+        out["target"] = target
+
+    if include_info:
+        info_text = _clean_text(entry.get("info")) or extract_text_block(
+            entry.get("textBlock")
+        )
+        if info_text:
+            out["info"] = info_text
+
+    return out
+
+
+def parse_search_results(
+    raw: Any,
+    *,
+    max_per_group: Optional[int] = 10,
+    include_info: bool = False,
+) -> dict[str, Any]:
+    """Transform WISO ``/search/search`` groups into compact agent-ready results."""
+    if not isinstance(raw, list):
+        return {"total_count": 0, "counts": {}, "groups": []}
+
+    counts: dict[str, int] = {}
+    groups: list[dict[str, Any]] = []
+    total_count = 0
+
+    for group in raw:
+        if not isinstance(group, dict):
+            continue
+        gtype = str(group.get("type") or "UNKNOWN")
+        raw_entries = [e for e in (group.get("entries") or []) if isinstance(e, dict)]
+        total = len(raw_entries)
+        counts[gtype] = total
+        total_count += total
+        if total == 0:
+            continue
+
+        base_url = (
+            group.get("helpURL")
+            or group.get("templatesURL")
+            or group.get("videoURL")
+        )
+        sliced = (
+            raw_entries[:max_per_group]
+            if max_per_group is not None and max_per_group > 0
+            else raw_entries
+        )
+        groups.append(
+            {
+                "type": gtype,
+                "label": _SEARCH_TYPE_LABELS.get(gtype, gtype),
+                "total": total,
+                "truncated": len(sliced) < total,
+                "entries": [
+                    _parse_search_entry(
+                        e, gtype, base_url, include_info=include_info
+                    )
+                    for e in sliced
+                ],
+            }
+        )
+
+    return {
+        "total_count": total_count,
+        "counts": counts,
+        "groups": groups,
+    }

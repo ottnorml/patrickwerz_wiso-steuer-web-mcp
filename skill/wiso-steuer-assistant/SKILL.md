@@ -60,7 +60,7 @@ Erstelle für den Nutzer eine kompakte Prüftabelle (gruppiert nach WISO-Bereich
 
 ### Phase 4: WISO Steuer Web inspizieren & Dialog-Stack sauber führen
 1. Öffne den Ziel-Steuerfall mit `open_declaration(declaration_id=...)`.
-2. Erkunde Bereiche mit `get_navigation(dialog_path=...)` und lade Dialoge mit `get_dialog(dialog_path)`.
+2. Nutze bei unbekannten oder im Themenbaum ausgeblendeten Bereichen zuerst `search_wiso(term, search_types=["DIALOG", "CONTENT"])` (und ggf. `get_search_keywords(term)`), um passende `dialog_path`s und bereits erfasste Felder (`control_name`) direkt zu finden, bevor du den Baum über `get_navigation(dialog_path=...)` abläufst oder `ask_steuer_gpt` bemühst; lade die Zielmaske anschließend mit `get_dialog(dialog_path)`.
 3. **Wichtig für die Editor-Logik von WISO Steuer Web:**
    - Committe/verlasse einen geöffneten Dialog **immer** mit `check_dialog(button_id="ID_BTNOK")`, bevor du einen Geschwister- oder Unterdialog öffnest.
    - Bei verschachtelten `ListBox`-/`SubWin`-Dialogen erst den Kinddialog schließen, dann den Elterndialog (`check_dialog` rückwärts abwickeln).

@@ -16,8 +16,10 @@ from wiso_steuer_mcp.mcp_server import (
     create_declaration,
     fill_fields,
     generate_preview_pdf,
+    get_search_keywords,
     list_declarations,
     mcp,
+    search_wiso,
     session_status,
     update_field,
 )
@@ -36,6 +38,8 @@ def test_expected_mcp_tools_registered() -> None:
         "migrate_previous_year",
         "start_sample_declaration",
         "get_navigation",
+        "search_wiso",
+        "get_search_keywords",
         "get_dialog",
         "update_field",
         "fill_fields",
@@ -350,3 +354,97 @@ def test_preview_pdf_never_calls_generate_forms(tmp_path: Path, monkeypatch) -> 
     assert res["bytes"] == len(b"%PDF-1.4\npreview")
     assert out_pdf.read_bytes().startswith(b"%PDF-")
     assert seen_paths == ["/cluster/33100/rest/filing/downloadTaxDeclarationPreviewDocument"]
+
+
+def test_mcp_and_cli_search(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(session, "SESSION_ROOT", tmp_path)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/config.json":
+            return httpx.Response(
+                200,
+                json={"global": {"versionColor": "livecluster"}, "2025": {"cluster": "33100"}},
+            )
+        if request.url.path == "/version.json":
+            return httpx.Response(200, json={"version": "34.1.0"})
+        if request.url.path == "/web2026/version.json":
+            return httpx.Response(200, json={"version": "33.10.2"})
+        if request.url.path.endswith("/search/getSearchKeywords"):
+            return httpx.Response(200, json=["Handwerker", "Handwerkerleistungen"])
+        if request.url.path.endswith("/search/search"):
+            types = [v for k, v in request.url.params.multi_items() if k == "type"]
+            groups = []
+            if "DIALOG" in types:
+                groups.append(
+                    {
+                        "type": "DIALOG",
+                        "entries": [
+                            {
+                                "title": "Handwerker",
+                                "target": "SA[M]\\SA0055",
+                                "breadcrumb": ["Allgemeine Ausgaben"],
+                                "editingState": "ES_FILLED",
+                            }
+                        ],
+                    }
+                )
+            if "HELP_ALL_ST" in types:
+                groups.append(
+                    {
+                        "type": "HELP_ALL_ST",
+                        "helpURL": "https://www.steuer-web.de/hilfe/allgemein/2026/",
+                        "entries": [{"title": "Tipp", "target": "tricks/t.html"}],
+                    }
+                )
+            return httpx.Response(200, json=groups)
+        return httpx.Response(404, text="unexpected")
+
+    def fake_build_client(*, mode="management", product_year=None, persist=True):
+        rs = (
+            RestState(user_global_id="u1", buhl_ticket="t1", session_id="s1")
+            if mode == "editor"
+            else RestState()
+        )
+        return WisoClient(
+            mode=mode,
+            product_year=product_year or 2026,
+            rest_state=rs,
+            app_secrets_cache={"management": "test-mgmt", "editor:2026": "test-ed"},
+            transport=httpx.MockTransport(handler),
+        )
+
+    # Management mode (no active editor sessionId) attaches helpful note
+    with patch.object(session, "build_client", side_effect=fake_build_client):
+        mgmt_res = search_wiso("Handwerker")
+        assert mgmt_res["mode"] == "management"
+        assert "open_declaration" in mgmt_res["note"]
+        assert mgmt_res["counts"] == {"HELP_ALL_ST": 1}
+
+        kw_res = get_search_keywords("Handwerk")
+        assert kw_res == {
+            "term": "Handwerk",
+            "count": 2,
+            "keywords": ["Handwerker", "Handwerkerleistungen"],
+        }
+
+    # Editor mode (active sessionId) searches DIALOG/CONTENT without note
+    session.save_state(
+        rest_state=RestState(user_global_id="u1", buhl_ticket="t1", session_id="s1"),
+        cookies=[],
+    )
+    runner = CliRunner()
+    with patch.object(session, "build_client", side_effect=fake_build_client):
+        ed_res = search_wiso("Handwerker", search_types=["DIALOG"])
+        assert ed_res["mode"] == "editor"
+        assert "note" not in ed_res
+        assert ed_res["groups"][0]["entries"][0]["dialog_path"] == "SA[M]\\SA0055"
+
+        cli_search = runner.invoke(app, ["search", "Handwerker", "--type", "DIALOG"])
+        assert cli_search.exit_code == 0
+        cli_data = json.loads(cli_search.output)
+        assert cli_data["mode"] == "editor"
+        assert cli_data["groups"][0]["entries"][0]["dialog_path"] == "SA[M]\\SA0055"
+
+        cli_kw = runner.invoke(app, ["search-keywords", "Handwerk"])
+        assert cli_kw.exit_code == 0
+        assert json.loads(cli_kw.output)["keywords"] == ["Handwerker", "Handwerkerleistungen"]

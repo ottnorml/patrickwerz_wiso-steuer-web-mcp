@@ -261,6 +261,11 @@ def cmd_sample_close() -> None:
         _fail(exc)
 
 
+def _active_mode() -> str:
+    rs = session.load_state().get("rest_state") or {}
+    return "editor" if rs.get("sessionId") else "management"
+
+
 @app.command("nav")
 def cmd_nav(
     dialog_path: Optional[str] = typer.Option(None, help="Expand subtree under a dialogPath (e.g. AA)."),
@@ -271,6 +276,78 @@ def cmd_nav(
         with session.build_client(mode="editor") as client:
             data = client.get_navigation(dialog_path=dialog_path)
         _emit(data if raw else parser.parse_navigation(data))
+    except WisoError as exc:
+        _fail(exc)
+
+
+@app.command("search")
+def cmd_search(
+    term: str = typer.Argument(..., help="Search term (e.g. Handwerker, Krypto, Mustermann)."),
+    search_type: Optional[list[str]] = typer.Option(
+        None,
+        "--type",
+        "-t",
+        help="Restrict search types (repeatable: DIALOG, CONTENT, HELP_ALL_ST, TEMPLATES, VIDEO, HELP_GES, HELP_URT, HELP_BFH, HELP_VERW).",
+    ),
+    include_legal: bool = typer.Option(
+        False,
+        "--all-sources",
+        help="Include additional legal sources (Gesetze, Urteile, BFH, Verwaltungsanweisungen).",
+    ),
+    limit: int = typer.Option(10, "--limit", help="Max entries per result group (0 = unlimited)."),
+    include_info: bool = typer.Option(
+        False,
+        "--info",
+        help="Include explanatory info snippets for each entry.",
+    ),
+    raw: bool = typer.Option(False, "--raw", help="Return raw unparsed WISO JSON."),
+) -> None:
+    """Search WISO Steuer Web's native index (dialogs, entered values, help, templates, videos)."""
+    try:
+        mode = _active_mode()
+        with session.build_client(mode=mode) as client:
+            data = client.search(
+                term,
+                search_types=search_type,
+                include_legal=include_legal,
+            )
+        if raw:
+            _emit(data)
+            return
+        parsed = parser.parse_search_results(
+            data,
+            max_per_group=(limit if limit > 0 else None),
+            include_info=include_info,
+        )
+        parsed["term"] = term.strip()
+        parsed["mode"] = mode
+        requested_upper = (
+            {t.strip().upper() for t in search_type if t and t.strip()}
+            if search_type is not None
+            else None
+        )
+        if mode != "editor" and (
+            requested_upper is None
+            or bool(requested_upper & {"DIALOG", "CONTENT"})
+        ):
+            parsed["note"] = (
+                "No active editor session; DIALOG and CONTENT results require "
+                "open_declaration or start_sample_declaration first."
+            )
+        _emit(parsed)
+    except WisoError as exc:
+        _fail(exc)
+
+
+@app.command("search-keywords")
+def cmd_search_keywords(
+    term: str = typer.Argument(..., help="Prefix/term for WISO search keyword autocomplete."),
+) -> None:
+    """List official WISO search keyword suggestions for a term."""
+    try:
+        with session.build_client(mode=_active_mode()) as client:
+            keywords = client.get_search_keywords(term)
+        _emit({"term": term.strip(), "count": len(keywords), "keywords": keywords})
     except WisoError as exc:
         _fail(exc)
 
@@ -569,9 +646,7 @@ def cmd_steuerbox_assign(
         _fail(exc)
 
 
-def _gpt_mode() -> str:
-    rs = session.load_state().get("rest_state") or {}
-    return "editor" if rs.get("sessionId") else "management"
+_gpt_mode = _active_mode
 
 
 @gpt_app.command("ask")
