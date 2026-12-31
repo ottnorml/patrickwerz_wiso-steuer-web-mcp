@@ -1,6 +1,6 @@
 ---
 type: Architecture Decision
-status: draft
+status: accepted
 title: D01 — Installation and dependencies
 description: Checkout-independent tools, browser provisioning and reviewed dependency resolution.
 tags:
@@ -62,7 +62,7 @@ sources:
 
 # D01 — Installation and dependencies
 
-Proposed revision: approval pending. The previous design was explicitly approved on 2026-12-31 at reviewed revision `18e99fed56832129ba7c2f9ea2867d47c3e355dc`; it remains controlling until this revision is independently reviewed and explicitly accepted. R01, R02, R05, R12, R14, R15; A01, A02, A05, A12, A14, A15.
+Explicit design amendment approval: 2026-12-31, owner-approved proposal revision `0174eacccf839290f0b9dd629f2cd07df2323879` (PR #10), reviewed against integration revision `20f55d2cba057377a0467396e5237bdb78fda967`. Previous design approval: 2026-12-31, reviewed revision `18e99fed56832129ba7c2f9ea2867d47c3e355dc`. The amendment is not integrated until the separately authorized merge; it does not approve execution, close an evidence gate, or permit live use. R01, R02, R05, R12, R14, R15; A01, A02, A05, A12, A14, A15.
 
 ## Context and decision drivers
 

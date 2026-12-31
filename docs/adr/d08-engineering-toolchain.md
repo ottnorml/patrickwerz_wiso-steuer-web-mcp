@@ -1,6 +1,6 @@
 ---
 type: Architecture Decision
-status: draft
+status: accepted
 title: D08 — Engineering toolchain
 description: Minimal reproducible development, verification and supply-chain controls.
 tags:
@@ -66,7 +66,7 @@ sources:
 
 # D08 — Engineering toolchain
 
-Proposed revision: approval pending. The previous design was explicitly approved on 2026-12-31 at reviewed revision `e31e06b0f84387acffc0829688b13df8c1d51b05`; it remains controlling until this revision is independently reviewed and explicitly accepted. R05, R12–R16; A05, A12–A16. The [core specification](../../specs/001-core/spec.md) and [acceptance criteria](../../specs/001-core/acceptance.md) define the required outcomes. This record selects a minimal toolchain design, not actual resolved versions, compliance or implementation evidence.
+Explicit design amendment approval: 2026-12-31, owner-approved proposal revision `0174eacccf839290f0b9dd629f2cd07df2323879` (PR #10), reviewed against integration revision `20f55d2cba057377a0467396e5237bdb78fda967`. Previous design approval: 2026-12-31, reviewed revision `e31e06b0f84387acffc0829688b13df8c1d51b05`. The amendment is not integrated until the separately authorized merge; it does not approve execution, close an evidence gate, or permit live use. R05, R12–R16; A05, A12–A16. The [core specification](../../specs/001-core/spec.md) and [acceptance criteria](../../specs/001-core/acceptance.md) define the required outcomes. This record selects a minimal toolchain design, not actual resolved versions, compliance or implementation evidence.
 
 ## Context and decision drivers
 
