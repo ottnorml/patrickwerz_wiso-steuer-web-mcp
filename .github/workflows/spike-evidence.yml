@@ -1,5 +1,5 @@
 name: Spike evidence
-run-name: Spike · ${{ github.ref_name }} · T03 verifier capability and source review
+run-name: Spike · ${{ github.ref_name }} · T03 remaining source and root history
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   static-evidence:
-    name: T03 / source, capability, ELF and advisory evidence
+    name: T03 / remaining source and historical root comparison
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

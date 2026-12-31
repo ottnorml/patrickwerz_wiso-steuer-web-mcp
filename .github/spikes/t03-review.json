@@ -1,40 +1,6 @@
 {
   "wheels": [
     {
-      "name": "pypi-attestations",
-      "version": "0.0.32",
-      "file": "pypi_attestations-0.0.32-py3-none-any.whl",
-      "sha256": "ec7bc5919783964a2b4605fc10e2167a2031daa1efbc04bfadc4a653cda480e6",
-      "size": 22703,
-      "metadata_sha256": "e56a794ae017052b61ac743c36e9136347b2e36632979b149e2557abf3932538",
-      "provenance_sha256": "5266cee9e3d180effdcead902e535b39c14d227f819afc7226e3796316cba67d",
-      "source": [
-        "pypi/pypi-attestations",
-        "7951517b72588dd75973cf33d526bb0c620a81bd",
-        [
-          "src"
-        ],
-        true
-      ]
-    },
-    {
-      "name": "sigstore",
-      "version": "4.6.0",
-      "file": "sigstore-4.6.0-py3-none-any.whl",
-      "sha256": "df10bc2b87b821df0922405377305b875894e6ce6007175b3eddb3bcc9b23cfa",
-      "size": 116700,
-      "metadata_sha256": "73a287dc4a21591e715b7a87d7d7455eb6be118fc3a1123b52ba8c0f0db727eb",
-      "provenance_sha256": "6c765d6339061b8386a95543c867c386abfbff27fab1d2bf93e8eeabd1db3053",
-      "source": [
-        "sigstore/sigstore-python",
-        "c2e3f93e0cbc27afdc2a52ed002e16a164c03c48",
-        [
-          ""
-        ],
-        true
-      ]
-    },
-    {
       "name": "cryptography",
       "version": "51.0.1",
       "file": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
@@ -65,7 +31,7 @@
         [
           "src"
         ],
-        false
+        true
       ]
     },
     {
@@ -80,42 +46,6 @@
         "pydantic/pydantic",
         "1642a816171707dd8c58da6fff8061a59348402c",
         [
-          ""
-        ],
-        false
-      ]
-    },
-    {
-      "name": "rfc3986",
-      "version": "2.0.0",
-      "file": "rfc3986-2.0.0-py2.py3-none-any.whl",
-      "sha256": "50b1502b60e289cb37883f3dfd34532b8873c7de9f49bb546641ce9cbd256ebd",
-      "size": 31326,
-      "metadata_sha256": "f22029d298cf2eaea524e697d06a55f38d099cc40fb0f175ed79037effe3a8ce",
-      "provenance_sha256": null,
-      "source": [
-        "python-hyper/rfc3986",
-        "7a64092490c1b3c4f354b9b14d060fa758d66848",
-        [
-          "src",
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "sigstore-models",
-      "version": "0.0.6",
-      "file": "sigstore_models-0.0.6-py3-none-any.whl",
-      "sha256": "5201a68f4d7d0f8bec1e2f4378eb646b084c52609a4e31db8c385095fff68b2e",
-      "size": 13213,
-      "metadata_sha256": "0292e8e8b9ccf597a52220a8d3ba5997b527f850fe3d52392deb022c42173f3b",
-      "provenance_sha256": "186652e8d9716013d9a873c3fe3ea9ca30d7c912cda5d7f216f6d073c1f74144",
-      "source": [
-        "astral-sh/sigstore-models",
-        "37298a877cea18c487e7bb8dcee067b759a87b6c",
-        [
-          "src",
           ""
         ],
         true
@@ -135,24 +65,6 @@
         [
           "src"
         ],
-        false
-      ]
-    },
-    {
-      "name": "id",
-      "version": "1.6.1",
-      "file": "id-1.6.1-py3-none-any.whl",
-      "sha256": "f5ec41ed2629a508f5d0988eda142e190c9c6da971100612c4de9ad9f9b237ca",
-      "size": 14689,
-      "metadata_sha256": "5df85d87132487ef5ec3f6e7484595df23c6b088b97eb7eff35447d56c7cba24",
-      "provenance_sha256": "307ae6a10d1b8839ac51963e3a3e6fc6715418997819a2edf4512a7d28ef3dc7",
-      "source": [
-        "di/id",
-        "4b37edb7db3b29aa2d147205a9466912ffd0c9b7",
-        [
-          "src",
-          ""
-        ],
         true
       ]
     },
@@ -170,60 +82,6 @@
         [
           ""
         ],
-        false
-      ]
-    },
-    {
-      "name": "rich",
-      "version": "15.0.0",
-      "file": "rich-15.0.0-py3-none-any.whl",
-      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
-      "size": 310654,
-      "metadata_sha256": "fad34fc603fac4481bf81f8dd629492fc302c0ec31909c86644751512afb2e3b",
-      "provenance_sha256": null,
-      "source": [
-        "Textualize/rich",
-        "6ac483cbea39cab124dfd3483bba70ffafb71050",
-        [
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "rfc8785",
-      "version": "0.1.4",
-      "file": "rfc8785-0.1.4-py3-none-any.whl",
-      "sha256": "520d690b448ecf0703691c76e1a34a24ddcd4fc5bc41d589cb7c58ec651bcd48",
-      "size": 9240,
-      "metadata_sha256": "9dfbf420c8c18077dd7697ec12fe2838b5901683573ae128df2d3403330f7aa9",
-      "provenance_sha256": null,
-      "source": [
-        "trailofbits/rfc8785.py",
-        "4d9b161f6054301d98d0566e813d020fb019ee10",
-        [
-          "src",
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "rfc3161-client",
-      "version": "1.0.9",
-      "file": "rfc3161_client-1.0.9-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
-      "sha256": "fac3f440a507555e684dc5daba75e33dc08f0f45fdefa48448f19001233a6b21",
-      "size": 2415566,
-      "metadata_sha256": "422194bfd587158c826d990282605a62c58cc7008d0f031ba4614d951d85c75d",
-      "provenance_sha256": "ce01cdf68f6e01f8b31c7295199ea99ed13b43b44440e44db002f1fcaa97d080",
-      "source": [
-        "trailofbits/rfc3161-client",
-        "0b64b07260532624957e1dce2186a128c97de8aa",
-        [
-          "src",
-          "python",
-          ""
-        ],
         true
       ]
     },
@@ -235,37 +93,11 @@
       "size": 20610,
       "metadata_sha256": "acd103ce32eecfb9ee209d10e68d509e60ec7b8e9b8a0332858f7eeb6f2b17a5",
       "provenance_sha256": "be021c86fcfba6fea973bc66139d3804c7e39ba520b194ed832a7d0753103541",
-      "source": null
-    },
-    {
-      "name": "tuf",
-      "version": "7.0.1",
-      "file": "tuf-7.0.1-py3-none-any.whl",
-      "sha256": "d30434bda6e079ab303fb30d1b3006d939a10ca34783b1573d61cd9b802fa45c",
-      "size": 56253,
-      "metadata_sha256": "528e5e373529ce419a34dc3fdf988442b1a7aa2c65706ba2dbadd7a017a5b6d3",
-      "provenance_sha256": "94ac67468d44f3a136fb9bb411949f5526ccab292e296ebe63aa0f52922b08c6",
       "source": [
-        "theupdateframework/python-tuf",
-        "49eb1da48c58cf0cbb0f2e490f7ad39fbd8c1f15",
+        "sigstore/sigstore-rekor-types",
+        "da0fb863dd8dca56f2c114f6fdc1df80230c1954",
         [
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "securesystemslib",
-      "version": "1.6.0",
-      "file": "securesystemslib-1.6.0-py3-none-any.whl",
-      "sha256": "1c1aa00f058f4851f038d409c8ca4a727db854a91f07ec3a0fa047bb93e43e0e",
-      "size": 874777,
-      "metadata_sha256": "01f1ade44083135d777e3aed7f906e002573ed462eb8b84cc59b667695964de9",
-      "provenance_sha256": "3078b200702325ba9f5cd37b68786982917a37c09928a5fad1560658e2082a39",
-      "source": [
-        "secure-systems-lab/securesystemslib",
-        "040b9a93d50ebfb20aa2780035b9081950e06114",
-        [
+          "src",
           ""
         ],
         true
@@ -285,7 +117,7 @@
         [
           "src"
         ],
-        false
+        true
       ]
     },
     {
@@ -320,7 +152,7 @@
         [
           ""
         ],
-        false
+        true
       ]
     },
     {
@@ -354,7 +186,7 @@
         [
           "src"
         ],
-        false
+        true
       ]
     },
     {
@@ -371,7 +203,7 @@
         [
           "src"
         ],
-        false
+        true
       ]
     },
     {
@@ -385,57 +217,6 @@
       "source": [
         "executablebooks/markdown-it-py",
         "08b742a244a729969f627d749039567b9f5789ed",
-        [
-          ""
-        ],
-        false
-      ]
-    },
-    {
-      "name": "pygments",
-      "version": "2.21.1",
-      "file": "pygments-2.21.1-py3-none-any.whl",
-      "sha256": "25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6",
-      "size": 1256096,
-      "metadata_sha256": "8246351f9f81c8f9e122e8e253d87f5710533b442d3f24e22d06ab2aacc230f7",
-      "provenance_sha256": null,
-      "source": [
-        "pygments/pygments",
-        "64507438bea2cfa7407900a05c14b18310549f2e",
-        [
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "pycparser",
-      "version": "3.12",
-      "file": "pycparser-3.12-py3-none-any.whl",
-      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
-      "size": 62600,
-      "metadata_sha256": "ad8db5fe2b0e0a3b0e8419fe5041b80be92470a40b06bd9c1462a0a8bb637c92",
-      "provenance_sha256": null,
-      "source": [
-        "eliben/pycparser",
-        "3ec766b7cd94724cba714296509604597ea4ce4e",
-        [
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "email-validator",
-      "version": "2.4.0",
-      "file": "email_validator-2.4.0-py3-none-any.whl",
-      "sha256": "4454e41c4e1c6b6caee34a1dc71d5e736791562be8fd179b02e298f796522684",
-      "size": 36810,
-      "metadata_sha256": "1688c20a63a2ba73bd7686f28d2d8cc8e2c30f7733cc4af07c4bc2c7697055d4",
-      "provenance_sha256": null,
-      "source": [
-        "JoshData/python-email-validator",
-        "97a88cb6474c05cf29f1f9e5e7033e67063a2358",
         [
           ""
         ],
@@ -454,23 +235,7 @@
         "executablebooks/mdurl",
         "596bf1c8752de45fa576a52c315d6d8cc5bb1a4e",
         [
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "dnspython",
-      "version": "2.9.2",
-      "file": "dnspython-2.9.2-py3-none-any.whl",
-      "sha256": "af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8",
-      "size": 360455,
-      "metadata_sha256": "dffafe5b3b88a9637d04b3f399b5b8efec3be6c771e65bc80cde97d90c6e8f7d",
-      "provenance_sha256": "460619d41fa0a89e2b515ef537bfa105190f73c41110e21eb12fbba944991151",
-      "source": [
-        "rthalley/dnspython",
-        "854bedd6d641cb42785d26ca674ed2c0f20131e0",
-        [
+          "src",
           ""
         ],
         true
@@ -490,7 +255,7 @@
         [
           ""
         ],
-        false
+        true
       ]
     }
   ],
@@ -501,6 +266,10 @@
       "metadata/root.json": "27aea7e372aa7864065174f0661784fcf8b0e28b1dbfebeada31a0f1fb19167f",
       "targets/trusted_root.json": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66",
       "targets/signing_config.v0.2.json": "9711a6d5375706957a4859af31c5866a4474f81f0544f9f4b76c9c4f4c8a539c"
-    }
-  }
+    },
+    "bootstrap_v10_sha256": "836bff947925edfc23eb9ce17af66fb1e43bb5e2bdd240520985ae52b585eae9",
+    "root1_git_blob": "dcc71f963a81a192da95cda84e7b632084d0e417"
+  },
+  "prior_run": 52983467975,
+  "prior_job": 164048072916
 }

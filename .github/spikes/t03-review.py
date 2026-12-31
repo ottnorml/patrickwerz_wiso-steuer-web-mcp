@@ -202,15 +202,27 @@ def source_archive(repo,commit):
     z=zipfile.ZipFile(io.BytesIO(raw))
     infos=z.infolist()
     require(len(infos)<=60000 and sum(i.file_size for i in infos)<=350_000_000,"source_bound")
-    names={}
+    names={}; skipped=[]
+    seen=set()
     for i in infos:
+        # Source ZIPs can contain legitimate repository symlinks. Never extract
+        # or dereference them. Validate the path and exclude the member.
+        p=i.filename.split("/",1)
+        require(i.filename not in seen,"source_duplicate")
+        seen.add(i.filename)
+        if stat.S_IFMT(i.external_attr >> 16)==stat.S_IFLNK:
+            require(i.orig_filename==i.filename and len(i.filename)<=512
+                    and not i.filename.startswith("/") and "\\" not in i.filename
+                    and ":" not in i.filename and all(x not in ("",".","..") for x in i.filename.split("/"))
+                    and all(32<=ord(c)<127 for c in i.filename),"source_symlink_path")
+            require(len(p)==2,"source_symlink_shape")
+            skipped.append(p[1]);continue
         safe_member(i)
         if i.is_dir():
             continue
-        p=i.filename.split("/",1)
         require(len(p)==2 and p[1] not in names,"source_member")
         names[p[1]]=i.filename
-    return z,names,sha(raw)
+    return z,names,sha(raw),skipped
 
 def text_license(b):
     # Heuristic label, never a license clearance; keep exact digests.
@@ -347,7 +359,7 @@ def inspect_wheel(w):
             and urllib.parse.urlsplit(url).path.rsplit("/",1)[-1]==f,"wheel_path")
     data=get(url,"files.pythonhosted.org",w["size"])
     require(len(data)==w["size"] and sha(data)==w["sha256"],"wheel_hash")
-    caps=Counter();flagged=[];parse_errors=[];notices=[];native=[];hashes={};pycount=0
+    caps=Counter();flagged=[];parse_errors=[];notices=[];native=[];hashes={};pycount=0;sboms=[]
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         infos=archive.infolist()
         require(len(infos)<=25000 and sum(i.file_size for i in infos)<=400_000_000,"archive_bound")
@@ -365,6 +377,15 @@ def inspect_wheel(w):
             base=p.rsplit("/",1)[-1].lower()
             if re.search(r"licen[cs]e|copying|notice|copyright|authors",base) or "licenses" in p.lower().split("/"):
                 notices.append({"path":p,"sha256":sha(b),"label":text_license(b)})
+            if ".dist-info/" in p and ("sbom" in p.lower() or p.lower().endswith((".cdx.json",".spdx.json"))):
+                record={"path":p,"sha256":sha(b),"size":len(b)}
+                if p.endswith(".json") and len(b)<=2_000_000:
+                    obj=unique_json(b)
+                    record["format"]=obj.get("bomFormat",obj.get("spdxVersion"))
+                    components=obj.get("components",obj.get("packages",[]))
+                    require(len(components)<=2000,"sbom_component_bound")
+                    record["components"]=[{k:c[k] for k in ("name","version","versionInfo","purl","licenses","licenseDeclared") if k in c} for c in components]
+                sboms.append(record)
             if b.startswith(b"\x7fELF"):
                 native.append({"path":p,"sha256":sha(b),"elf":elf_info(b)})
             elif base.endswith((".so",".dll",".dylib",".pyd",".exe")) or i.external_attr>>16&0o111:
@@ -378,15 +399,24 @@ def inspect_wheel(w):
             license_meta["license"]="long value (not emitted)"
     out={"name":name,"file":f,"sha256":w["sha256"],"python_files":pycount,
          "capability_counts":dict(caps),"flagged_modules":flagged,"parse_errors":parse_errors,
-         "license_metadata":license_meta,"notices":notices,"native":native}
+         "license_metadata":license_meta,"notices":notices,"native":native,"sbom_candidates":sboms}
     if w["source"]:
         repo,commit,prefixes,do_compare=w["source"]
         out["source"]={"repo":repo,"commit":commit,"comparison":"not_requested_in_this_run"}
         if do_compare:
             try:
-                z,names,digest=source_archive(repo,commit)
+                z,names,digest,skipped=source_archive(repo,commit)
                 try:
+                    source_notices={}
+                    for p in names:
+                        if "/" not in p or p.startswith("pydantic-core/") and p.count("/")==1:
+                            if re.search(r"licen[cs]e|copying|notice|copyright|authors",p.rsplit("/",1)[-1],re.I):
+                                info=z.getinfo(names[p])
+                                if info.file_size<=200000:
+                                    source_notices[p]=sha(z.read(info))
+                    license_matches=[{"wheel_path":n["path"],"source_paths":[p for p,d in source_notices.items() if d==n["sha256"]]} for n in notices]
                     out["source"].update({"archive_sha256":digest,"comparison":compare(hashes,z,names,prefixes),
+                                           "skipped_source_symlinks":skipped,"license_matches":license_matches,
                                            "cargo_locks":cargo_inventory(z,names)})
                 finally:z.close()
             except Exception as e:
@@ -421,22 +451,53 @@ def osv(wheels):
         "ids":[v["id"] for v in x.get("vulns",[])]} for w,x in zip(wheels,rows)],
         "query_scope":"29 verifier PyPI identities only"}})
 
+
+def history_check(cfg):
+    root=cfg["root_signing"]
+    prev=None; records=[]
+    for v in range(1,17):
+        path="metadata/root.json" if v==16 else f"metadata/root_history/{v}.root.json"
+        raw=get("https://raw.githubusercontent.com/"+root["repo"]+"/"+root["commit"]+"/"+path,
+                "raw.githubusercontent.com",200000)
+        obj=unique_json(raw); s=obj["signed"]; require(s["_type"]=="root" and s["version"]==v,"root_version")
+        ids=[x["keyid"] for x in obj["signatures"]]
+        require(len(set(ids))==len(ids),"root_duplicate_signature")
+        role=s["roles"]["root"]
+        keyids=role["keyids"]; threshold=role["threshold"]
+        require(isinstance(threshold,int) and 0<threshold<=len(set(keyids)) and
+                all(k in s["keys"] for k in keyids),"root_threshold")
+        require(len(set(ids)&set(keyids))>=threshold,"new_root_signature_presence")
+        prev_count=None
+        if prev is not None:
+            prev_count=len(set(ids)&set(prev["keyids"]))
+            require(prev_count>=prev["threshold"],"previous_root_signature_presence")
+        if v==1:
+            blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+            require(blob==root["root1_git_blob"],"root1_blob")
+        if v==10:require(sha(raw)==root["bootstrap_v10_sha256"],"external_root10_pin")
+        if v==16:require(sha(raw)==root["paths"]["metadata/root.json"],"root16_pin")
+        records.append({"version":v,"sha256":sha(raw),"bytes":len(raw),"expires":s["expires"],
+                        "threshold":threshold,"keyids":keyids,"signature_keyids":ids,
+                        "previous_role_signature_count":prev_count,
+                        "key_schemes":sorted({k["scheme"] for k in s["keys"].values()}),
+                        "cryptographically_verified":False})
+        prev=role
+    emit({"root_history":{"roots":records,"external_root10_pin_matched":True,"authenticated":False}})
+
 def main():
     self_test()
     raw=Path(sys.argv[1]).read_bytes()
     require(len(raw)<100000,"manifest_bound")
     cfg=unique_json(raw);wheels=cfg["wheels"]
-    require(len(wheels)==29 and len({w["name"] for w in wheels})==29 and
-            sum(w["size"] for w in wheels)==14_167_606,"manifest_scope")
+    require(len(wheels)==15 and len({w["name"] for w in wheels})==15 and
+            sum(w["size"] for w in wheels)<=14_167_606,"manifest_scope")
     emit({"input_sha256":sha(raw),"platform":platform.platform(),"python":platform.python_version(),
           "python_sha256":sha(Path(sys.executable).read_bytes())})
     failed=[]
-    try:trust_check(cfg)
+    try:history_check(cfg)
     except Exception as e:
         failed.append("root_signing");emit({"error":"root_signing","code":str(e) if isinstance(e,CheckError) else type(e).__name__})
-    try:osv(wheels)
-    except Exception as e:
-        failed.append("osv");emit({"error":"osv","code":str(e) if isinstance(e,CheckError) else type(e).__name__})
+    # No repeated advisory queries. New input is the historical root chain.
     good=0
     for w in wheels:
         try:
