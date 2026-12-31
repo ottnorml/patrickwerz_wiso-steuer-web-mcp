@@ -43,6 +43,21 @@ sources:
 - id: osvbatch
   resource: https://api.osv.dev/v1/querybatch
   title: OSV batch query endpoint recorded in the advisory report
+- id: packagingpypi
+  resource: https://pypi.org/project/packaging/26.4/
+  title: Packaging 26.4 release metadata
+- id: pathspecpypi
+  resource: https://pypi.org/project/pathspec/1.1.1/
+  title: Pathspec 1.1.1 release metadata
+- id: pluggypypi
+  resource: https://pypi.org/project/pluggy/1.7.0/
+  title: Pluggy 1.7.0 release metadata
+- id: tomlkitpypi
+  resource: https://pypi.org/project/tomlkit/0.15.3/
+  title: Tomlkit 0.15.3 release metadata
+- id: trovepypi
+  resource: https://pypi.org/project/trove-classifiers/2026.9.21.13/
+  title: Trove Classifiers 2026.9.21.13 release metadata
 ---
 
 # D01 — Installation and dependencies
@@ -296,7 +311,7 @@ The initial license-file detector missed two engineering wheels: direct inspecti
 
 #### Bounded Linux build
 
-The uploaded source ZIP was reconstructed as a Git tree from its 39 regular tracked files; all blob hashes and the tree matched the exact source revision above. The baseline and candidate manifest bytes match the SHA-256 values in the previous phase. No engineering group manifest was built. The six build-only wheels were rechecked directly against the retained release/solver hashes and internal RECORD digests. The build toolchain actually used:
+The uploaded source ZIP was reconstructed as a Git tree from its 39 regular tracked files; all blob hashes and the tree matched the exact source revision above. The baseline and candidate manifest bytes match the SHA-256 values in the previous phase. No engineering group manifest was built. The six build-only wheels were rechecked directly against the retained release/solver hashes and internal RECORD digests. The pre-existing release and artifact reports (06:26 and 06:39 UTC) record project URLs, metadata, selected hashes, license/notice inventory, static wheel inspection and the dated OSV queries before the original build. The original build script records exact inventory validation before Hatchling import. Earlier investigation notes also report release-page and publisher-metadata checks before the build; the complete contemporaneous source/capability review and a separately recorded publisher/attestation approval are not retained. Do not retroactively infer those checks or supply-chain clearance. The build toolchain actually used:
 
 | Build package | Version | Wheel SHA-256 (py3-none-any) |
 | --- | --- | --- |
@@ -309,9 +324,9 @@ The uploaded source ZIP was reconstructed as a Git tree from its 39 regular trac
 
 Linux x86_64, CPython 3.13.5, direct PEP 517 Hatchling build_wheel with six extracted build-only wheels on an explicit read-only dependency path; verified the exact distribution inventory before importing Hatchling. A private minimal chroot jail with copied interpreter/libraries, no host mounts, separate user/network/mount/IPC/PID namespaces and synthetic home/XDG roots. The reviewed source trees and dependencies were staged read-only to the executing UID, scratch output separately writable. The recorded launcher used `timeout -k 2 65`, `env -i`, `unshare -U --map-users=0:0:65536 --map-groups=0:0:65536 -nmipf --kill-child --root "$R/jail" --wd /work`, and `setpriv --reuid=65534 --regid=65534 --clear-groups --bounding-set=-all --inh-caps=-all --ambient-caps=-all --no-new-privs`. Python ran with `-I -S`; the child environment was explicitly replaced. The build script bounded core dumps, CPU time (30 s), file size (16 MiB) and open file descriptors (128).
 
-Before loading the build backend, identical parent/child probes checked UID/GID 65534, empty supplementary groups, zero effective/permitted/inheritable/bounding capabilities, no_new_privs, denied new user namespace and chroot, absent external filesystem canary and host roots (/mnt/data, /proc, /sys, /dev, /root and host Python environment), no extra file descriptors 3–255, loopback-only network interfaces, IPv4 TCP to 192.0.2.1:443 (ENETUNREACH 101), and IPv6 TCP to 2001:db8::1:443 (EADDRNOTAVAIL 99). Both probes passed; these are bounded negative tests, not a proof of universal confinement. Retained launcher, build/probe scripts, tool hashes and log are in the build report. No package installer, runtime/engineering package execution, project import, browser operation or WISO call.
+In the original build, the build process directly asserted its UID/eUID (65534), then invoked a separate probe subprocess before setting resource limits and importing Hatchling. That probe process and its own child checked UID/GID 65534, empty supplementary groups, zero effective/permitted/inheritable/bounding capabilities, no_new_privs, denied new user namespace and chroot, absent external filesystem canary and host roots (/mnt/data, /proc, /sys, /dev, /root and host Python environment), no extra file descriptors 3–255, loopback-only network interfaces, IPv4 TCP to 192.0.2.1:443 (ENETUNREACH 101), and IPv6 TCP to 2001:db8::1:443 (EADDRNOTAVAIL 99). Both probes passed. The launcher controls applied to the build process and descendants, but the original full checks did not execute directly in the build process itself. These are bounded negative tests, not a proof of universal confinement. Retained launcher, build/probe scripts, tool hashes and log are in the build report. No package installer, runtime/engineering package execution, project import, browser operation or WISO call.
 
-One isolated process executed three build_wheel calls in order (baseline, candidate, candidate repeat), overall exit 0. Actual output bytes were independently reinspected; each output has 12 files, 11 hashed RECORD entries, seven source files and the original MIT license unchanged. The two candidate artifacts are byte-identical (same process/environment, not independent clean-room reproducibility).
+The original isolated process executed three build_wheel calls in order (baseline, candidate, candidate repeat), overall exit 0. At the time of the original consolidation the actual temporary output bytes were independently reinspected; each output has 12 files, 11 hashed RECORD entries, seven source files and the original MIT license unchanged. The two candidate artifacts are byte-identical (same process/environment, not independent clean-room reproducibility).
 
 | Output (wiso_steuer_mcp-0.1.0-py3-none-any.whl) | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -334,6 +349,29 @@ The following private investigation inputs/reports were retained for review; dig
 | Source ZIP of d34fade (exact Git tree above) | `a0bbe74ddbc8b30ba2d0cd69addc048bfcc00d55a8412bc6852a477ed55f5644` |
 | packaging-build-evidence.zip | `3aaa2a65bd553b900344f72637f03648e935a9be37865374c1de717f99c245e8` |
 
+#### Review follow-up: private artifact recovery and bounded repeat — 2026-12-31
+
+The original temporary project wheel files were no longer available at follow-up; the original `packaging-build-evidence.zip` contains scripts, manifests, a log and JSON results, **not** the wheel bytes. The earlier direct inspections remain historical observations. To preserve byte-level evidence, reconstruct the exact source tree and both manifest inputs from the retained ZIPs, match all six original archive digests and internal checksum manifests, and perform a new bounded build after reviewing the six actual dependency wheels. Do not represent reproduced artifacts as the original filesystem objects.
+
+Pre-execution checks for this new repeat (not backdated to the original build): exact wheel SHA-256 values match the retained resolver, release and artifact reports and separately retrieved exact-version PyPI release pages on 2026-12-31. All six wheel RECORD tables (177 hashed entries), safe regular archive paths, absence of native library extensions, .pth startup files and wheel .data relocation paths, and license-file presence/digests checked without importing the uploaded packages. The actual METADATA dependency closure on Linux CPython 3.13.5 is exactly the six build dependencies (no additional extras; Hatchling's tomli marker inactive). The retained six OSV entries were complete and empty at the earlier collection time; no fresh advisory query. The original source and candidate manifest specify a fixed Hatchling backend, static project metadata and one wheel package selection, with no configured custom build hook/plugin or dynamic project metadata. Parsed all Python files in the six wheels and recorded selected subprocess, dynamic evaluation and import call sites for capability triage: Hatchling includes binary/CLI subprocess paths and code-based version evaluation, packaging includes platform/subprocess and dynamic import paths, and pluggy enables plugin dispatch. These capabilities are reasons for confinement; the bounded build does not request those optional build paths or load unreviewed external plugins. Static triage is not a full source-to-wheel audit or proof of absence of malicious behavior.
+
+Exact selected-release origin observations (PyPI's advertised GitHub publishing identity/commit for five wheels, not independently verified cryptographic attestations; Tomlkit lists a project repository but no release provenance). License labels correspond to the included license texts inspected at follow-up; the pre-execution script checked their presence and hashes. Full distribution obligations remain open.
+
+| Release | Advertised publishing repository and commit, or project repository only | Included license |
+| --- | --- | --- |
+| Hatchling 1.33.0[^hatchpypi] | pypa/hatch @ `c93b5427189f68a1f113b7f282b5ad11cecf00f0` | MIT |
+| Packaging 26.4[^packagingpypi] | pypa/packaging @ `8fb1b46edad14e6fa2f0af581d65d7567f70e3b0` | Apache-2.0 OR BSD-2-Clause |
+| Pathspec 1.1.1[^pathspecpypi] | cpburnz/python-pathspec @ `ecf71a99ca739479d450b9830f43416ea0c519c7` | MPL-2.0 |
+| Pluggy 1.7.0[^pluggypypi] | pytest-dev/pluggy @ `4c7f6365f2dde09c11e72db67d0f615231d64c19` | MIT |
+| Tomlkit 0.15.3[^tomlkitpypi] | python-poetry/tomlkit (project metadata only; no advertised release provenance) | MIT |
+| Trove Classifiers 2026.9.21.13[^trovepypi] | pypa/trove-classifiers @ `bc832553ebe6114e7682f09bc59bda6552da37cd` | Apache-2.0 |
+
+The bounded repeat used the same Linux x86_64 / CPython 3.13.5 and exact verified Python/setpriv executable digests as the original report, a new minimal jail, read-only staged source/dependencies, no host mounts, the same namespace/privilege launcher and synthetic roots described above, and stdin from /dev/null. A separate probe-only invocation exited 0. In the actual repeat build script, the probe body was then executed **directly in the build process** and in its child before importing Hatchling, using the original UID/GID/capability/no-new-privs, filesystem, descriptor and network tests. Both passed (IPv4 ENETUNREACH 101; IPv6 EADDRNOTAVAIL 99); explicit read-only source/dependency and writable output checks passed. Resource limits and exact build dependency inventory checks were retained. One new isolated process performed all three build_wheel calls; exit 0. All three new wheels have the exact byte lengths and SHA-256 values in the original output table; every internal file digest matches the original JSON and all 33 hashed RECORD rows validate. The baseline/candidate distinction is still confined to METADATA and RECORD. No runtime or engineering installs/imports, browser execution, project import, new advisory query or WISO call. This establishes repeatability in the observed Linux environment and improved bounded process-isolation evidence, not universal confinement or macOS build/install evidence.
+
+Private follow-up archive `packaging-spike-private-evidence.zip`, SHA-256 `a038a2b4907f53e3b709c35dca4167fd0f73628ff90ce5add057fd2611ddd122`, 1,239,374 bytes, 21 members covered by SHA256SUMS (all rechecked after archive creation), plus the checksum manifest. It contains the six unchanged original evidence ZIPs (including the eight dependency wheels nested in build-review.zip), the two original metadata/artifact-check scripts, the actual three reproduced project wheels under reproduced-wheels/{baseline,candidate,candidate-repeat}/, the new staging/review, launcher, probe and build scripts, prebuild review JSON, probe/build logs, exit code and output verification JSON, and a README. Script SHA-256: metadata checker `0b8cab8599a31664879830f3817bb85528a30717850e7645eeaa17ab65265884`; artifact checker `72567366ae331975e902766856c89540551f822def632c11012ad5edb2fa6ff3`. Available as a private downloadable investigation attachment; retain it in controlled storage alongside review evidence. Chat attachment retention is not a guaranteed permanent archive. No raw reports, local paths, wheels or executable scripts are published in Git. These wheels are unapproved investigation outputs, not for installation or release.
+
+Neither the original build nor this bounded repeat supplies independent cryptographic publisher verification, a full provenance/capability/license review or the target-platform execution gate. Resolve Tomlkit's missing advertised provenance with reviewed alternate origin evidence and complete the applicable D08 review before routine dependency execution or the target build. The other 74 dependency wheels remain report-based in the private bundle.
+
 **Resolution succeeded for the four observed target-platform inputs; the packaging investigation is not closed.** The previous DNS/cache blocker is overcome on the operator's target machine, not in the Linux resolver environment. Review exact artifact origin/attestations, license and bundled/native/vendor components, tool versions and the outstanding notice findings. Establish target-platform isolation before executing build/test code; verify target build and actual reviewed lock/build/consumer constraints, group provisioning and the applicable foundation checks. Subsequent installed CLI/MCP/browser/protocol verification remains subject to D01, [D02](d02-local-interface-contracts.md) and D08, including the preproduction deny boundary. No real credentials or live WISO calls. Do not promote the experimental manifest or treat flat requirements exports as the accepted lock; no product implementation, platform support, release, or engineering foundation authorization follows from these partial results.
 
 [^uv]: [uv tool environments](https://docs.astral.sh/uv/concepts/tools/).
@@ -348,3 +386,8 @@ The following private investigation inputs/reports were retained for review; dig
 [^typerpypi]: [Typer 0.27.1 release metadata](https://pypi.org/project/typer/0.27.1/).
 [^pypijson]: [Exact-version PyPI JSON release endpoint (MCP 2.4.1 example)](https://pypi.org/pypi/mcp/2.4.1/json).
 [^osvbatch]: [OSV batch query endpoint](https://api.osv.dev/v1/querybatch).
+[^packagingpypi]: [Packaging 26.4 release metadata](https://pypi.org/project/packaging/26.4/).
+[^pathspecpypi]: [Pathspec 1.1.1 release metadata](https://pypi.org/project/pathspec/1.1.1/).
+[^pluggypypi]: [Pluggy 1.7.0 release metadata](https://pypi.org/project/pluggy/1.7.0/).
+[^tomlkitpypi]: [Tomlkit 0.15.3 release metadata](https://pypi.org/project/tomlkit/0.15.3/).
+[^trovepypi]: [Trove Classifiers 2026.9.21.13 release metadata](https://pypi.org/project/trove-classifiers/2026.9.21.13/).
