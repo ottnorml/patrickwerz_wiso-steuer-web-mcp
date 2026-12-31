@@ -43,5 +43,5 @@ The IDs below identify planning entries, not proof of existing ADR documents or 
 | D05 | Local-only vs explicit remote single-user transport/deployment | A11; before T09 |
 | D06 | Independently approved recovery-backed plan vs permanently disabled writes/manual WISO | A09,A10; before T10 |
 | D07 | Portable repository roles and manual upstream integration are fixed constraints; choose explicit role configuration or confirmed default-branch role, with ambiguous targets refused | A16; T01 governance review |
-| D08 | Minimal pinned Python, docs, REUSE and CI tools; review evidence and licenses before adoption | A12,A13,A15; before T03 |
+| [D08](../../docs/adr/d08-engineering-toolchain.md) | Minimal pinned Python, docs, REUSE and CI tools; review evidence and licenses before adoption | A12,A13,A15; before T03 |
 
