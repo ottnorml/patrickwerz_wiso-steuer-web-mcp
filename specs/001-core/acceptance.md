@@ -45,10 +45,10 @@ Parameterized routing for fallback years and special types; runtime config, unkn
 
 Temp homes test XDG/override, aliases, symlinks, permissions, corrupt state, conflicting writers, interrupted atomic write and stale locks. No unauthorized original overwrite. Sentinel secrets absent from logs/args/output/intermediates; recovery detects wrong keys/tampering. Migration requires consent and verified recovery; aborted migration preserves originals.
 
-### A08 — Local MCP contract
+### A08 — Local interface contract
 **Covers:** R08,R12,P02,P03,P06
 
-Installed stdio client initializes, lists and calls safe tool; stdout protocol only, no unexpected browser/network. Exact permitted tool set and denied unauthorized calls regardless of agent flags. Verify read side effects; unknown ones blocked. Retain interface compatibility or document reviewed differences.
+Installed stdio client initializes, lists and calls safe tool; stdout protocol only, no unexpected browser/network. Verify exact permitted operations and shared default-deny policy through installed CLI and MCP, including direct writes, generic actions, save/delete, credential export, unverified reads and indirect submission. Caller flags cannot bypass policy; denied operations cause zero unauthorized side effects. Separately authorized local admin and recovery-backed maintenance are scoped; actual tax-data writes remain disabled until the A10 write-enablement gate is verified. Retain interface compatibility or document reviewed differences.
 
 ### A09 — File and content safety
 **Covers:** R09,R10,P01,P02,P03,P04,P12
@@ -58,7 +58,9 @@ Traversal, symlink, unknown ref, format/size, existing export and prompt injecti
 ### A10 — Approval and recovery
 **Covers:** R06,R07,R10,P01,P02,P12,P13
 
-Classify effects; unknown or unsupported effects refuse. Missing recovery, consent, stale/replayed approval, wrong case/year, concurrency and unknown generic action yield zero unauthorized writes. Fault at each batch boundary preserves reconciliation evidence and blocks uncertain continuation. Verify independent recovery in isolated target; PDF alone fails. Dynamic transport allowlist tests deny direct/indirect submission without live submission tests.
+**Denial gate (before T08 real-data verification):** Classify effects; unknown or unsupported effects refuse. Missing recovery, consent, stale/replayed approval, wrong case/year, concurrency and unknown generic action yield zero unauthorized writes through CLI and MCP. A case plan never authorizes a separate account/privacy/legal agreement; unknown or failed agreement status blocks creation, and no automatic acceptance occurs. Dynamic transport allowlist tests deny direct/indirect submission without live submission tests. Before write enablement, denial tests establish that no unapproved write path exists, not that an approval execution mechanism already works.
+
+**Write-enablement gate (T10 only):** Verify the independent approval and recovery workflow in an isolated target; PDF alone fails. Fault at each batch boundary preserves reconciliation evidence and blocks uncertain continuation. Repeat denial tests with controlled writes enabled.
 
 ### A11 — Optional remote boundary
 **Covers:** R08,R11,P03,P04,P09
@@ -71,9 +73,9 @@ Default no listener. Approved isolated remote profile tests missing/wrong tokens
 Existing tests or justified equivalents execute in locked isolated environment; block unexpected networking and real home access. Relevant red/green regression evidence and coverage with exact revision/tool; no invented results. Test specific safety invariants and installed artifact/protocol.
 
 ### A13 — Change-aware CI and licensing
-**Covers:** R05,R12,R13,R16,P15,P16,P17,P18
+**Covers:** R05,R12,R13,R16,P14,P15,P16,P17,P18
 
-Test selector on prose-only, Python, dependencies, executable docs/contracts, skill, policy, deleted/renamed files, mixed and unknown changes, incomplete diff and selector edits. Prose-only does not start Python matrix; required jobs execute and final gate rejects missing/failed/cancelled/unknown evidence. Renamed integration role still works. Review gate changes independently. Pin tooling, least permissions, redacted security checks; simulate block findings and stale/failed advisory checks. License inventory and `reuse lint` pass only after reviewed attribution; missing required annotation fails. No automated upstream mutation or release. Release checks include actual SBOM/integrity/license evidence.
+Test selector on prose-only, Python, dependencies, executable docs/contracts, skill, policy, deleted/renamed files, mixed and unknown changes, incomplete diff and selector edits. Prose-only does not start Python matrix; required jobs execute and final gate rejects missing/failed/cancelled/unknown evidence. Renamed integration role still works. Review gate changes independently. Verify the reviewed pinned Python/toolchain versions, documented dependency justification and applicable style/type checks; least permissions, redacted security checks; simulate block findings and stale/failed advisory checks. License inventory and `reuse lint` pass only after reviewed attribution; missing required annotation fails. No automated upstream mutation or release. Release checks include actual SBOM/integrity/license evidence.
 
 ### A14 — Support matrix
 **Covers:** R06,R14,P02,P11
@@ -83,7 +85,7 @@ Real install/protocol/browser checks for each claimed OS/arch/Python tuple and r
 ### A15 — Native docs and routing
 **Covers:** R15,P05,P06,P08,P19
 
-Validate metadata, IDs, links, sources and index/README pairs; add/move a spec/task through local routers without changing generic agent entrypoints. A normal task can discover relevant context without loading all docs; review duplicated or irrelevant mandatory reading. No dependency of runtime skill on engineering files. English engineering/German user guidance reviewed; actual examples tested; generated reference drift checked once implemented. Decisions include alternatives, confirmation, actual approval; no fabricated evidence.
+Validate metadata, IDs, links, sources and index/README pairs; add/move a spec/task through local routers without changing generic agent entrypoints. A normal task can discover relevant context without loading all docs; review duplicated or irrelevant mandatory reading. No dependency of runtime skill on engineering files. English engineering/German user guidance reviewed; current dry-run, sample, save, agreement and credential limitations accurately disclosed without engineering dependencies; actual examples tested; generated reference drift checked once implemented. Decisions include alternatives, confirmation, actual approval; no fabricated evidence.
 
 ### A16 — Portable repository governance
 **Covers:** R06,R16,P08,P15,P16,P17

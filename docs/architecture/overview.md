@@ -29,13 +29,13 @@ The diagram is logical: not every existing call passes through guardrails. See h
 ```text
 Runtime skill / client / operator
     -> CLI / local stdio MCP [untrusted input boundary]
-    -> shared operation policy and verified case context
+    -> shared default-deny operation policy and verified case context
     -> existing parser / guardrails / REST adapter -> allowed WISO origins
     -> protected session + explicit browser/admin setup
     -> authorized file references / non-clobber export
 ```
 
-Logical capabilities and trust boundaries, not a mandate for new modules or a database. Define narrow ports only when a tested slice needs them. Untrusted tool/receipt content never authorizes operations; an agent cannot approve its own writes. Backend reads can have side effects. Optional remote transport adds independent client authentication only after local verification; never expose Buhl credentials. Runtime skill does not load development governance. Development and ordinary CI never access real tax data.
+Logical capabilities and trust boundaries, not a mandate for new modules or a database. Define narrow ports only when a tested slice needs them. Untrusted tool/receipt content never authorizes operations; an agent cannot approve its own writes. Backend reads can have side effects. Both CLI and MCP must enforce the same denial gate before real tax-data access; a case plan cannot authorize account agreements. Controlled data writes remain disabled until recovery and approval are verified. Optional remote transport adds independent client authentication only after local verification; never expose Buhl credentials. Runtime skill does not load development governance. Development and ordinary CI never access real tax data.
 
 ## Quality scenarios
 
@@ -44,7 +44,7 @@ Logical capabilities and trust boundaries, not a mandate for new modules or a da
 | Q01 | Fresh supported no-checkout environment | Installed CLI and protocol work; offline diagnosis, A01/A03 |
 | Q02 | Repeated compatible setup | Zero new downloads and session changes, A02 |
 | Q03 | Missing browser or failed child process | Controlled redacted error, no false success, A04 |
-| Q04 | Concurrent writer, case drift, stale approval | Zero unauthorized writes, A07/A10 |
+| Q04 | Concurrent writer, case drift, stale approval or alternate entry point | Zero unauthorized writes or account agreement acceptance, A07/A08/A10 |
 | Q05 | Foreign redirect, unsafe path, injected content | Zero unauthorized secret/file transfer, A06/A09 |
 | Q06 | Offline CI / prose-only diff | No real data/network access; no irrelevant Python matrix, A12/A13 |
 | Q07 | Unknown backend/year/version | Affected live operation refused; no false support claim, A06/A14 |

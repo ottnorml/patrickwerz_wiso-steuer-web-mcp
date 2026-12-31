@@ -16,6 +16,27 @@ sources:
 - id: tests
   resource: https://github.com/patrickwerz/wiso-steuer-web-mcp/tree/f524855a5c8a5168d2e487fe9d4444e446743c68/tests
   title: Existing test suite
+- id: cli
+  resource: https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/src/wiso_steuer_mcp/cli.py
+  title: CLI entry points
+- id: mcp
+  resource: https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/src/wiso_steuer_mcp/mcp_server.py
+  title: MCP tools
+- id: client
+  resource: https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/src/wiso_steuer_mcp/client.py
+  title: REST client
+- id: session
+  resource: https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/src/wiso_steuer_mcp/session.py
+  title: Authentication and session persistence
+- id: guardrails
+  resource: https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/src/wiso_steuer_mcp/guardrails.py
+  title: Field guardrails
+- id: skill
+  resource: https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/skill/wiso-steuer-assistant/SKILL.md
+  title: Runtime skill
+- id: license
+  resource: https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/LICENSE
+  title: Upstream MIT license
 ---
 
 # Core specification
@@ -24,19 +45,19 @@ Status: proposed design; not implementation or release approval. Navigate via th
 
 ## Current state and evidence
 
-Historical baseline: `f524855a5c8a5168d2e487fe9d4444e446743c68`, package version 0.1.0, shared upstream/fork revision at the review. Evidence is static source inspection plus the reported macOS ARM64/Python 3.14 installation error; no executed tests, coverage, dependency resolution, real browser smoke or live API verification. See the [baseline source](https://github.com/patrickwerz/wiso-steuer-web-mcp/tree/f524855a5c8a5168d2e487fe9d4444e446743c68). Preserve this historical observation; derive current implementation status from code, tests and actual evidence rather than maintaining a parallel status list.
+Historical baseline: `f524855a5c8a5168d2e487fe9d4444e446743c68`, package version 0.1.0, shared upstream/fork revision at the review. Evidence is static source inspection.[^baseline] A macOS ARM64/Python 3.14 installation failure was reported separately; it has not been independently reproduced. No executed tests, coverage, dependency resolution, real browser smoke or live API verification. Preserve this historical observation; derive current implementation status from code, tests and actual evidence rather than maintaining a parallel status list.
 
 | Existing capability to retain | Observed gap | Requirements |
 | --- | --- | --- |
-| Hatchling package, Typer CLI, `wiso-steuer` and `wiso-steuer-mcp` entry points | Optional Playwright and separate browser download; raw launch error; background spawn can report premature success | R01–R05 |
-| HTTPX REST client with runtime discovery, rotating state, mock transport and year routing | Undocumented API; unverified year/host contracts and implicit defaults | R06,R14 |
-| Visible Buhl SSO/2FA, persistent JSON and dedicated profile | Plaintext credentials; non-atomic writes, shared active case, uncertain logout/locking | R04,R07 |
-| 36 stdio MCP tools; declaration lifecycle, navigation/search, parsing, calculation, validation, VaSt, SteuerGPT and receipt/preview workflows | No real protocol test or enforced profile-wide authorization; generic actions and possible read side effects | R08–R10,R12 |
-| Dry-run, overwrite checks, no known submission endpoints, anonymous sample cases | Caller-controlled guardrails, arbitrary file paths, incomplete recovery and static negative checks | R09,R10,R12 |
-| German runtime skill, mapping guide and staging schema | Skill not included in Python wheel; instructions can assume saving or editor changes are harmless | R01,R08,R10,R15 |
-| MIT license, README and 32 test functions | No lockfile, CI, measured coverage or per-file licensing review | R05,R12–R16 |
+| Hatchling package, Typer CLI, `wiso-steuer` and `wiso-steuer-mcp` entry points[^packaging][^cli] | Optional Playwright and separate browser download; launch errors lack a dedicated handler; background spawn can report premature success[^session] | R01–R05 |
+| HTTPX REST client with runtime discovery, rotating state, mock transport and year routing[^client][^tests] | Undocumented API; unverified year/host contracts and implicit defaults[^cli][^mcp] | R06,R14 |
+| Visible Buhl SSO/2FA, persistent JSON and dedicated profile[^session] | Plaintext credentials; non-atomic writes, shared active case, uncertain logout/locking[^session] | R04,R07 |
+| 36 stdio MCP tools; declaration lifecycle, navigation/search, parsing, calculation, validation, VaSt, SteuerGPT and receipt/preview workflows[^mcp] | No real protocol test or enforced profile-wide authorization; generic actions and possible read side effects[^tests][^cli][^mcp][^skill] | R08–R10,R12 |
+| Dry-run, overwrite checks, no known submission endpoints, anonymous sample cases[^guardrails][^mcp][^tests] | Caller-controlled guardrails, arbitrary file paths, incomplete recovery and static negative checks; declaration creation attempts account agreement acceptance and suppresses WisoError[^cli][^mcp][^client][^tests] | R09,R10,R12 |
+| German runtime skill, mapping guide and staging schema[^skill][^baseline] | Wheel configuration excludes the skill; runtime instructions assume saving and editor changes are safe[^packaging][^skill] | R01,R08,R10,R15 |
+| MIT license, README and 32 test functions[^license][^baseline][^tests] | No lockfile, CI, measured coverage or per-file licensing review in the baseline[^baseline][^tests] | R05,R12–R16 |
 
-Declared dependencies at baseline: Python >=3.12; `httpx>=0.27`, `typer>=0.12`, `mcp>=2.0.0`; optional `auth` (`playwright>=1.44`) and `dev` (`pytest>=8.0`); build `hatchling` without a stated bound. Test functions: client 11, guardrails 4, MCP/CLI 8, parser 5, safety 4. Counts are not test results. Client uses `httpx.MockTransport`; MCP registry tests depend on private SDK internals. No dedicated installation, protocol or session suite. Inspect the immutable baseline `pyproject.toml`, `tests/`, `src/wiso_steuer_mcp/` and `skill/` for detail.
+Declared dependencies at baseline: Python >=3.12; `httpx>=0.27`, `typer>=0.12`, `mcp>=2.0.0`; optional `auth` (`playwright>=1.44`) and `dev` (`pytest>=8.0`); build `hatchling` without a stated bound.[^packaging] Test functions: client 11, guardrails 4, MCP/CLI 8, parser 5, safety 4. Counts are not test results. Client uses `httpx.MockTransport`; MCP registry tests depend on private SDK internals. No dedicated installation, protocol or session suite.[^tests]
 
 ## Goal and scope
 
@@ -78,7 +99,7 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 
 - Prefer official interfaces; approve D03 after API/contract/license/risk review before live calls. No claim of Buhl endorsement. Offline synthetic transports allowed before approval; live checks explicitly scoped.
 - Central host/operation allowlist; no credentials to foreign redirects/origins. Unknown contracts, versions or years block affected operations. Preserve compatibility of CLI, MCP schemas, config, state and skill except documented, reviewed safety changes.
-- Baseline fallback product years 2020–2027 imply EST tax-year candidates 2019–2026; `FREIBETRAG`, `FSE`, `VA` use the same year. No support claim from routing alone. Explicit or verified active year/type/case identity; no silent defaults for case-specific actions.
+- Baseline fallback product years 2020–2027 imply EST tax-year candidates 2019–2026; `FREIBETRAG`, `FSE`, `VA` use the same year.[^client] No support claim from routing alone. Explicit or verified active year/type/case identity; no silent defaults for case-specific actions.
 
 ### R07 — Credentials, sessions and paths
 
@@ -86,9 +107,9 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 - Portable XDG-aware paths, absolute explicit overrides, preserve `WISO_SESSION_DIR` compatibility where safe; no ambiguous aliases/symlinks. Owner-only access, atomic writes, cross-process locks and consistent case binding. Unknown state or competing writers fail closed; no forced kills.
 - No silent session migration/overwrite/deletion. Distinguish local logout/profile cleanup from server revocation; preserve original and require recovery/consent under R10.
 
-### R08 — Local MCP and least privilege
+### R08 — Local interfaces and least privilege
 
-- Default local stdio, no network listener/tunnel. Test installed protocol initialize, tools/list and safe tools/call. Server-enforced exact allowlist for verified read-only profile; deny unknown, generic write/admin/delete/submission actions and credential export.
+- Default local stdio, no network listener/tunnel. Test installed protocol initialize, tools/list and safe tools/call. A shared default-deny operation policy MUST enforce the verified read-only profile across CLI and MCP before real tax data is accessible. Explicitly allow only verified observations and separately authorized local admin or recovery-backed maintenance operations. Deny unknown, unauthorized writes, generic actions, save/delete, submission and credential export regardless of entry point; no legacy bypass. Actual approved tax-data mutations remain disabled until R10 is verified.
 - Assess actual backend and local side effects rather than method names or HTTP verbs. Tool descriptions, caller flags and skill prompts are not authorization. Agent content cannot elevate capabilities. Preserve compatible public interfaces where safe; document deliberately disabled operations.
 
 ### R09 — File and content boundaries
@@ -100,7 +121,7 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 
 - Classify operation by verified side effects: offline observation, local setup, authentication, backend observation, reversible maintenance, data mutation, destructive mutation, forbidden submission. Setup/SSO are explicit local admin actions; assess changes to existing durable state, obtain recovery records and separate consent where applicable. Unknown classification blocks execution.
 - Destructive operations require independently recoverable, verified full backup and explicit approval; reversible maintenance requires verified prior recovery records and separate consent. Case mutations require verified target, data revision, scope, effects and recovery; if external recovery is unavailable, keep affected mutation disabled. Preview PDF is not full backup.
-- Separate immutable plan and independent operator approval from execution; bind approval to exact changes, case/type/year and revision, expiry and single use. Reject drift/replay. Stop on partial failure or unknown dialog; reconcile verified applied changes, no unproved rollback. Redacted audit evidence. Never implement or permit binding ELSTER/ABA/form submission, including indirect actions.
+- Separate immutable plan and independent operator approval from execution; bind approval to exact changes, case/type/year and revision, expiry and single use. Reject drift/replay. Stop on partial failure or unknown dialog; reconcile verified applied changes, no unproved rollback. Redacted audit evidence. Account, privacy or legal agreements require separate informed direct user action in WISO (or independently verified specific consent if a reviewed integration is authorized); never auto-accept them as part of case creation or ignore an unknown/failed agreement status. Never implement or permit binding ELSTER/ABA/form submission, including indirect actions.
 
 ### R11 — Optional remote operation
 
@@ -127,9 +148,20 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 ### R15 — Documentation and decisions
 
 - Engineering English, user/tax guidance German; preserve domain identifiers and existing language interfaces. No duplicate bilingual docs. Use concise domain routers, not mandatory central traversal or direct task paths in generic entrypoints. Stable R/A/T/D IDs and single canonical source; relevant cross-references permitted. OKF v0.3 metadata, source evidence, indexes/README pairs and link/traceability validation; no conformance claim without validation.
-- arc42 current/target views and quality scenarios; MADR decisions when needed with explicit approval. Development governance separate from self-contained runtime skill. Generate actual CLI/MCP references deterministically when introduced; distinguish plans from verified instructions; Diátaxis task guidance tested on installed artifact. Preserve evidence in tests/PRs, not redundant review docs.
+- arc42 current/target views and quality scenarios; MADR decisions when needed with explicit approval. Development governance separate from self-contained runtime skill. Generate actual CLI/MCP references deterministically when introduced; distinguish plans from verified instructions; Diátaxis task guidance tested on installed artifact. User guidance MUST disclose current safety limitations without requiring development docs; avoid implying universal dry-run, harmless sample access or safe automatic save. Preserve evidence in tests/PRs, not redundant review docs.
 
 ### R16 — Repository, review and release
 
 - Upstream-compatible, owner/remote/branch-independent code, docs and CI; resolve role configuration and confirmed integration target, preserve optional mirror and upstream history. No automatic upstream sync, integration PR or merge. No hidden repo-specific defaults. Scoped topic branches, English Conventional Commits and atomic changes; validate own introduced history, not imported historical commits.
 - Review exact head/base, R/A/T references, applicable decisions, actual results and findings; explicit owner merge/release approval. Keep curated changelog/SemVer, no invented dates/tags; preserve MIT notices and verified SPDX mapping. No publication before license/security/compatibility/provenance review.
+
+[^baseline]: [Historical upstream source tree](https://github.com/patrickwerz/wiso-steuer-web-mcp/tree/f524855a5c8a5168d2e487fe9d4444e446743c68).
+[^packaging]: [Package metadata](https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/pyproject.toml).
+[^tests]: [Existing test suite](https://github.com/patrickwerz/wiso-steuer-web-mcp/tree/f524855a5c8a5168d2e487fe9d4444e446743c68/tests).
+[^cli]: [CLI entry points](https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/src/wiso_steuer_mcp/cli.py).
+[^mcp]: [MCP tools](https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/src/wiso_steuer_mcp/mcp_server.py).
+[^client]: [REST client](https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/src/wiso_steuer_mcp/client.py).
+[^session]: [Authentication and session persistence](https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/src/wiso_steuer_mcp/session.py).
+[^guardrails]: [Field guardrails](https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/src/wiso_steuer_mcp/guardrails.py).
+[^skill]: [Runtime skill](https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/skill/wiso-steuer-assistant/SKILL.md).
+[^license]: [Upstream MIT license](https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/LICENSE).
