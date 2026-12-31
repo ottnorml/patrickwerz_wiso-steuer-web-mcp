@@ -1,5 +1,5 @@
 name: Spike evidence
-run-name: Spike · ${{ github.ref_name }} · T03 remaining source and root history
+run-name: Spike · ${{ github.ref_name }} · T03 native advisory candidates and generated versions
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   static-evidence:
-    name: T03 / remaining source and historical root comparison
+    name: T03 / source-lock advisory and generated-version checks
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

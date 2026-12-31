@@ -1,56 +1,1355 @@
 {
+  "rust_candidates": [
+    {
+      "name": "ahash",
+      "version": "0.8.12",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "aho-corasick",
+      "version": "1.1.3",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "anyhow",
+      "version": "1.0.102",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "arrayvec",
+      "version": "0.7.8",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "asn1",
+      "version": "0.24.1",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "asn1",
+      "version": "0.25.1",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "asn1_derive",
+      "version": "0.24.1",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "asn1_derive",
+      "version": "0.25.1",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "autocfg",
+      "version": "1.3.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "base64",
+      "version": "0.23.1",
+      "source_locks": [
+        "cryptography",
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "bitflags",
+      "version": "2.11.1",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "bitflags",
+      "version": "2.13.2",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "bitflags",
+      "version": "2.9.1",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "bitvec",
+      "version": "1.0.1",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "block-buffer",
+      "version": "0.12.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "bumpalo",
+      "version": "3.19.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "cc",
+      "version": "1.12.0",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "cc",
+      "version": "1.2.60",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.4",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.5",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "chacha20",
+      "version": "0.10.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "const-oid",
+      "version": "0.10.2",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "cpufeatures",
+      "version": "0.3.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "crypto-common",
+      "version": "0.2.1",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "digest",
+      "version": "0.11.2",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "displaydoc",
+      "version": "0.2.5",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "enum_dispatch",
+      "version": "0.3.13",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "equivalent",
+      "version": "1.0.2",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "equivalent",
+      "version": "1.0.3",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "find-msvc-tools",
+      "version": "0.1.16",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "find-msvc-tools",
+      "version": "0.1.9",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "foldhash",
+      "version": "0.1.5",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "foldhash",
+      "version": "0.2.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "foreign-types",
+      "version": "0.3.2",
+      "source_locks": [
+        "cryptography",
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "foreign-types-shared",
+      "version": "0.1.1",
+      "source_locks": [
+        "cryptography",
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "form_urlencoded",
+      "version": "1.2.2",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "funty",
+      "version": "2.0.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "getrandom",
+      "version": "0.3.3",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "getrandom",
+      "version": "0.4.2",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.15.5",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.17.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.17.1",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "heck",
+      "version": "0.5.0",
+      "source_locks": [
+        "cryptography",
+        "pydantic-core",
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "hex",
+      "version": "0.4.3",
+      "source_locks": [
+        "pydantic-core",
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "hybrid-array",
+      "version": "0.4.10",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "icu_collections",
+      "version": "1.5.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "icu_locid",
+      "version": "1.5.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "icu_locid_transform",
+      "version": "1.5.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "icu_locid_transform_data",
+      "version": "1.5.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "icu_normalizer",
+      "version": "1.5.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "icu_normalizer_data",
+      "version": "1.5.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "icu_properties",
+      "version": "1.5.1",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "icu_properties_data",
+      "version": "1.5.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "icu_provider",
+      "version": "1.5.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "icu_provider_macros",
+      "version": "1.5.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "id-arena",
+      "version": "2.3.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "1.1.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "idna_adapter",
+      "version": "1.2.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "indexmap",
+      "version": "2.14.0",
+      "source_locks": [
+        "pydantic-core",
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.11",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.18",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.19",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "jiter",
+      "version": "0.19.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "js-sys",
+      "version": "0.3.77",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "leb128fmt",
+      "version": "0.1.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "lexical-parse-float",
+      "version": "1.0.6",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "lexical-parse-integer",
+      "version": "1.0.6",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "lexical-util",
+      "version": "1.0.7",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "libc",
+      "version": "0.2.185",
+      "source_locks": [
+        "pydantic-core",
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "libc",
+      "version": "0.2.191",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "litemap",
+      "version": "0.7.3",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "log",
+      "version": "0.4.27",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "log",
+      "version": "0.4.29",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "lru",
+      "version": "0.18.5",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "memchr",
+      "version": "2.7.4",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "memchr",
+      "version": "2.8.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "num-bigint",
+      "version": "0.4.6",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "num-integer",
+      "version": "0.1.46",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "num-traits",
+      "version": "0.2.19",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "once_cell",
+      "version": "1.21.3",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "once_cell",
+      "version": "1.21.4",
+      "source_locks": [
+        "cryptography",
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "openssl",
+      "version": "0.10.81",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "openssl",
+      "version": "0.10.82",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "openssl-macros",
+      "version": "0.1.1",
+      "source_locks": [
+        "cryptography",
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "openssl-src",
+      "version": "300.6.0+3.6.2",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "openssl-sys",
+      "version": "0.9.117",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "openssl-sys",
+      "version": "0.9.118",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "pem",
+      "version": "4.0.0",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "percent-encoding",
+      "version": "2.3.2",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "pkg-config",
+      "version": "0.3.33",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "pkg-config",
+      "version": "0.3.34",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "portable-atomic",
+      "version": "1.13.1",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "portable-atomic",
+      "version": "1.15.0",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "portable-atomic",
+      "version": "1.6.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "prettyplease",
+      "version": "0.2.37",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.106",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "source_locks": [
+        "cryptography",
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "pyo3",
+      "version": "0.29.2",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "pyo3",
+      "version": "0.30.1",
+      "source_locks": [
+        "cryptography",
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "pyo3-build-config",
+      "version": "0.29.2",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "pyo3-build-config",
+      "version": "0.30.1",
+      "source_locks": [
+        "cryptography",
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "pyo3-ffi",
+      "version": "0.29.2",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "pyo3-ffi",
+      "version": "0.30.1",
+      "source_locks": [
+        "cryptography",
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "pyo3-macros",
+      "version": "0.29.2",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "pyo3-macros",
+      "version": "0.30.1",
+      "source_locks": [
+        "cryptography",
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "pyo3-macros-backend",
+      "version": "0.29.2",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "pyo3-macros-backend",
+      "version": "0.30.1",
+      "source_locks": [
+        "cryptography",
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "quote",
+      "version": "1.0.44",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "quote",
+      "version": "1.0.45",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "quote",
+      "version": "1.0.47",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "r-efi",
+      "version": "5.2.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "r-efi",
+      "version": "6.0.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "radium",
+      "version": "0.7.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "rand",
+      "version": "0.10.2",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "rand_core",
+      "version": "0.10.1",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "regex",
+      "version": "1.13.1",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "regex-automata",
+      "version": "0.4.18",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "regex-syntax",
+      "version": "0.8.11",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "self_cell",
+      "version": "1.3.0",
+      "source_locks": [
+        "cryptography",
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "semver",
+      "version": "1.0.28",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "serde",
+      "version": "1.0.228",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "serde",
+      "version": "1.0.229",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "serde_core",
+      "version": "1.0.228",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "serde_core",
+      "version": "1.0.229",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "serde_derive",
+      "version": "1.0.228",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "serde_derive",
+      "version": "1.0.229",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.149",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.151",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "sha2",
+      "version": "0.11.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "shlex",
+      "version": "1.3.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "shlex",
+      "version": "2.0.1",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.2",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "speedate",
+      "version": "0.18.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "stable_deref_trait",
+      "version": "1.2.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "strum",
+      "version": "0.28.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "strum_macros",
+      "version": "0.28.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "syn",
+      "version": "2.0.117",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "syn",
+      "version": "2.0.119",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "syn",
+      "version": "2.0.82",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "syn",
+      "version": "3.0.10",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "syn",
+      "version": "3.0.6",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "synstructure",
+      "version": "0.13.1",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "tap",
+      "version": "1.0.1",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "target-lexicon",
+      "version": "0.13.4",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "target-lexicon",
+      "version": "0.13.5",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "target-lexicon",
+      "version": "0.13.6",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "tinystr",
+      "version": "0.7.6",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "typenum",
+      "version": "1.19.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.12",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.24",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.27",
+      "source_locks": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "unicode-xid",
+      "version": "0.2.6",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "url",
+      "version": "2.5.8",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "utf16_iter",
+      "version": "1.0.5",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "utf8_iter",
+      "version": "1.0.4",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "uuid",
+      "version": "1.23.4",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "vcpkg",
+      "version": "0.2.15",
+      "source_locks": [
+        "cryptography",
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "version_check",
+      "version": "0.9.5",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "wasi",
+      "version": "0.14.2+wasi-0.2.4",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "wasip2",
+      "version": "1.0.2+wasi-0.2.9",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "wasip3",
+      "version": "0.4.0+wasi-0.3.0-rc-2026-01-06",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "wasm-bindgen",
+      "version": "0.2.100",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "wasm-bindgen-backend",
+      "version": "0.2.100",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "wasm-bindgen-macro",
+      "version": "0.2.100",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "wasm-bindgen-macro-support",
+      "version": "0.2.100",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "wasm-bindgen-shared",
+      "version": "0.2.100",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "wasm-encoder",
+      "version": "0.244.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "wasm-metadata",
+      "version": "0.244.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "wasmparser",
+      "version": "0.244.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "wit-bindgen",
+      "version": "0.51.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "wit-bindgen-core",
+      "version": "0.51.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "wit-bindgen-rt",
+      "version": "0.39.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "wit-bindgen-rust",
+      "version": "0.51.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "wit-bindgen-rust-macro",
+      "version": "0.51.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "wit-component",
+      "version": "0.244.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "wit-parser",
+      "version": "0.244.0",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "write16",
+      "version": "1.0.0",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "writeable",
+      "version": "0.5.5",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "wyz",
+      "version": "0.5.1",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "yoke",
+      "version": "0.7.4",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "yoke-derive",
+      "version": "0.7.4",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "zerocopy",
+      "version": "0.8.25",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "zerocopy-derive",
+      "version": "0.8.25",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "zerofrom",
+      "version": "0.1.4",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "zerofrom-derive",
+      "version": "0.1.4",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "zerovec",
+      "version": "0.10.4",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "zerovec-derive",
+      "version": "0.10.3",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    },
+    {
+      "name": "zmij",
+      "version": "1.0.21",
+      "source_locks": [
+        "rfc3161-client"
+      ]
+    },
+    {
+      "name": "zmij",
+      "version": "1.0.6",
+      "source_locks": [
+        "pydantic-core"
+      ]
+    }
+  ],
   "wheels": [
-    {
-      "name": "cryptography",
-      "version": "51.0.1",
-      "file": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
-      "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54",
-      "size": 4922676,
-      "metadata_sha256": "ded529ae70bd0d96088af3745376f28a814adf41f465b5ec89d482dc112eed00",
-      "provenance_sha256": "4f59b730a2c5852408eac730dabac79b94f1ad7ab1b08fd1497cd0f2d5819ee2",
-      "source": [
-        "pyca/cryptography",
-        "0221b028c126b682abadbc37f56f6ca2a2a453f3",
-        [
-          "src"
-        ],
-        true
-      ]
-    },
-    {
-      "name": "packaging",
-      "version": "26.4",
-      "file": "packaging-26.4-py3-none-any.whl",
-      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
-      "size": 140049,
-      "metadata_sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62",
-      "provenance_sha256": "763dd3ea51fdff6f7cff936b9c1093a433ea52d698e36a665a844b716c2cabf6",
-      "source": [
-        "pypa/packaging",
-        "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
-        [
-          "src"
-        ],
-        true
-      ]
-    },
-    {
-      "name": "pydantic",
-      "version": "2.14.4",
-      "file": "pydantic-2.14.4-py3-none-any.whl",
-      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
-      "size": 494865,
-      "metadata_sha256": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae",
-      "provenance_sha256": "f1d4fbfd822418548ba7a29ee5cc7d1e8f641fbce8a9924f85e794afab496441",
-      "source": [
-        "pydantic/pydantic",
-        "1642a816171707dd8c58da6fff8061a59348402c",
-        [
-          ""
-        ],
-        true
-      ]
-    },
     {
       "name": "urllib3",
       "version": "2.8.1",
@@ -65,39 +1364,23 @@
         [
           "src"
         ],
-        true
+        false
       ]
     },
     {
-      "name": "pyjwt",
-      "version": "2.15.1",
-      "file": "pyjwt-2.15.1-py3-none-any.whl",
-      "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
-      "size": 33860,
-      "metadata_sha256": "1ea0c9f139b8c928276b3628af165955f6f764491448a6ad8f103cdcbb382da3",
-      "provenance_sha256": "3773344886003a22345a90c97a2b72daf2c1445773b5991bf2309622a4974491",
+      "name": "rfc3161-client",
+      "version": "1.0.9",
+      "file": "rfc3161_client-1.0.9-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "fac3f440a507555e684dc5daba75e33dc08f0f45fdefa48448f19001233a6b21",
+      "size": 2415566,
+      "metadata_sha256": "422194bfd587158c826d990282605a62c58cc7008d0f031ba4614d951d85c75d",
+      "provenance_sha256": "ce01cdf68f6e01f8b31c7295199ea99ed13b43b44440e44db002f1fcaa97d080",
       "source": [
-        "jpadilla/pyjwt",
-        "7d5ef55e42ce42221f58dc49943e92ccad1fa66a",
-        [
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "sigstore-rekor-types",
-      "version": "0.0.18",
-      "file": "sigstore_rekor_types-0.0.18-py3-none-any.whl",
-      "sha256": "b62bf38c5b1a62bc0d7fe0ee51a0709e49311d137c7880c329882a8f4b2d1d78",
-      "size": 20610,
-      "metadata_sha256": "acd103ce32eecfb9ee209d10e68d509e60ec7b8e9b8a0332858f7eeb6f2b17a5",
-      "provenance_sha256": "be021c86fcfba6fea973bc66139d3804c7e39ba520b194ed832a7d0753103541",
-      "source": [
-        "sigstore/sigstore-rekor-types",
-        "da0fb863dd8dca56f2c114f6fdc1df80230c1954",
+        "trailofbits/rfc3161-client",
+        "0b64b07260532624957e1dce2186a128c97de8aa",
         [
           "src",
+          "python",
           ""
         ],
         true
@@ -117,159 +1400,12 @@
         [
           "src"
         ],
-        true
-      ]
-    },
-    {
-      "name": "cffi",
-      "version": "2.1.1",
-      "file": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-      "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
-      "size": 221822,
-      "metadata_sha256": "558bafb9093a8e790175d9ecff9688382981d744877dad86fd6770db0f4dc918",
-      "provenance_sha256": null,
-      "source": [
-        "python-cffi/cffi",
-        "fd33e7700f0ebafe6f30bd5053f13327221b77a2",
-        [
-          "src",
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "annotated-types",
-      "version": "0.9.0",
-      "file": "annotated_types-0.9.0-py3-none-any.whl",
-      "sha256": "aaec44242fa1ca64010f6ee8b9f5c19108ad9d0ffed1bdf51a6676c639261ed0",
-      "size": 13501,
-      "metadata_sha256": "616ee65982f57fd71b1b38656646a51c2e0e6b955d5696d5b5bf806999b50960",
-      "provenance_sha256": "67f63c3ebb482b241755abdc3d73c5a54a0e5a4996af346b3691de606e34722d",
-      "source": [
-        "annotated-types/annotated-types",
-        "542f06d36e28f7192eae1cf74340afe638924130",
-        [
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "pydantic-core",
-      "version": "2.50.5",
-      "file": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-      "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
-      "size": 2264846,
-      "metadata_sha256": "e2974df53f117ed0aa9af6b0ca3de6ee75ec50e774cf8a7499c8f80eaca07b75",
-      "provenance_sha256": null,
-      "source": [
-        "pydantic/pydantic",
-        "1642a816171707dd8c58da6fff8061a59348402c",
-        [
-          "pydantic-core/python"
-        ],
-        true
-      ]
-    },
-    {
-      "name": "typing-extensions",
-      "version": "4.16.0",
-      "file": "typing_extensions-4.16.0-py3-none-any.whl",
-      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
-      "size": 45571,
-      "metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
-      "provenance_sha256": "9ecac9fbc4d8ae992987c9cb12490672f82a57de80c26979771e921489ab96d6",
-      "source": [
-        "python/typing_extensions",
-        "f29cd28d8ed7642cafb1d18daf5aa41be6a5c0aa",
-        [
-          "src"
-        ],
-        true
-      ]
-    },
-    {
-      "name": "typing-inspection",
-      "version": "0.4.5",
-      "file": "typing_inspection-0.4.5-py3-none-any.whl",
-      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
-      "size": 14874,
-      "metadata_sha256": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec",
-      "provenance_sha256": "11761af16a7f43c43190fd7f73b358f563b66136b02f3f7ca40f5f48b568c48c",
-      "source": [
-        "pydantic/typing-inspection",
-        "ac51ff60a324975c2217a977362f99f28e2d9993",
-        [
-          "src"
-        ],
-        true
-      ]
-    },
-    {
-      "name": "markdown-it-py",
-      "version": "4.4.0",
-      "file": "markdown_it_py-4.4.0-py3-none-any.whl",
-      "sha256": "54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad",
-      "size": 100181,
-      "metadata_sha256": "6d6998affd79e1e66d2f9c625bdaecd16dd1092ac3d415420bafc7a2ce981761",
-      "provenance_sha256": "d68a69d950a1e856cf2540d5b2b4a8bc539ae1ce8c4d314256762ec2421af89b",
-      "source": [
-        "executablebooks/markdown-it-py",
-        "08b742a244a729969f627d749039567b9f5789ed",
-        [
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "mdurl",
-      "version": "0.1.2",
-      "file": "mdurl-0.1.2-py3-none-any.whl",
-      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
-      "size": 9979,
-      "metadata_sha256": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d",
-      "provenance_sha256": null,
-      "source": [
-        "executablebooks/mdurl",
-        "596bf1c8752de45fa576a52c315d6d8cc5bb1a4e",
-        [
-          "src",
-          ""
-        ],
-        true
-      ]
-    },
-    {
-      "name": "idna",
-      "version": "3.22",
-      "file": "idna-3.22-py3-none-any.whl",
-      "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
-      "size": 70668,
-      "metadata_sha256": "cd6f4b1f0b35d68da5da0e00fafbc5880c3624709bc4cf77759b34e3608e0416",
-      "provenance_sha256": "00546b502eb2611f7e6cfeba47c3a5495e0beac296486cd83d565f69aabb409e",
-      "source": [
-        "kjd/idna",
-        "cb49ceaf1293768c75fb9489befcafaaa327d89a",
-        [
-          ""
-        ],
-        true
+        false
       ]
     }
   ],
-  "root_signing": {
-    "repo": "sigstore/root-signing",
-    "commit": "c2f8b701c96d69c30d2da77bf82d361075df1f2d",
-    "paths": {
-      "metadata/root.json": "27aea7e372aa7864065174f0661784fcf8b0e28b1dbfebeada31a0f1fb19167f",
-      "targets/trusted_root.json": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66",
-      "targets/signing_config.v0.2.json": "9711a6d5375706957a4859af31c5866a4474f81f0544f9f4b76c9c4f4c8a539c"
-    },
-    "bootstrap_v10_sha256": "836bff947925edfc23eb9ce17af66fb1e43bb5e2bdd240520985ae52b585eae9",
-    "root1_git_blob": "dcc71f963a81a192da95cda84e7b632084d0e417"
-  },
-  "prior_run": 52983467975,
-  "prior_job": 164048072916
+  "version_paths": {
+    "urllib3": "urllib3/_version.py",
+    "platformdirs": "platformdirs/version.py"
+  }
 }
