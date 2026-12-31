@@ -14,7 +14,7 @@ Proposed gates, not passing-test claims. Use synthetic fixtures unless a separat
 ### A01 — Installed package
 **Covers:** R01,R05,R15,P05,P09
 
-Fresh no-checkout uvx, tool and wheel installs expose both entry points; help, import, diagnosis and MCP initialize have no browser download or session mutation. Auth-extra compatibility tested per D01. Runtime skill works without development tree; its chosen distribution is verified separately. Test from another cwd and arbitrary source ref.
+Fresh no-checkout uvx, tool and wheel installs expose both entry points; help, import, diagnosis and MCP initialize have no browser download or session mutation. Auth-extra compatibility tested against the reviewed packaging decision. Runtime skill works without development tree; its chosen distribution is verified separately. Test from another cwd and arbitrary source ref.
 
 ### A02 — Browser provisioning
 **Covers:** R02,R05,P01,P03,P09
@@ -59,9 +59,9 @@ Traversal, symlink, unknown ref, format/size, existing export and prompt injecti
 ### A10 — Approval and recovery
 **Covers:** R06,R07,R10,P01,P02,P12,P13
 
-**Denial gate (before T08 real-data verification):** Classify effects; unknown or unsupported effects refuse. Missing recovery, consent, stale/replayed approval, wrong case/year, concurrency and unknown generic action yield zero unauthorized writes through CLI and MCP. A case plan never authorizes a separate account/privacy/legal agreement; unknown or failed agreement status blocks creation, and no automatic acceptance occurs. Dynamic transport allowlist tests deny direct/indirect submission without live submission tests. Before write enablement, denial tests establish that no unapproved write path exists, not that an approval execution mechanism already works.
+**Denial gate (before real-data verification):** Classify effects; unknown or unsupported effects refuse. Missing recovery, consent, stale/replayed approval, wrong case/year, concurrency and unknown generic action yield zero unauthorized writes through CLI and MCP. A case plan never authorizes a separate account/privacy/legal agreement; unknown or failed agreement status blocks creation, and no automatic acceptance occurs. Dynamic transport allowlist tests deny direct/indirect submission without live submission tests. Before write enablement, denial tests establish that no unapproved write path exists, not that an approval execution mechanism already works.
 
-**Write-enablement gate (T10 only):** Verify the independent approval and recovery workflow in an isolated target; PDF alone fails. Fault at each batch boundary preserves reconciliation evidence and blocks uncertain continuation. Repeat denial tests with controlled writes enabled.
+**Write-enablement gate (controlled mutation scope only):** Verify the independent approval and recovery workflow in an isolated target; PDF alone fails. Fault at each batch boundary preserves reconciliation evidence and blocks uncertain continuation. Repeat denial tests with controlled writes enabled.
 
 ### A11 — Optional remote boundary
 **Covers:** R08,R11,P03,P04,P09
@@ -86,7 +86,7 @@ Real install/protocol/browser checks for each claimed OS/arch/Python tuple and r
 ### A15 — Native docs and routing
 **Covers:** R15,P05,P06,P08,P19
 
-Validate metadata, IDs, links, sources and index/README pairs; add/move a spec/task through local routers without changing generic agent entrypoints. A normal task can discover relevant context without loading all docs; review duplicated or irrelevant mandatory reading. No dependency of runtime skill on engineering files. English engineering/German user guidance reviewed; current dry-run, sample, save, agreement and credential limitations accurately disclosed without engineering dependencies; actual examples tested; generated reference drift checked once implemented. Decisions include alternatives, confirmation, actual approval; no fabricated evidence.
+Validate metadata, IDs, links, sources and index/README pairs against the document-reference convention. Deterministic checks resolve each task/ADR artifact reference uniquely to its existing record via a direct link or domain router; verify identity, target existence and explicit lifecycle metadata where applicable, including consistency of displayed status with the canonical record. Test valid backlog dependencies, valid existing draft/accepted references, unknown or ambiguous IDs, missing/deleted targets and inconsistent explicit status. A planning ID alone is not an artifact reference target; descriptive prerequisites remain valid. Review prose separately for semantic misuse, including drafts treated as approval; no automated interpretation of arbitrary prose, second registry or blanket ban on valid record IDs. Add/move an existing spec/task through local routers without changing generic agent entrypoints. A normal task can discover relevant context without loading all docs; review duplicated or irrelevant mandatory reading. No dependency of runtime skill on engineering files. English engineering/German user guidance reviewed; current dry-run, sample, save, agreement and credential limitations accurately disclosed without engineering dependencies; actual examples tested; generated reference drift checked once implemented. Decisions include alternatives and confirmation; drafts identify pending approval, accepted decisions require actual approval evidence in the canonical record. No fabricated evidence.
 
 ### A16 — Portable repository governance
 **Covers:** R06,R16,P08,P15,P16,P17

@@ -9,7 +9,7 @@ tags:
 
 # Implementation backlog
 
-Status: T01 governance baseline merged; T02 decision records proposed and resolution evidence open; implementation tasks remain open. See the [core router](index.md). Select relevant acceptance criteria before implementation. The acceptance column identifies evidence or gate subsets; design and partial checks never count as full acceptance. Record which checks ran, which remain open, and cumulative gate results before enabling a capability. No production authorization. Preserve IDs from the initial draft.
+Status: governance baseline merged; package-resolution evidence and implementation tasks remain open. See the [core router](index.md). Select relevant acceptance criteria before implementation. The acceptance column identifies evidence or gate subsets; design and partial checks never count as full acceptance. Record which checks ran, which remain open, and cumulative gate results before enabling a capability. No production authorization. Preserve planning IDs. Work items below are backlog entries, not claims that detailed task documents exist. Their prerequisite IDs express planned dependencies only; actual decisions, implementation and evidence require separate verification.
 
 | ID | Deliverable | Acceptance | Prerequisites |
 | --- | --- | --- | --- |
@@ -32,12 +32,12 @@ P0/P0+ prove installability, not safe production operation. Their shared default
 
 ## Decision candidates
 
-Use the [decision router](../../docs/adr/index.md) for proposed or accepted MADR records. D01 and D02 are proposed; the actual package-resolution evidence remains open. Create other MADRs only when needed. Proposed directions do not authorize execution.
+The IDs below identify planning entries, not proof of existing ADR documents or accepted decisions. Use the [decision router](../../docs/adr/index.md) to find existing records. Create and link an individual MADR from its planning entry when needed, retaining its planning ID. The record is the canonical source of lifecycle status and approval evidence; do not maintain a separate status in the backlog. A candidate or draft does not authorize implementation.
 
 | ID | Question and options | Confirmation |
 | --- | --- | --- |
-| D01 | Standard install includes login dependencies; choose direct Playwright dependency or equivalent standard provisioning, auth-extra compatibility, verified constraints vs artifact pins, independent skill distribution | A01,A02,A05; before T04 |
-| D02 | Required setup/doctor/login/child status contracts: choose JSON/exit schema, compatible mapping and child status mechanism | A02,A03,A04,A08; before T04/T05 |
+| [D01](../../docs/adr/d01-installation-and-dependencies.md) | Standard install includes login dependencies; choose direct Playwright dependency or equivalent standard provisioning, auth-extra compatibility, verified constraints vs artifact pins, independent skill distribution | A01,A02,A05; before T04 |
+| [D02](../../docs/adr/d02-local-interface-contracts.md) | Required setup/doctor/login/child status contracts: choose JSON/exit schema, compatible mapping and child status mechanism | A02,A03,A04,A08; before T04/T05 |
 | D03 | Official API if available, bounded undocumented adapter or no live access; contractual and security risk | A06,A08,A14; before live |
 | D04 | Credential store, authenticated state, short-lived vs protected browser profile; migration | A07,A12; before durable real state |
 | D05 | Local-only vs explicit remote single-user transport/deployment | A11; before T09 |
