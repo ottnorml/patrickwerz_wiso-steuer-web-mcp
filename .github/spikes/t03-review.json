@@ -1,0 +1,506 @@
+{
+  "wheels": [
+    {
+      "name": "pypi-attestations",
+      "version": "0.0.32",
+      "file": "pypi_attestations-0.0.32-py3-none-any.whl",
+      "sha256": "ec7bc5919783964a2b4605fc10e2167a2031daa1efbc04bfadc4a653cda480e6",
+      "size": 22703,
+      "metadata_sha256": "e56a794ae017052b61ac743c36e9136347b2e36632979b149e2557abf3932538",
+      "provenance_sha256": "5266cee9e3d180effdcead902e535b39c14d227f819afc7226e3796316cba67d",
+      "source": [
+        "pypi/pypi-attestations",
+        "7951517b72588dd75973cf33d526bb0c620a81bd",
+        [
+          "src"
+        ],
+        true
+      ]
+    },
+    {
+      "name": "sigstore",
+      "version": "4.6.0",
+      "file": "sigstore-4.6.0-py3-none-any.whl",
+      "sha256": "df10bc2b87b821df0922405377305b875894e6ce6007175b3eddb3bcc9b23cfa",
+      "size": 116700,
+      "metadata_sha256": "73a287dc4a21591e715b7a87d7d7455eb6be118fc3a1123b52ba8c0f0db727eb",
+      "provenance_sha256": "6c765d6339061b8386a95543c867c386abfbff27fab1d2bf93e8eeabd1db3053",
+      "source": [
+        "sigstore/sigstore-python",
+        "c2e3f93e0cbc27afdc2a52ed002e16a164c03c48",
+        [
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "file": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54",
+      "size": 4922676,
+      "metadata_sha256": "ded529ae70bd0d96088af3745376f28a814adf41f465b5ec89d482dc112eed00",
+      "provenance_sha256": "4f59b730a2c5852408eac730dabac79b94f1ad7ab1b08fd1497cd0f2d5819ee2",
+      "source": [
+        "pyca/cryptography",
+        "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+        [
+          "src"
+        ],
+        true
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "file": "packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "size": 140049,
+      "metadata_sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62",
+      "provenance_sha256": "763dd3ea51fdff6f7cff936b9c1093a433ea52d698e36a665a844b716c2cabf6",
+      "source": [
+        "pypa/packaging",
+        "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+        [
+          "src"
+        ],
+        false
+      ]
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "file": "pydantic-2.14.4-py3-none-any.whl",
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "size": 494865,
+      "metadata_sha256": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae",
+      "provenance_sha256": "f1d4fbfd822418548ba7a29ee5cc7d1e8f641fbce8a9924f85e794afab496441",
+      "source": [
+        "pydantic/pydantic",
+        "1642a816171707dd8c58da6fff8061a59348402c",
+        [
+          ""
+        ],
+        false
+      ]
+    },
+    {
+      "name": "rfc3986",
+      "version": "2.0.0",
+      "file": "rfc3986-2.0.0-py2.py3-none-any.whl",
+      "sha256": "50b1502b60e289cb37883f3dfd34532b8873c7de9f49bb546641ce9cbd256ebd",
+      "size": 31326,
+      "metadata_sha256": "f22029d298cf2eaea524e697d06a55f38d099cc40fb0f175ed79037effe3a8ce",
+      "provenance_sha256": null,
+      "source": [
+        "python-hyper/rfc3986",
+        "7a64092490c1b3c4f354b9b14d060fa758d66848",
+        [
+          "src",
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "sigstore-models",
+      "version": "0.0.6",
+      "file": "sigstore_models-0.0.6-py3-none-any.whl",
+      "sha256": "5201a68f4d7d0f8bec1e2f4378eb646b084c52609a4e31db8c385095fff68b2e",
+      "size": 13213,
+      "metadata_sha256": "0292e8e8b9ccf597a52220a8d3ba5997b527f850fe3d52392deb022c42173f3b",
+      "provenance_sha256": "186652e8d9716013d9a873c3fe3ea9ca30d7c912cda5d7f216f6d073c1f74144",
+      "source": [
+        "astral-sh/sigstore-models",
+        "37298a877cea18c487e7bb8dcee067b759a87b6c",
+        [
+          "src",
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.1",
+      "file": "urllib3-2.8.1-py3-none-any.whl",
+      "sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435",
+      "size": 137362,
+      "metadata_sha256": "8d8b17e8dc39bab931424002d4d59ebdb82dd623f177a5971710c911baa90e6d",
+      "provenance_sha256": "ef0928cd7632dfd56be82ce2b1db141df0580fc79d8e4fcda3a9b3bb8b51d460",
+      "source": [
+        "urllib3/urllib3",
+        "2cb4be9effbdb919d95b20b7142d71826f5d103b",
+        [
+          "src"
+        ],
+        false
+      ]
+    },
+    {
+      "name": "id",
+      "version": "1.6.1",
+      "file": "id-1.6.1-py3-none-any.whl",
+      "sha256": "f5ec41ed2629a508f5d0988eda142e190c9c6da971100612c4de9ad9f9b237ca",
+      "size": 14689,
+      "metadata_sha256": "5df85d87132487ef5ec3f6e7484595df23c6b088b97eb7eff35447d56c7cba24",
+      "provenance_sha256": "307ae6a10d1b8839ac51963e3a3e6fc6715418997819a2edf4512a7d28ef3dc7",
+      "source": [
+        "di/id",
+        "4b37edb7db3b29aa2d147205a9466912ffd0c9b7",
+        [
+          "src",
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "file": "pyjwt-2.15.1-py3-none-any.whl",
+      "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+      "size": 33860,
+      "metadata_sha256": "1ea0c9f139b8c928276b3628af165955f6f764491448a6ad8f103cdcbb382da3",
+      "provenance_sha256": "3773344886003a22345a90c97a2b72daf2c1445773b5991bf2309622a4974491",
+      "source": [
+        "jpadilla/pyjwt",
+        "7d5ef55e42ce42221f58dc49943e92ccad1fa66a",
+        [
+          ""
+        ],
+        false
+      ]
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "file": "rich-15.0.0-py3-none-any.whl",
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+      "size": 310654,
+      "metadata_sha256": "fad34fc603fac4481bf81f8dd629492fc302c0ec31909c86644751512afb2e3b",
+      "provenance_sha256": null,
+      "source": [
+        "Textualize/rich",
+        "6ac483cbea39cab124dfd3483bba70ffafb71050",
+        [
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "rfc8785",
+      "version": "0.1.4",
+      "file": "rfc8785-0.1.4-py3-none-any.whl",
+      "sha256": "520d690b448ecf0703691c76e1a34a24ddcd4fc5bc41d589cb7c58ec651bcd48",
+      "size": 9240,
+      "metadata_sha256": "9dfbf420c8c18077dd7697ec12fe2838b5901683573ae128df2d3403330f7aa9",
+      "provenance_sha256": null,
+      "source": [
+        "trailofbits/rfc8785.py",
+        "4d9b161f6054301d98d0566e813d020fb019ee10",
+        [
+          "src",
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "rfc3161-client",
+      "version": "1.0.9",
+      "file": "rfc3161_client-1.0.9-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "fac3f440a507555e684dc5daba75e33dc08f0f45fdefa48448f19001233a6b21",
+      "size": 2415566,
+      "metadata_sha256": "422194bfd587158c826d990282605a62c58cc7008d0f031ba4614d951d85c75d",
+      "provenance_sha256": "ce01cdf68f6e01f8b31c7295199ea99ed13b43b44440e44db002f1fcaa97d080",
+      "source": [
+        "trailofbits/rfc3161-client",
+        "0b64b07260532624957e1dce2186a128c97de8aa",
+        [
+          "src",
+          "python",
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "sigstore-rekor-types",
+      "version": "0.0.18",
+      "file": "sigstore_rekor_types-0.0.18-py3-none-any.whl",
+      "sha256": "b62bf38c5b1a62bc0d7fe0ee51a0709e49311d137c7880c329882a8f4b2d1d78",
+      "size": 20610,
+      "metadata_sha256": "acd103ce32eecfb9ee209d10e68d509e60ec7b8e9b8a0332858f7eeb6f2b17a5",
+      "provenance_sha256": "be021c86fcfba6fea973bc66139d3804c7e39ba520b194ed832a7d0753103541",
+      "source": null
+    },
+    {
+      "name": "tuf",
+      "version": "7.0.1",
+      "file": "tuf-7.0.1-py3-none-any.whl",
+      "sha256": "d30434bda6e079ab303fb30d1b3006d939a10ca34783b1573d61cd9b802fa45c",
+      "size": 56253,
+      "metadata_sha256": "528e5e373529ce419a34dc3fdf988442b1a7aa2c65706ba2dbadd7a017a5b6d3",
+      "provenance_sha256": "94ac67468d44f3a136fb9bb411949f5526ccab292e296ebe63aa0f52922b08c6",
+      "source": [
+        "theupdateframework/python-tuf",
+        "49eb1da48c58cf0cbb0f2e490f7ad39fbd8c1f15",
+        [
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "securesystemslib",
+      "version": "1.6.0",
+      "file": "securesystemslib-1.6.0-py3-none-any.whl",
+      "sha256": "1c1aa00f058f4851f038d409c8ca4a727db854a91f07ec3a0fa047bb93e43e0e",
+      "size": 874777,
+      "metadata_sha256": "01f1ade44083135d777e3aed7f906e002573ed462eb8b84cc59b667695964de9",
+      "provenance_sha256": "3078b200702325ba9f5cd37b68786982917a37c09928a5fad1560658e2082a39",
+      "source": [
+        "secure-systems-lab/securesystemslib",
+        "040b9a93d50ebfb20aa2780035b9081950e06114",
+        [
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.16.0",
+      "file": "platformdirs-4.16.0-py3-none-any.whl",
+      "sha256": "b1e850499b77dd0c1d949a34c72f54efa964c59e66eb94bcc9ea05ceeb33dc18",
+      "size": 95660,
+      "metadata_sha256": "0b1f221553bbeaecae79f06683c0b08856685899a455aa09d6ba70b3ac973936",
+      "provenance_sha256": "d72bfe590657ebe295eb93085bc27f88588da3633e313f6962ed616b9eb4a89c",
+      "source": [
+        "tox-dev/platformdirs",
+        "47422a946bd8ac67c1bd3a63794dcbecf594b92a",
+        [
+          "src"
+        ],
+        false
+      ]
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "file": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+      "size": 221822,
+      "metadata_sha256": "558bafb9093a8e790175d9ecff9688382981d744877dad86fd6770db0f4dc918",
+      "provenance_sha256": null,
+      "source": [
+        "python-cffi/cffi",
+        "fd33e7700f0ebafe6f30bd5053f13327221b77a2",
+        [
+          "src",
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.9.0",
+      "file": "annotated_types-0.9.0-py3-none-any.whl",
+      "sha256": "aaec44242fa1ca64010f6ee8b9f5c19108ad9d0ffed1bdf51a6676c639261ed0",
+      "size": 13501,
+      "metadata_sha256": "616ee65982f57fd71b1b38656646a51c2e0e6b955d5696d5b5bf806999b50960",
+      "provenance_sha256": "67f63c3ebb482b241755abdc3d73c5a54a0e5a4996af346b3691de606e34722d",
+      "source": [
+        "annotated-types/annotated-types",
+        "542f06d36e28f7192eae1cf74340afe638924130",
+        [
+          ""
+        ],
+        false
+      ]
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "file": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+      "size": 2264846,
+      "metadata_sha256": "e2974df53f117ed0aa9af6b0ca3de6ee75ec50e774cf8a7499c8f80eaca07b75",
+      "provenance_sha256": null,
+      "source": [
+        "pydantic/pydantic",
+        "1642a816171707dd8c58da6fff8061a59348402c",
+        [
+          "pydantic-core/python"
+        ],
+        true
+      ]
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "file": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "size": 45571,
+      "metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+      "provenance_sha256": "9ecac9fbc4d8ae992987c9cb12490672f82a57de80c26979771e921489ab96d6",
+      "source": [
+        "python/typing_extensions",
+        "f29cd28d8ed7642cafb1d18daf5aa41be6a5c0aa",
+        [
+          "src"
+        ],
+        false
+      ]
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "file": "typing_inspection-0.4.5-py3-none-any.whl",
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "size": 14874,
+      "metadata_sha256": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec",
+      "provenance_sha256": "11761af16a7f43c43190fd7f73b358f563b66136b02f3f7ca40f5f48b568c48c",
+      "source": [
+        "pydantic/typing-inspection",
+        "ac51ff60a324975c2217a977362f99f28e2d9993",
+        [
+          "src"
+        ],
+        false
+      ]
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "file": "markdown_it_py-4.4.0-py3-none-any.whl",
+      "sha256": "54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad",
+      "size": 100181,
+      "metadata_sha256": "6d6998affd79e1e66d2f9c625bdaecd16dd1092ac3d415420bafc7a2ce981761",
+      "provenance_sha256": "d68a69d950a1e856cf2540d5b2b4a8bc539ae1ce8c4d314256762ec2421af89b",
+      "source": [
+        "executablebooks/markdown-it-py",
+        "08b742a244a729969f627d749039567b9f5789ed",
+        [
+          ""
+        ],
+        false
+      ]
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.1",
+      "file": "pygments-2.21.1-py3-none-any.whl",
+      "sha256": "25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6",
+      "size": 1256096,
+      "metadata_sha256": "8246351f9f81c8f9e122e8e253d87f5710533b442d3f24e22d06ab2aacc230f7",
+      "provenance_sha256": null,
+      "source": [
+        "pygments/pygments",
+        "64507438bea2cfa7407900a05c14b18310549f2e",
+        [
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "file": "pycparser-3.12-py3-none-any.whl",
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "size": 62600,
+      "metadata_sha256": "ad8db5fe2b0e0a3b0e8419fe5041b80be92470a40b06bd9c1462a0a8bb637c92",
+      "provenance_sha256": null,
+      "source": [
+        "eliben/pycparser",
+        "3ec766b7cd94724cba714296509604597ea4ce4e",
+        [
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "email-validator",
+      "version": "2.4.0",
+      "file": "email_validator-2.4.0-py3-none-any.whl",
+      "sha256": "4454e41c4e1c6b6caee34a1dc71d5e736791562be8fd179b02e298f796522684",
+      "size": 36810,
+      "metadata_sha256": "1688c20a63a2ba73bd7686f28d2d8cc8e2c30f7733cc4af07c4bc2c7697055d4",
+      "provenance_sha256": null,
+      "source": [
+        "JoshData/python-email-validator",
+        "97a88cb6474c05cf29f1f9e5e7033e67063a2358",
+        [
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "file": "mdurl-0.1.2-py3-none-any.whl",
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "size": 9979,
+      "metadata_sha256": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d",
+      "provenance_sha256": null,
+      "source": [
+        "executablebooks/mdurl",
+        "596bf1c8752de45fa576a52c315d6d8cc5bb1a4e",
+        [
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "dnspython",
+      "version": "2.9.2",
+      "file": "dnspython-2.9.2-py3-none-any.whl",
+      "sha256": "af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8",
+      "size": 360455,
+      "metadata_sha256": "dffafe5b3b88a9637d04b3f399b5b8efec3be6c771e65bc80cde97d90c6e8f7d",
+      "provenance_sha256": "460619d41fa0a89e2b515ef537bfa105190f73c41110e21eb12fbba944991151",
+      "source": [
+        "rthalley/dnspython",
+        "854bedd6d641cb42785d26ca674ed2c0f20131e0",
+        [
+          ""
+        ],
+        true
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "file": "idna-3.22-py3-none-any.whl",
+      "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+      "size": 70668,
+      "metadata_sha256": "cd6f4b1f0b35d68da5da0e00fafbc5880c3624709bc4cf77759b34e3608e0416",
+      "provenance_sha256": "00546b502eb2611f7e6cfeba47c3a5495e0beac296486cd83d565f69aabb409e",
+      "source": [
+        "kjd/idna",
+        "cb49ceaf1293768c75fb9489befcafaaa327d89a",
+        [
+          ""
+        ],
+        false
+      ]
+    }
+  ],
+  "root_signing": {
+    "repo": "sigstore/root-signing",
+    "commit": "c2f8b701c96d69c30d2da77bf82d361075df1f2d",
+    "paths": {
+      "metadata/root.json": "27aea7e372aa7864065174f0661784fcf8b0e28b1dbfebeada31a0f1fb19167f",
+      "targets/trusted_root.json": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66",
+      "targets/signing_config.v0.2.json": "9711a6d5375706957a4859af31c5866a4474f81f0544f9f4b76c9c4f4c8a539c"
+    }
+  }
+}

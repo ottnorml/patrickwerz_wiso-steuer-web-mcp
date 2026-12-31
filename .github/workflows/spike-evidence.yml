@@ -1,0 +1,30 @@
+name: Spike evidence
+run-name: Spike · ${{ github.ref_name }} · T03 verifier capability and source review
+on:
+  push:
+    branches:
+      - chore/spike-t03-supply-chain
+permissions:
+  contents: read
+jobs:
+  static-evidence:
+    name: T03 / source, capability, ELF and advisory evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact spike revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Static review only
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          scratch="$(mktemp -d)"
+          trap 'rm -rf -- "$scratch"' EXIT
+          mkdir "$scratch/home"
+          printf 'revision=%s\n' "$(git rev-parse HEAD)"
+          ulimit -c 0
+          ulimit -n 128
+          env -i PATH=/usr/bin:/bin HOME="$scratch/home" TMPDIR="$scratch" LC_ALL=C.UTF-8 /usr/bin/python3 -I -S .github/spikes/t03-review.py .github/spikes/t03-review.json
