@@ -1,0 +1,48 @@
+---
+type: Task Backlog
+status: draft
+title: Implementation backlog
+description: Ordered thin slices, gates and decision candidates.
+tags:
+- planning
+---
+
+# Implementation backlog
+
+Status: T01 proposed; all implementation tasks open. See the [core router](index.md). Select relevant acceptance criteria before implementation. The acceptance column identifies evidence or gate subsets; design and partial checks never count as full acceptance. Record which checks ran, which remain open, and cumulative gate results before enabling a capability. No production authorization. Preserve IDs from the initial draft.
+
+| ID | Deliverable | Acceptance | Prerequisites |
+| --- | --- | --- | --- |
+| T01 | Review native governance/spec, evidence, navigation and D07/D08 scope | A15,A16 (design only) | Owner review |
+| T02 | Investigate installed package/SDK/uv; define setup, doctor, login/stdio contracts and error/exit compatibility | Design evidence: observed resolution, reviewed contracts and test plan for A01–A05,A12,A14,A15; no full gates | T01; D01,D02 before implementation |
+| T03 | Minimum dev foundation: lock, baseline tests/coverage, isolated tests, change-aware CI and REUSE after attribution review | A05/A12 foundation subsets; A13/A16 engineering gates, release checks deferred | T01; D08; relevant T02 evidence |
+| T04 | P0 installed CLI slice: explicit browser setup, doctor, synthetic login failures, docs | A01 CLI install subset; A02,A03; A04 foreground synthetic subset; applicable A12,A14,A15 | T02,T03; D01,D02 |
+| T05 | P0+ installed stdio smoke and accurate background login status | A01 protocol subset; A04 background synthetic subset; A08 protocol subset; applicable A12 | T04 |
+| T06 | API, license/contract, host and case/year contract investigation; approved live checks only | A06/A14 contract evidence and applicable scoped synthetic/approved probes | T01; D03 before live calls |
+| T07 | P1 safe session/path/credential and locking, recovery tests | A07,A09 filesystem/state subsets; applicable A12 | T03,T04; D04 |
+| T08 | P1+ shared CLI/MCP default-deny policy, verified local read-only profile, minimized output and supported platform checks | Cumulative applicable offline A01–A09,A12–A16 plus A10 denial gate before scoped real-data verification; separately approved live A04/A06/A14 evidence before normal read-only use | T05,T06,T07; D03,D04 |
+| T09 | P2 optional authenticated non-root remote read-only MCP | A11,A13,A14,A15,A16 | T08; D05 |
+| T10 | P3 optional approved recovery-verifiable writes and receipts | A09,A10 both gates; applicable A12–A16 | T08; T09 if remote; D06 |
+| T11 | P4 cross-year comparisons and focused tax workflows | Applicable A06,A08,A09,A14,A15; A10 denial gate, write-enablement only if writes in scope | T08; T10 only for writes |
+| T12 | Release readiness for actually delivered scope | All applicable A-IDs | Scope gates and owner decision |
+
+P0/P0+ prove installability, not safe production operation. P1/P1+ are prerequisites for real personal tax data; approved isolated anonymous/synthetic probes do not authorize personal-data access. A04 real SSO and A06/A14 live verification are separately scoped verification steps after offline safety gates, only when D03/D04 and the applicable authorization and recovery requirements hold. Normal real-data read-only use requires the cumulative gates including relevant live evidence; passing those steps does not enable writes. P2/P3 optional; lack of independently verified recovery can permanently block writes without blocking read-only work.
+
+## Decision candidates
+
+No candidate is an accepted ADR. Use the [decision router](../../docs/adr/index.md) and create a MADR only when needed. Proposed directions do not authorize execution.
+
+| ID | Question and options | Confirmation |
+| --- | --- | --- |
+| D01 | Standard install includes login dependencies; choose direct Playwright dependency or equivalent standard provisioning, auth-extra compatibility, verified constraints vs artifact pins, independent skill distribution | A01,A02,A05; before T04 |
+| D02 | Required setup/doctor/login/child status contracts: choose JSON/exit schema, compatible mapping and child status mechanism | A02,A03,A04,A08; before T04/T05 |
+| D03 | Official API if available, bounded undocumented adapter or no live access; contractual and security risk | A06,A08,A14; before live |
+| D04 | Credential store, authenticated state, short-lived vs protected browser profile; migration | A07,A12; before durable real state |
+| D05 | Local-only vs explicit remote single-user transport/deployment | A11; before T09 |
+| D06 | Independently approved recovery-backed plan vs permanently disabled writes/manual WISO | A09,A10; before T10 |
+| D07 | Portable repository roles and manual upstream integration are fixed constraints; choose explicit role configuration or confirmed default-branch role, with ambiguous targets refused | A16; T01 governance review |
+| D08 | Minimal pinned Python, docs, REUSE and CI tools; review evidence and licenses before adoption | A12,A13,A15; before T03 |
+
+## Proposed interface boundary (D02 input)
+
+Existing entry points remain. Planned `doctor` returns redacted local diagnostic status without side effects; `setup` exits successfully only after required browser checks; `login` succeeds only after confirmed persistence. Background status distinguishes started, in progress, authenticated, failed and setup required. Exact JSON keys, exit codes and backward mapping are open. No user instructions for unimplemented commands.

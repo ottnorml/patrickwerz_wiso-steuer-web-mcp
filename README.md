@@ -10,6 +10,8 @@ Cross-platform **MCP server, CLI & reusable agent skill** over **WISO Steuer Web
 
 ## Architektur (Draft-Only Safety)
 
+**Aktuelle Grenzen:** Dry-Run und Overwrite-Schutz gelten nur für Feldänderungen; sie sind keine serverseitige Autorisierung. Auch Navigation, Musterfälle, Dialog-Commit und Speichern können Zustand verändern. Die lokale Session enthält Zugangsdaten im Klartext; Dateirechte allein sind kein vollständiger Schutz. Keine produktiven Steuerdaten oder autonomen Schreib-/Testabläufe verwenden, solange diese Grenzen nicht technisch abgesichert sind. Die Erstellung eines Steuerfalls kann derzeit automatisch eine Datenschutzvereinbarung bestätigen; Vereinbarungen direkt in WISO klären; bis zur technischen Korrektur keine automatische Steuerfallerstellung über CLI oder MCP. Bei unklarem Editorzustand nicht automatisch speichern oder entsperren; manuell in WISO prüfen.
+
 ```text
 ┌────────────────────────────────────────────────────────────────────┐
 │  Schicht 1: Agent-Skill (skill/wiso-steuer-assistant)              │
@@ -19,7 +21,7 @@ Cross-platform **MCP server, CLI & reusable agent skill** over **WISO Steuer Web
                                 ▼
 ┌────────────────────────────────────────────────────────────────────┐
 │  Schicht 2: MCP-Server & CLI (src/wiso_steuer_mcp/)                │
-│  • dry_run=True als Default (Diff-Vorschau vor jedem Schreibvorgang)│
+│  • dry_run=True als Default bei update_field / fill_fields       │
 │  • Overwrite-/VaSt-Schutz (allow_overwrite=False als Default)      │
 │  • Verbotene Endpunkte: null ELSTER-/ABA-/Formular-Abgabe-Tools    │
 └───────────────────────────────┬────────────────────────────────────┘
@@ -104,8 +106,10 @@ ln -s "$(pwd)/skill/wiso-steuer-assistant" ~/.agents/skills/wiso-steuer-assistan
 
 ## CLI-Beispiele
 
+Die folgenden Befehle dokumentieren vorhandene Schnittstellen, keine Freigabe für produktive Ausführung. Online-Tests nur separat autorisiert und isoliert mit synthetischen Daten; die automatische Steuerfallerstellung ist bis zur Korrektur nicht empfohlen.
+
 ```bash
-# Sichere Exploration gegen einen anonymen Musterfall (ohne Login)
+# Exploration gegen einen anonymen Online-Musterfall (ohne Login)
 uv run wiso-steuer sample start --sample-type SINGLE
 uv run wiso-steuer search "Handwerker" --type DIALOG
 uv run wiso-steuer search-keywords "Abfind"
@@ -116,10 +120,10 @@ uv run wiso-steuer tax-value
 uv run wiso-steuer validate
 uv run wiso-steuer sample close
 
-# Authentifizierter 2025-ESt-Workflow
+# Authentifizierte Schnittstellen (keine automatische Anlage ausführen)
 uv run wiso-steuer login
 uv run wiso-steuer declarations list
-uv run wiso-steuer declarations create --tax-year 2025 --tax-type EST
+# uv run wiso-steuer declarations create --tax-year 2025 --tax-type EST
 
 # Geschützte Schreibvorgänge: erst Diff-Vorschau (Default), dann --apply
 uv run wiso-steuer set 'AA[M]\AA0001' 'Titel' 'Dr.'
@@ -129,7 +133,7 @@ uv run wiso-steuer fill 'AA[M]\AA0001' '{"Vorname": "Max", "aa1_Titel": "Dr."}' 
 # SteuerGPT fragen
 uv run wiso-steuer gpt ask "Wo trage ich Handwerkerleistungen aus einer Nebenkostenabrechnung ein?" --ephemeral
 
-# Speichern und Server-Lock sauber freigeben
+# Speichern und Server-Lock nur nach Prüfung und Freigabe auflösen
 uv run wiso-steuer declarations save --close
 ```
 
@@ -156,7 +160,7 @@ Alle 36 MCP-Tools spiegeln sich auch in der CLI (`uv run wiso-steuer ...`) wider
 | `save_declaration(close_session?)` | Write | Speichert die aktive Erklärung und gibt optional den Server-Lock frei (`close_session=True`) |
 | `close_declaration(declaration_id, tax_year?, tax_type?)` | Write | Entsperrt/schließt eine Erklärung, die in einem anderen Browser oder Gerät geöffnet ist |
 | `migrate_previous_year(source_declaration_id, target_tax_year?, target_tax_type?, title?)` | Write | Legt eine neue Erklärung durch Datenübernahme aus dem Vorjahr an |
-| `start_sample_declaration(sample_type?, product_year?)` | Nav | Startet einen anonymen `Musterfall` (`SINGLE`, `MARRIED`, …) zum gefahrlosen Testen ohne Login |
+| `start_sample_declaration(sample_type?, product_year?)` | Nav | Startet einen anonymen `Musterfall` (`SINGLE`, `MARRIED`, …) zur Online-Erkundung ohne Login; Seiteneffekte nicht verifiziert |
 | `browser_url(declaration_id?, tax_year?, tax_type?)` | Read | Liefert die `steuer-web.de`-URL zur manuellen Endkontrolle und Abgabe im Browser |
 
 ### Navigation, Lesen & Prüfung
@@ -172,7 +176,7 @@ Alle 36 MCP-Tools spiegeln sich auch in der CLI (`uv run wiso-steuer ...`) wider
 | `check_and_optimize()` | Read | Aggregiert „Prüfen und Optimieren": Fehler/Warnungen, Tipps, ungeprüfte Vorjahres-/VaSt-Dialoge (`ES_GENERATED`/`ES_VAST`), Deep Links & Steuer-Box |
 | `generate_preview_pdf(output_path?, document_type?, for_partner?)` | Read | Lädt ausschließlich eine unverbindliche Entwurfs-PDF herunter (`VORSCHAU` oder `KLASSISCH_STEUERBERECHNUNG`) |
 
-### Schreiben (Guarded)
+### Schreiben und Editor-Aktionen
 
 | Tool | Typ | Beschreibung |
 | :--- | :--- | :--- |
@@ -240,13 +244,17 @@ uv run wiso-steuer gpt delete <chat_id>
 
 ## Sicherheits- & Datenschutzkonzept
 
-1. **Dry-Run by Default:** `update_field`, `fill_fields`, `set` und `fill` liefern standardmäßig nur eine Diff-Vorschau (`dry_run=True`), ohne Werte zu schreiben.
+1. **Dry-Run by Default:** `update_field`, `fill_fields`, `set` und `fill` liefern standardmäßig nur eine Diff-Vorschau (`dry_run=True`), ohne explizite Feld-Updates; andere Seiteneffekte sind nicht ausgeschlossen.
 2. **VaSt-/Overwrite-Schutz:** Bereits befüllte Felder (z. B. aus dem VaSt-Steuer-Abruf oder der Vorjahresübernahme) werden mit `allow_overwrite=False` geschützt.
 3. **Keine Abgabe-Endpunkte:** Alle verbindlichen Übermittlungs- und Formularabgabe-Endpunkte (`sendSignedElster`, `sendABA`, `generateForms`, `cancelABA`, `setABAFertigStatus`, `sendSupportingDocuments*`, `sendElsterForAssessmentDiva`) fehlen absichtlich im Client, im MCP-Server und in der CLI (automatisiert geprüft durch `tests/test_safety.py`).
 4. **Lokaler Dateizugriff:** `upload_receipt` liest lokale Belegdateien zum Upload in die WISO Steuer-Box und `generate_preview_pdf` schreibt Vorschau-PDFs lokal — prüfe Tool-Aufrufe in Agent-Workflows immer kritisch.
 5. **Datenschutz:** Steuerbelege enthalten hochsensible Daten (Steuer-ID, IBAN, Einkommen). Speichere Staging-Dateien (`*staging*.json`) und Belege niemals in Git-Repositories. Die `.gitignore` blockiert zusätzlich `.session/`, `.env*`, `*.pfx`, `*.p12`, `*.pem`, `*.steuer*`, `*.pdf`, `*.har`, `*.csv` und `*staging*.json`.
 
 ---
+
+## Entwicklung
+
+Die [Entwicklungsrichtlinien](CONTRIBUTING.md) und die [Spezifikationen](specs/index.md) beschreiben die geplante Weiterentwicklung; die [Architekturdokumentation](docs/index.md) ergänzt sie. Die Benutzeranleitungen und der Runtime-Skill bleiben davon unabhängig.
 
 ## Lizenz
 
