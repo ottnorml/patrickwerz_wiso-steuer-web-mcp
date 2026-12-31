@@ -37,6 +37,12 @@ sources:
 - id: typerpypi
   resource: https://pypi.org/project/typer/0.27.1/
   title: Typer 0.27.1 release metadata
+- id: pypijson
+  resource: https://pypi.org/pypi/mcp/2.4.1/json
+  title: Example exact-version PyPI JSON release endpoint used by the report
+- id: osvbatch
+  resource: https://api.osv.dev/v1/querybatch
+  title: OSV batch query endpoint recorded in the advisory report
 ---
 
 # D01 — Installation and dependencies
@@ -211,6 +217,125 @@ Independent public release metadata review (observed 2026-12-31), not artifact v
 
 **Resolution gate remains open.** Continue only in a credential-free isolated environment with reviewed package index/artifact access (or a complete independently reviewed artifact/metadata bundle) and the target interpreter/platform. Verify isolation before executing any build hook or product/test code; resolve and inspect the actual graphs and artifacts, review licenses/provenance and tool versions, then complete the engineering foundation. Do not promote the experimental manifest or manufacture a lock from public listings. The accepted architecture decision is unchanged; no implementation, support, or release authorization follows from this partial investigation.
 
+
+### Continued packaging investigation — 2026-12-31
+
+This phase follows the blocked Linux investigation above; its earlier negative observations remain historical evidence. Source under investigation: integration commit `d34fadea77eb9e27bbaff86946cbc6627f7c3372`, tree `5e964be7e498b7eb8686481e18b0af4667d65fe6`. No tracked manifest or product source changed. Results are dated observations, not adopted pins, a release or support claim.
+
+#### Resolution on the candidate target
+
+Operator-reported environment and retained platform report: macOS 27.3.1 (26C91), ARM64, CPython 3.14.11, uv 0.14.0 (Homebrew). The first invocation combining `--no-build` and `--only-binary :all:` was rejected (exit 2); the corrected invocation removed `--no-build`. Each successful run used a fresh private cache, synthetic home/config/state/data/temp roots, an empty inherited environment except explicitly set paths and roots, the existing explicit interpreter, and the public PyPI index. There was no installation or build-hook execution in this wheel-only resolution phase. A temporary home and environment cleanup are not OS-level filesystem or egress isolation.
+
+Executed resolver shape (local absolute executable and scratch paths redacted):
+
+```sh
+env -i PATH=/usr/bin:/bin HOME="$ROOT/home" \
+  UV_CACHE_DIR="$CACHE" XDG_CONFIG_HOME="$ROOT/config" \
+  XDG_STATE_HOME="$ROOT/state" XDG_DATA_HOME="$ROOT/data" \
+  TMPDIR="$ROOT/tmp" "$UV" --no-config --no-python-downloads \
+  pip compile --only-binary :all: --no-sources \
+  --default-index https://pypi.org/simple --python "$PY" \
+  --generate-hashes --emit-index-annotation "$INPUT" -o "$OUTPUT"
+```
+
+Inputs: historical runtime and candidate runtime as in the previous investigation, build input `hatchling`, and the flat combined candidate runtime plus all three engineering groups (same requirement lines as above; no extra duplicate dev requirement). The candidate run originally used runtime.in/runtime.txt; the evidence copies are named candidate-runtime. These are platform-specific requirements exports, not a universal project lock or proof that the actual PEP 735 groups sync separately.
+
+| Retained export | Exit (operator-reported) | Packages | Time | SHA-256 of original export |
+| --- | ---: | ---: | --- | --- |
+| baseline-runtime.txt | 0 | 38 | 1.74 s | `4e62f0f18f78f8e539bda393bc3d970a18590e339ffe2d41c8d27fffebde4044` |
+| candidate-runtime.txt | 0 | 40 | 735 ms | `8ec85afaaba9404ef36def323e7a34a91b505120c5eb9b486c333a31b087faba` |
+| build.txt | 0 | 6 | 206 ms | `6de434ff4961bc17c4185cc438bd671ab62e395b7da64366d1a1c52c8991f49e` |
+| engineering.txt | 0 | 80 | 1.03 s | `4c630207564572af6ee1f977c18e0c9522767a18ffdc562f60becaf2bd87599a` |
+
+All four retained resolver logs contain the exact respective export after the success summary. All 38 historical package versions are identical in the candidate; the only additions are Playwright 1.66.1 and greenlet 3.5.6. All 40 candidate runtime versions are identical in the combined graph. The build graph overlaps the engineering graph in packaging, pathspec, pluggy and tomlkit; the union contains 82 distinct normalized name/version pairs.
+
+Exact observed inventory (not an install instruction; candidate = baseline + candidate additions, combined = candidate + engineering additions; build is separate):
+
+```text
+baseline:
+annotated-doc==0.0.7 annotated-types==0.9.0 anyio==4.17.0 attrs==26.1.0
+certifi==2026.11.20 cffi==2.1.1 click==8.5.1 cryptography==51.0.1
+h11==0.16.0 httpcore==1.0.9 httpcore2==2.18.4 httpx==0.29.0 httpx2==2.18.4
+idna==3.22 jsonschema==4.26.0 jsonschema-specifications==2025.9.1
+markdown-it-py==4.4.0 mcp==2.4.1 mcp-types==2.4.1 mdurl==0.1.2
+opentelemetry-api==1.46.2 pycparser==3.12 pydantic==2.14.4 pydantic-core==2.50.5
+pygments==2.21.1 pyjwt==2.15.1 python-multipart==0.0.37 referencing==0.37.0
+rich==15.0.0 rpds-py==2026.12.2 shellingham==1.5.4 sse-starlette==5.0.1
+starlette==1.11.2 truststore==0.10.5 typer==0.35.0 typing-extensions==4.16.0
+typing-inspection==0.4.5 uvicorn==0.58.0
+
+candidate additions:
+greenlet==3.5.6 playwright==1.66.1
+
+engineering additions:
+ast-serialize==0.13.1 boolean-py==5.0 cachecontrol==0.15.0 charset-normalizer==3.5.3
+coverage==7.18.1 cyclonedx-python-lib==11.14.0 defusedxml==0.7.1 filelock==4.7.0
+iniconfig==2.3.1 jinja2==3.1.6 librt==0.17.0 license-expression==30.4.4
+markupsafe==3.0.4 msgpack==1.2.4 mypy==2.5.0 mypy-extensions==1.2.0
+packageurl-python==0.17.6 packaging==26.4 pathspec==1.1.1 pip==26.3.1
+pip-api==0.0.35 pip-audit==2.10.1 pip-requirements-parser==32.0.1 platformdirs==4.16.0
+pluggy==1.7.0 py-serializable==2.2.0 pyparsing==3.3.4 pytest==9.2.0
+pytest-socket==0.8.1 python-debian==1.2.0 python-magic==0.4.27 requests==2.34.2
+reuse==6.3.0 ruamel-yaml==0.19.1 ruff==0.17.8 sortedcontainers==2.4.0
+tomli==2.5.0 tomli-w==1.2.0 tomlkit==0.15.3 urllib3==2.8.1
+
+build:
+hatchling==1.33.0 packaging==26.4 pathspec==1.1.1 pluggy==1.7.0
+tomlkit==0.15.3 trove-classifiers==2026.9.21.13
+```
+
+#### Release metadata, artifact and advisory evidence
+
+The operator collected exact-version public PyPI JSON metadata on 2026-12-31 at 06:26:47 UTC and selected wheel bytes/static inspection plus OSV batch query evidence at 06:39:46 UTC.[^pypijson][^osvbatch] Rechecked all 82 identities against the four exports: each recorded resolver hash is present in the corresponding release listing, each selected wheel hash/name/size matches the listing and the relevant export hashes, selected wheels are not marked yanked, and their tags and recorded Python requirements match macOS ARM64/CPython 3.14.11 (15 platform-specific wheel candidates). Traversed the reported wheel Requires-Dist entries with target markers and requested extras: all four input sets reach exactly 38/40/6/80 pinned identities, respectively, with all active version requirements satisfied. No missing or excess identity in these flat graphs. No claim about other Python versions/platforms.
+
+The operator report records 82/82 wheel archive/hash checks, 5,053 hashed RECORD entries, 155 detected license/notice files and 91,858,903 downloaded bytes; 82/82 OSV queries complete with zero affected release identities at collection time. This review independently rechecked the report chain, counts, identities and hash relationships, not the online queries. Only eight uploaded dependency wheels were available for direct byte-level reinspection here (the six build wheels plus packageurl-python and pip-requirements-parser): 8/8 archive SHA-256 matches and 202 hashed RECORD entries verified, no symlinks or traversal paths, no .pth files. For the other 74, the artifact bytes are not retained in the reviewing environment; their static checks are operator-reported. No candidate runtime/engineering imports or installs. Zero reported advisories is not a security clearance, an independently verified attestation or the D08 complete applicable audit (pip-audit, native/vendor/browser and recurring checks still open).
+
+Release metadata contains SPDX expressions for 53 identities, older license metadata/classifiers for 29. Review mixed and vendored components, including REUSE 6.3.0 (Apache-2.0 AND CC0-1.0 AND CC-BY-SA-4.0 AND GPL-3.0-or-later; legacy metadata), python-debian 1.2.0 (GPL-2.0-or-later), certifi (MPL-2.0), HTTPX2 (BSD-3-Clause AND MIT), Typer's embedded components, native Python extensions, Playwright's driver and browser, and libmagic required by python-magic. MCP/mcp-types point to the official Python SDK repository; httpx2/httpcore2 point to the Pydantic HTTPX2 repository. Metadata URLs alone do not authenticate publishers. OpenTelemetry API is a transitive MCP dependency; verify no exporters, unintended instrumentation or telemetry egress in the installed interface tests. Do not equate an API dependency with observed telemetry.
+
+The initial license-file detector missed two engineering wheels: direct inspection found MIT license text/SPDX notices in packageurl-python 0.17.6 source files, and `pip_requirements_parser-32.0.1.dist-info/mit.LICENSE` in pip-requirements-parser 32.0.1. The latter also has `packaging_legacy_version.py` with BSD-2-Clause OR Apache-2.0 notice referencing a separate license file not present in the wheel; verify the full upstream notices and distribution obligations before adoption. These findings correct the detector's apparent omissions, not establish complete licensing clearance. Advertised publisher provenance has not been cryptographically validated. Retain the complete inventories for further review; no package version is approved for routine execution by this evidence alone.
+
+#### Bounded Linux build
+
+The uploaded source ZIP was reconstructed as a Git tree from its 39 regular tracked files; all blob hashes and the tree matched the exact source revision above. The baseline and candidate manifest bytes match the SHA-256 values in the previous phase. No engineering group manifest was built. The six build-only wheels were rechecked directly against the retained release/solver hashes and internal RECORD digests. The build toolchain actually used:
+
+| Build package | Version | Wheel SHA-256 (py3-none-any) |
+| --- | --- | --- |
+| Hatchling | 1.33.0 | `415290b84f464d2884303fca8974d38e7b85579069fab02a15db0828fbb1446d` |
+| Packaging | 26.4 | `81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2` |
+| Pathspec | 1.1.1 | `a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189` |
+| Pluggy | 1.7.0 | `7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec` |
+| Tomlkit | 0.15.3 | `a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1` |
+| Trove Classifiers | 2026.9.21.13 | `8b1ff4f9c191b1040b71c37f1e445ab99732911e3cd91de52838453a854d7a17` |
+
+Linux x86_64, CPython 3.13.5, direct PEP 517 Hatchling build_wheel with six extracted build-only wheels on an explicit read-only dependency path; verified the exact distribution inventory before importing Hatchling. A private minimal chroot jail with copied interpreter/libraries, no host mounts, separate user/network/mount/IPC/PID namespaces and synthetic home/XDG roots. The reviewed source trees and dependencies were staged read-only to the executing UID, scratch output separately writable. The recorded launcher used `timeout -k 2 65`, `env -i`, `unshare -U --map-users=0:0:65536 --map-groups=0:0:65536 -nmipf --kill-child --root "$R/jail" --wd /work`, and `setpriv --reuid=65534 --regid=65534 --clear-groups --bounding-set=-all --inh-caps=-all --ambient-caps=-all --no-new-privs`. Python ran with `-I -S`; the child environment was explicitly replaced. The build script bounded core dumps, CPU time (30 s), file size (16 MiB) and open file descriptors (128).
+
+Before loading the build backend, identical parent/child probes checked UID/GID 65534, empty supplementary groups, zero effective/permitted/inheritable/bounding capabilities, no_new_privs, denied new user namespace and chroot, absent external filesystem canary and host roots (/mnt/data, /proc, /sys, /dev, /root and host Python environment), no extra file descriptors 3–255, loopback-only network interfaces, IPv4 TCP to 192.0.2.1:443 (ENETUNREACH 101), and IPv6 TCP to 2001:db8::1:443 (EADDRNOTAVAIL 99). Both probes passed; these are bounded negative tests, not a proof of universal confinement. Retained launcher, build/probe scripts, tool hashes and log are in the build report. No package installer, runtime/engineering package execution, project import, browser operation or WISO call.
+
+One isolated process executed three build_wheel calls in order (baseline, candidate, candidate repeat), overall exit 0. Actual output bytes were independently reinspected; each output has 12 files, 11 hashed RECORD entries, seven source files and the original MIT license unchanged. The two candidate artifacts are byte-identical (same process/environment, not independent clean-room reproducibility).
+
+| Output (wiso_steuer_mcp-0.1.0-py3-none-any.whl) | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Baseline | 47083 | `b8b788946aaea2a86142d91b1c24f54db7fe9460fdebf3db59fcc6eac9675cd3` |
+| Candidate | 47083 | `380b0a2757f612db0de7c20c9e8fdb31caee1a25bf2107de6d15e604aed47747` |
+| Candidate repeat | 47083 | `380b0a2757f612db0de7c20c9e8fdb31caee1a25bf2107de6d15e604aed47747` |
+
+Only METADATA and RECORD differ between baseline and candidate. Name/version, Python >=3.12, both existing console scripts, auth/dev extra names and dev pytest requirement preserved. Candidate requires httpx>=0.27, mcp>=2.0.0,<3, playwright>=1.44 and typer>=0.12 directly; auth extra no longer adds dependencies. The pure-Python wheel tag does not establish runtime portability. No sdist, uv build, actual locked group sync, installed interface, target-platform build/run, browser smoke, regression suite or protocol gate passed.
+
+#### Evidence retention and remaining gate
+
+The following private investigation inputs/reports were retained for review; digests identify exact bytes, not public download locations. Keep the originals with the review evidence; raw logs contain local paths and are not committed. Recomputed the 13 resolver-file digests, the metadata and artifact JSON digests, seven build-report file digests, the two report-to-input archive links and all five build-report input archive links. Recomputed the source tree and actual build output hashes and the eight uploaded dependency wheel hashes; no new online query or executable build was run in the consolidation review.
+
+| Evidence archive | SHA-256 |
+| --- | --- |
+| packaging-evidence.zip | `057758270144e139f69f533dcb7c9a2ad8e1318b6ecd8375ffa884691241421d` |
+| packaging-metadata-evidence.zip | `3a50cd232e788b8098c00430c5ce271be51b2340668f139a4c97cd0a6dadf60c` |
+| packaging-artifact-evidence.zip | `2dd88c5404efa33be8be6a2a46a3e3d1268f9e9db4a07e5e3b2463676556a99f` |
+| build-review.zip | `e93af63a019da0c9048031239229c37afa1a1541bdbe5d6e3304c5cd54848cd4` |
+| Source ZIP of d34fade (exact Git tree above) | `a0bbe74ddbc8b30ba2d0cd69addc048bfcc00d55a8412bc6852a477ed55f5644` |
+| packaging-build-evidence.zip | `3aaa2a65bd553b900344f72637f03648e935a9be37865374c1de717f99c245e8` |
+
+**Resolution succeeded for the four observed target-platform inputs; the packaging investigation is not closed.** The previous DNS/cache blocker is overcome on the operator's target machine, not in the Linux resolver environment. Review exact artifact origin/attestations, license and bundled/native/vendor components, tool versions and the outstanding notice findings. Establish target-platform isolation before executing build/test code; verify target build and actual reviewed lock/build/consumer constraints, group provisioning and the applicable foundation checks. Subsequent installed CLI/MCP/browser/protocol verification remains subject to D01, [D02](d02-local-interface-contracts.md) and D08, including the preproduction deny boundary. No real credentials or live WISO calls. Do not promote the experimental manifest or treat flat requirements exports as the accepted lock; no product implementation, platform support, release, or engineering foundation authorization follows from these partial results.
+
 [^uv]: [uv tool environments](https://docs.astral.sh/uv/concepts/tools/).
 [^uvcli]: [uv command reference](https://docs.astral.sh/uv/reference/cli/).
 [^sdk]: [MCP SDK v2 tool distribution](https://py.sdk.modelcontextprotocol.io/v2/get-started/real-host/).
@@ -221,3 +346,5 @@ Independent public release metadata review (observed 2026-12-31), not artifact v
 [^pwpypi]: [Playwright 1.66.1 release and publisher metadata](https://pypi.org/project/playwright/1.66.1/).
 [^httpxpypi]: [HTTPX 0.29.0 release metadata](https://pypi.org/project/httpx/0.29.0/).
 [^typerpypi]: [Typer 0.27.1 release metadata](https://pypi.org/project/typer/0.27.1/).
+[^pypijson]: [Exact-version PyPI JSON release endpoint (MCP 2.4.1 example)](https://pypi.org/pypi/mcp/2.4.1/json).
+[^osvbatch]: [OSV batch query endpoint](https://api.osv.dev/v1/querybatch).
