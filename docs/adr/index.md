@@ -1,5 +1,7 @@
 # Architecture decisions
 
+- [D01 — Installation and dependencies](d01-installation-and-dependencies.md) — proposed.
+- [D02 — Local interface contracts](d02-local-interface-contracts.md) — proposed.
 - [Decision candidates](../../specs/001-core/index.md) — proposed decisions via the core backlog.
 
 No accepted ADRs yet. Create individual MADR records when their decisions

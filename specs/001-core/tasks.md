@@ -9,7 +9,7 @@ tags:
 
 # Implementation backlog
 
-Status: T01 proposed; all implementation tasks open. See the [core router](index.md). Select relevant acceptance criteria before implementation. The acceptance column identifies evidence or gate subsets; design and partial checks never count as full acceptance. Record which checks ran, which remain open, and cumulative gate results before enabling a capability. No production authorization. Preserve IDs from the initial draft.
+Status: T01 governance baseline merged; T02 decision records proposed; implementation tasks remain open. See the [core router](index.md). Select relevant acceptance criteria before implementation. The acceptance column identifies evidence or gate subsets; design and partial checks never count as full acceptance. Record which checks ran, which remain open, and cumulative gate results before enabling a capability. No production authorization. Preserve IDs from the initial draft.
 
 | ID | Deliverable | Acceptance | Prerequisites |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ P0/P0+ prove installability, not safe production operation. P1/P1+ are prerequis
 
 ## Decision candidates
 
-No candidate is an accepted ADR. Use the [decision router](../../docs/adr/index.md) and create a MADR only when needed. Proposed directions do not authorize execution.
+Use the [decision router](../../docs/adr/index.md) for proposed or accepted MADR records. D01 and D02 are proposed; the actual package-resolution evidence remains open. Create other MADRs only when needed. Proposed directions do not authorize execution.
 
 | ID | Question and options | Confirmation |
 | --- | --- | --- |
@@ -43,6 +43,3 @@ No candidate is an accepted ADR. Use the [decision router](../../docs/adr/index.
 | D07 | Portable repository roles and manual upstream integration are fixed constraints; choose explicit role configuration or confirmed default-branch role, with ambiguous targets refused | A16; T01 governance review |
 | D08 | Minimal pinned Python, docs, REUSE and CI tools; review evidence and licenses before adoption | A12,A13,A15; before T03 |
 
-## Proposed interface boundary (D02 input)
-
-Existing entry points remain. Planned `doctor` returns redacted local diagnostic status without side effects; `setup` exits successfully only after required browser checks; `login` succeeds only after confirmed persistence. Background status distinguishes started, in progress, authenticated, failed and setup required. Exact JSON keys, exit codes and backward mapping are open. No user instructions for unimplemented commands.
