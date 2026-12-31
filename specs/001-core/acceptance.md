@@ -1,6 +1,6 @@
 ---
 type: Acceptance Criteria
-status: draft
+status: accepted
 title: Core acceptance criteria
 description: Observable gates for each requirement and slice.
 tags:
@@ -9,7 +9,7 @@ tags:
 
 # Acceptance criteria
 
-Proposed gates, not passing-test claims. Use synthetic fixtures unless a separately approved isolated real check is required. Apply gates per slice; future scope is not a passed check. Requirements and tasks are located through the [core router](index.md).
+Explicit approval: 2026-12-31, reviewed revision `19a33bc01bf3273226aab1fe1c11be6edd26e1ba`. Accepted gates, not passing-test claims. Use synthetic fixtures unless a separately approved isolated real check is required. Apply gates per slice; future scope is not a passed check. Requirements and tasks are located through the [core router](index.md).
 
 ### A01 — Installed package
 **Covers:** R01,R05,R15,P05,P09

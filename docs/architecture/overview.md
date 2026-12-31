@@ -1,6 +1,6 @@
 ---
 type: Architecture
-status: draft
+status: accepted
 title: Architecture overview
 description: Tailored arc42 views, boundaries and quality scenarios.
 tags:
@@ -10,7 +10,7 @@ tags:
 
 # Architecture overview
 
-Status: proposed target; current view from static baseline review, not runtime verification. For requirements and acceptance use the [specification router](../../specs/index.md); for decisions use the [ADR router](../adr/index.md).
+Explicit approval: 2026-12-31, reviewed revision `19a33bc01bf3273226aab1fe1c11be6edd26e1ba`. Accepted architecture target; current view from static baseline review, not runtime verification. For requirements and acceptance use the [specification router](../../specs/index.md); for decisions use the [ADR router](../adr/index.md).
 
 ## Context and current building blocks
 

@@ -1,6 +1,6 @@
 ---
 type: Architecture Decision
-status: draft
+status: accepted
 title: D07 — Portable repository roles
 description: Explicit integration target and upstream mirror boundaries without repository-specific defaults.
 tags:
@@ -10,7 +10,7 @@ tags:
 
 # D07 — Portable repository roles
 
-Approval pending. R06, R13, R16; A06, A13, A16; P16, P18. The [development workflow](../../CONTRIBUTING.md) remains the canonical repository policy.
+Explicit design approval: 2026-12-31, reviewed revision `19a33bc01bf3273226aab1fe1c11be6edd26e1ba`. R06, R13, R16; A06, A13, A16; P16, P18. The [development workflow](../../CONTRIBUTING.md) remains the canonical repository policy.
 
 ## Context and options
 
@@ -22,7 +22,7 @@ The project may be developed in the original repository or in a fork with an opt
 
 The first option is unsafe and non-portable. The second introduces configuration and migration overhead without a demonstrated need for manual work. The third preserves current workflow and supports automation when its prerequisites are verified.
 
-## Proposed decision
+## Decision
 
 Choose explicit role resolution as defined in the development workflow. Treat repository identity, integration target, optional mirror and upstream source as distinct roles; a mirror is never an integration target. Trusted repository-scoped configuration independent of the proposed tree, or independently confirmed current operator instruction, may establish roles. Proposed configuration edits cannot authorize their own role assignments or change the trusted integration/mirror roles. Use the reported default branch only when its integration role is confirmed, not merely because it is the default. Missing, stale or conflicting role evidence blocks ref-changing work until resolved; do not silently override configuration, infer roles from familiar names or add a new configuration format before it is needed.
 

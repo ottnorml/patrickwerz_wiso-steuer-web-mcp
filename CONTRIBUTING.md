@@ -1,6 +1,6 @@
 # Development workflow
 
-Status: proposed; adoption requires explicit approval recorded here. Apply the [Constitution](CONSTITUTION.md) as the governing policy, including its precedence and amendment rules.
+Explicit approval: 2026-12-31, reviewed revision `19a33bc01bf3273226aab1fe1c11be6edd26e1ba`. Status: accepted. Apply the [Constitution](CONSTITUTION.md) as the governing policy, including its precedence and amendment rules.
 
 ## Context and language
 

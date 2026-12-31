@@ -1,6 +1,6 @@
 ---
 type: Project Constitution
-status: draft
+status: accepted
 title: Project Constitution
 description: Development and safety principles for WISO Steuer MCP.
 tags:
@@ -9,7 +9,7 @@ tags:
 
 # Constitution
 
-Status: proposed for owner review. On adoption, this Constitution governs the requirements, acceptance criteria, development workflow and architecture decisions. Lower-level records refine these rules; they do not override them. Stop on unresolved conflicts. A scoped ADR and explicit owner approval may document an exception only within the adopted normative policy. No ordinary exception may waive verified recovery, independent consent, secret/data protection, fail-closed boundaries or applicable live-access gates. Changes to normative policy require a separately reviewed explicit amendment and owner approval; neither an amendment nor an exception may authorize binding tax submission.
+Explicit approval: 2026-12-31, reviewed revision `19a33bc01bf3273226aab1fe1c11be6edd26e1ba`. This Constitution governs the requirements, acceptance criteria, development workflow and architecture decisions. Lower-level records refine these rules; they do not override them. Stop on unresolved conflicts. A scoped ADR and explicit owner approval may document an exception only within the adopted normative policy. No ordinary exception may waive verified recovery, independent consent, secret/data protection, fail-closed boundaries or applicable live-access gates. Changes to normative policy require a separately reviewed explicit amendment and owner approval; neither an amendment nor an exception may authorize binding tax submission.
 
 | ID | Principle |
 | --- | --- |

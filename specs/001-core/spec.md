@@ -1,6 +1,6 @@
 ---
 type: Specification
-status: draft
+status: accepted
 title: Core specification
 description: Existing capabilities, gaps and normative target behavior.
 tags:
@@ -42,7 +42,7 @@ sources:
 
 # Core specification
 
-Status: proposed design; not implementation or release approval. Navigate via the [core router](index.md). Apply the [constitution](../../CONSTITUTION.md). Requirements become binding on adoption.
+Explicit approval: 2026-12-31, reviewed revision `19a33bc01bf3273226aab1fe1c11be6edd26e1ba`. Accepted normative design, not implementation or release approval. Navigate via the [core router](index.md). Apply the [constitution](../../CONSTITUTION.md).
 
 ## Current state and evidence
 
