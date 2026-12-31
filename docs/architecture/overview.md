@@ -1,6 +1,6 @@
 ---
 type: Architecture
-status: draft
+status: accepted
 title: Architecture overview
 description: Tailored arc42 views, boundaries and quality scenarios.
 tags:
@@ -10,7 +10,7 @@ tags:
 
 # Architecture overview
 
-Status: proposed target; current view from static baseline review, not runtime verification. For requirements and acceptance use the [specification router](../../specs/index.md); for decisions use the [ADR router](../adr/index.md).
+Explicit approval: 2026-12-31, reviewed revision `19a33bc01bf3273226aab1fe1c11be6edd26e1ba`. Accepted architecture target; current view from static baseline review, not runtime verification. For requirements and acceptance use the [specification router](../../specs/index.md); for decisions use the [ADR router](../adr/index.md).
 
 ## Context and current building blocks
 
@@ -36,7 +36,7 @@ Runtime skill / client / operator
     -> authorized file references / non-clobber export
 ```
 
-Logical capabilities and trust boundaries, not a mandate for new modules or a database. Define narrow ports only when a tested slice needs them. Untrusted tool/receipt content never authorizes operations; an agent cannot approve its own writes. Backend reads can have side effects. Both CLI and MCP must enforce the same denial gate before real tax-data access; a case plan cannot authorize account agreements. Controlled data writes remain disabled until recovery and approval are verified. Optional remote transport adds independent client authentication only after local verification; never expose Buhl credentials. Runtime skill does not load development governance. Development and ordinary CI never access real tax data.
+Logical capabilities and trust boundaries, not a mandate for new modules or a database. Define narrow ports only when a tested slice needs them. Untrusted tool/receipt content never authorizes operations; an agent cannot approve its own writes. Backend reads can have side effects. Both CLI and MCP enforce the shared pre-production denial boundary from the first installed slice, before any WISO-dependent call (including anonymous calls), legacy credential access or persistent tax/session mutation. Only after applicable offline and independently approved scoped live verification may the verified read-only profile permit observations; a case plan cannot authorize account agreements. Controlled data writes remain disabled until recovery and approval are verified. Optional remote transport adds independent client authentication only after local verification; never expose Buhl credentials. Runtime skill does not load development governance. Development and ordinary CI never access real tax data.
 
 ## Quality scenarios
 
@@ -47,7 +47,7 @@ Logical capabilities and trust boundaries, not a mandate for new modules or a da
 | Q03 | Missing browser or failed child process | Controlled redacted error, no false success, A04 |
 | Q04 | Concurrent writer, case drift, stale approval or alternate entry point | Zero unauthorized writes or account agreement acceptance, A07/A08/A10 |
 | Q05 | Foreign redirect, unsafe path, injected content | Zero unauthorized secret/file transfer, A06/A09 |
-| Q06 | Offline CI / prose-only diff | No real data/network access; no irrelevant Python matrix, A12/A13 |
+| Q06 | Offline tests / controlled CI network phase / prose-only diff | Offline tests deny unexpected egress and real-state access, including subprocesses; separately approved isolated provisioning/advisory/update phases use reviewed destinations and no real data; prose-only changes do not install the application or run its Python matrix; A12/A13 |
 | Q07 | Unknown backend/year/version | Affected live operation refused; no false support claim, A06/A14 |
 
 ## Risks and cross-cutting constraints

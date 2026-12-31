@@ -2,6 +2,7 @@
 
 - [D01 — Installation and dependencies](d01-installation-and-dependencies.md)
 - [D02 — Local interface contracts](d02-local-interface-contracts.md)
+- [D07 — Portable repository roles](d07-repository-roles.md)
 - [D08 — Engineering toolchain](d08-engineering-toolchain.md)
 - [Specification router](../../specs/001-core/index.md) — planning context via the backlog.
 

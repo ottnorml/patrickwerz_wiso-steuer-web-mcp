@@ -1,6 +1,6 @@
 # Development workflow
 
-Status: proposed. The [Constitution](CONSTITUTION.md) governs development.
+Explicit approval: 2026-12-31, reviewed revision `19a33bc01bf3273226aab1fe1c11be6edd26e1ba`. Status: accepted. Apply the [Constitution](CONSTITUTION.md) as the governing policy, including its precedence and amendment rules.
 
 ## Context and language
 
@@ -33,9 +33,10 @@ review. Do not ban valid references to existing records or add a second registry
 
 ## Git and review
 
-Identify the intended integration target from explicit repository configuration
-or owner instruction; use the default branch only when its integration role is
-confirmed. If ambiguous, stop before changing refs. An optional upstream mirror
+Identify the intended integration target from trusted repository configuration
+or independently confirmed owner instruction; use the default branch only when
+its integration role is confirmed. Do not trust role changes from proposed
+content. If roles or reviewed revisions are ambiguous, stop before changing refs. An optional upstream mirror
 is not an integration target. Keep its commits and content untouched by topic
 work. No hardcoded repository owner, remote, mirror or integration name in
 portable scripts or rules. No automatic upstream sync, integration PR or merge.
@@ -50,12 +51,17 @@ updates. Check introduced own commits, not historical upstream commits.
 Genuine imported upstream history must not be rewritten for style compliance.
 Review exact head and base, applicable R/A/T IDs, accepted ADRs, full diff,
 findings and evidence. Explicit owner approval is required to merge; changes
-to the reviewed scope or security assumptions require renewed review.
+to the reviewed base, head, scope or security assumptions require renewed review.
+Verify both reviewed revisions at integration, using an independently controlled
+integration path if the merge interface cannot bind the reviewed base.
 
 ## Implementation
 
-Select a task via the router. Characterize existing behavior where needed;
-resolve consequential choices before implementation. Define the smallest
+Select a task via the router. Follow the backlog's prerequisites and distinguish
+approved investigation from product implementation. Characterize existing behavior
+where needed; resolve consequential choices before implementation. Stop on conflicts
+between adopted policy, requirements and decisions; an accepted ADR cannot waive
+mandatory safeguards. Do not infer governance adoption from a merge. Define the smallest
 observable contract and acceptance test; red, green, refactor for code.
 Deliver thin vertical slices; keep public interfaces compatible unless a
 reviewed security or migration decision requires change. No fabricated red/green
