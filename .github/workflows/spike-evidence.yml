@@ -1,0 +1,57 @@
+name: Spike evidence
+run-name: Spike · T03 · alternative hosted-runner confinement preflight
+
+on:
+  push:
+    branches:
+      - chore/spike-t03-linux-packaging
+
+permissions: {}
+
+jobs:
+  confinement-preflight:
+    name: T03 / synthetic confinement preflight
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-26.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    steps:
+      - name: Check existing unprivileged namespace and sandbox capability
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          printf 'tested_revision=%s\n' "$GITHUB_SHA"
+          printf 'image=%s\n' "${ImageOS:-unknown}"
+          /usr/bin/uname -m -r
+          /usr/bin/python3 -I -S -V
+          printf 'uid=%s\n' "$(/usr/bin/id -u)"
+          test "$(/usr/bin/id -u)" -ne 0
+          scratch="$(mktemp -d)"
+          trap 'rm -rf -- "$scratch"' EXIT
+          mkdir "$scratch/home"
+          for tool in /usr/bin/unshare /usr/bin/setpriv /usr/bin/bwrap /usr/bin/python3; do
+            if test -x "$tool"; then sha256sum "$tool"; else printf 'unavailable=%s\n' "$tool"; fi
+          done
+          # Only trusted system tools and synthetic input; no checkout, package
+          # imports/install, sudo, host security configuration, or network probe.
+          for control in /proc/sys/kernel/unprivileged_userns_clone /proc/sys/kernel/apparmor_restrict_unprivileged_userns /proc/sys/user/max_user_namespaces; do
+            if test -r "$control"; then printf '%s=' "$control"; cat "$control"; fi
+          done
+          if env -i PATH=/usr/bin:/bin HOME="$scratch/home" LC_ALL=C.UTF-8 /usr/bin/unshare -Urnmipf --kill-child /usr/bin/true; then
+            echo 'evidence namespace_creation=available'
+          else
+            echo 'evidence namespace_creation=blocked'
+            echo 'BLOCKED: no unprivileged user/mount/net/IPC/PID namespace'
+            exit 1
+          fi
+          if ! test -x /usr/bin/bwrap; then
+            echo 'evidence bubblewrap=absent'
+            echo 'Preflight only: no installed bubblewrap; filesystem isolation is not demonstrated.'
+            exit 1
+          fi
+          echo 'evidence bubblewrap=present'
+          echo 'Preflight only: namespace capability and executable availability are not a confinement proof.'
+          echo 'No candidate execution or gate closure.'
