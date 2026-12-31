@@ -7,7 +7,7 @@ description: Engineering knowledge for the WISO Steuer Web MCP server and CLI.
 # Project knowledge
 
 - [Project README](README.md) — user entrypoint.
-- [Constitution](CONSTITUTION.md) — binding principles after adoption.
+- [Constitution](CONSTITUTION.md) — development and safety principles.
 - [Development workflow](CONTRIBUTING.md) — contributor process.
 - [Agent instructions](AGENTS.md) — development entrypoint.
 - [Specifications](specs/index.md) — requirements, acceptance and work.
