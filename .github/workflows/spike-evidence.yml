@@ -1,5 +1,5 @@
 name: Spike evidence
-run-name: Spike · ${{ github.ref_name }} · T03 Linux artifact delta and isolation
+run-name: Spike · ${{ github.ref_name }} · T03 remaining Linux wheel receipts and advisory delta
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   static-evidence:
-    name: T03 / twelve Linux wheel receipts
+    name: T03 / four remaining Linux wheel receipts
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -27,41 +27,3 @@ jobs:
           ulimit -c 0
           ulimit -n 128
           env -i PATH=/usr/bin:/bin HOME="$scratch/home" TMPDIR="$scratch" LC_ALL=C.UTF-8 /usr/bin/python3 -I -S .github/spikes/t03-linux-static.py
-  isolation-evidence:
-    name: T03 / synthetic CI confinement probe
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Probe existing unprivileged confinement tools
-        shell: bash
-        run: |
-          set -euo pipefail
-          umask 077
-          printf 'revision=%s\n' "$(git rev-parse HEAD)"
-          scratch="$(mktemp -d)"
-          trap 'rm -rf -- "$scratch"' EXIT
-          printf 'synthetic-only\n' > "$scratch/host-sentinel"
-          cp .github/spikes/t03-isolation.py "$scratch/probe.py"
-          netns="$(readlink /proc/self/ns/net)"
-          for tool in /usr/bin/bwrap /usr/bin/unshare /usr/bin/setpriv; do
-            if test -x "$tool"; then sha256sum "$tool"; else printf 'unavailable: %s\n' "$tool"; fi
-          done
-          if ! test -x /usr/bin/bwrap; then
-            if env -i PATH=/usr/bin:/bin /usr/bin/unshare -Urn /usr/bin/true; then
-              echo 'user/network namespace creation possible; filesystem confinement not established'
-            else
-              echo 'unprivileged user/network namespace creation failed'
-            fi
-            echo 'BLOCKED: pre-existing bubblewrap absent; no install or privilege elevation'
-            exit 1
-          fi
-          env -i PATH=/usr/bin:/bin SPIKE_OUTSIDE_ENV=synthetic /usr/bin/bwrap \
-            --unshare-all --die-with-parent --new-session --cap-drop ALL \
-            --clearenv --setenv PATH /usr/bin:/bin --setenv HOME /home/synthetic \
-            --setenv LC_ALL C.UTF-8 --ro-bind /usr /usr --symlink usr/bin /bin \
-            --symlink usr/lib /lib --symlink usr/lib64 /lib64 --proc /proc --dev /dev \
-            --tmpfs /tmp --dir /home --dir /home/synthetic --ro-bind "$scratch/probe.py" /probe.py \
-            --chdir /home/synthetic /usr/bin/python3 -I -S /probe.py "$scratch/host-sentinel" "$netns"
