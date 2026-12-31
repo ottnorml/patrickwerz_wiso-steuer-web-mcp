@@ -11,6 +11,16 @@ Engineering prose, code, tests, commits and PR titles use English. Existing
 user guidance and the runtime skill retain German, including domain labels.
 Do not translate existing interfaces or duplicate whole documents for style.
 
+## Document references
+
+Keep future work and decision candidates in the backlog. Its planning IDs identify
+entries, not existing task specifications or ADRs. Outside the backlog, cite only
+existing artifacts; express unresolved prerequisites in terms of required behavior,
+decisions or evidence. Link existing task/ADR records through their domain routers
+or relevant direct references, respecting their actual lifecycle status. Create
+records when needed, never placeholders to satisfy references. Review and validate
+both target existence and reference meaning, not just matching IDs.
+
 ## Git and review
 
 Identify the intended integration target from explicit repository configuration

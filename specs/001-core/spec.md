@@ -71,8 +71,8 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 ### R01 — Checkout-independent installation
 
 - MUST support CLI and MCP installation via `uvx`, `uv tool install` and a wheel from an explicit package/source reference without a checkout, manual venv or cwd dependency. Retain package name and entry points.
-- Standard install provides the Python components needed for regular login. Decide optional-extra compatibility in D01; do not download browser binaries at install, import, help or handshake.
-- Document mutable development references versus reviewed immutable revisions; no embedded fork or branch assumptions. The runtime skill remains independently consumable without development docs; distribution without checkout is a separate D01 choice, not a promise that it is already in the wheel.
+- Standard install provides the Python components needed for regular login. Review and specify optional-extra compatibility before implementation; do not download browser binaries at install, import, help or handshake.
+- Document mutable development references versus reviewed immutable revisions; no embedded fork or branch assumptions. The runtime skill remains independently consumable without development docs; distribution without checkout requires a separate reviewed packaging decision, not a promise that it is already in the wheel.
 
 ### R02 — Explicit browser setup
 
@@ -88,7 +88,7 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 
 - Visible dedicated browser, user completes SSO/2FA; no password arguments or bypass. Missing browser produces guidance, optional interactive consent, never implicit download on MCP/noninteractive invocation.
 - Distinguish timeout, cancellation, launch, missing dependencies, profile conflicts and persistence failures. No raw sensitive traceback; success only after confirmed authentication and secure persistence. Background login preflights and reports observed progress/failure, not success from process spawn alone; bounded redacted child status.
-- Preserve JSON/exit behavior where safe; D02 defines exact contracts and migration before changes. No remote browser start without local operator authorization.
+- Preserve JSON/exit behavior where safe; Define and review exact contracts and migration before changes. No remote browser start without local operator authorization.
 
 ### R05 — Packaging and dependencies
 
@@ -98,7 +98,7 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 
 ### R06 — Upstream, API and version boundaries
 
-- Prefer official interfaces; approve D03 after API/contract/license/risk review before live calls. No claim of Buhl endorsement. Offline synthetic transports allowed before approval; live checks explicitly scoped.
+- Prefer official interfaces; require an approved API-access decision after API/contract/license/risk review before live calls. No claim of Buhl endorsement. Offline synthetic transports allowed before approval; live checks explicitly scoped.
 - Central host/operation allowlist; no credentials to foreign redirects/origins. Unknown contracts, versions or years block affected operations. Preserve compatibility of CLI, MCP schemas, config, state and skill except documented, reviewed safety changes.
 - Baseline fallback product years 2020–2027 imply EST tax-year candidates 2019–2026; `FREIBETRAG`, `FSE`, `VA` use the same year.[^client] No support claim from routing alone. Explicit or verified active year/type/case identity; no silent defaults for case-specific actions.
 
@@ -126,7 +126,7 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 
 ### R11 — Optional remote operation
 
-- After verified local read-only gates and D05 approval only: single-user non-root container, bounded mounts/state/secrets, explicit admin setup and health. Official Streamable HTTP, TLS for external connection, verified authentication/audience/scopes and default-deny session-bound authorization; no public default or unapproved tunnel.
+- After verified local read-only gates and explicit approval of the remote deployment decision only: single-user non-root container, bounded mounts/state/secrets, explicit admin setup and health. Official Streamable HTTP, TLS for external connection, verified authentication/audience/scopes and default-deny session-bound authorization; no public default or unapproved tunnel.
 - Buhl login separately authorized locally; no Buhl credentials to MCP clients. Initially remote read-only. Add no database, web approval app or multi-tenant architecture without need and decision.
 
 ### R12 — Test strategy and isolation
@@ -139,7 +139,7 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 
 - One reproducible local/CI check interface; branch-independent triggers, least privileges, pinned actions/tools, isolated untrusted PRs. Change detection accounts for additions, edits, deletions, renames, multiple groups and relevant dependencies; unknown/incomplete diff runs conservative applicable checks or blocks. Stable final gate distinguishes passed, not applicable, failed/cancelled/unknown. No Python matrix for prose-only edits; executable examples, schemas, skill or policy changes invoke relevant checks. CI selection itself is tested.
 - Applicable gates: lock/build, tests, lint/types, SAST, SCA (runtime/build/dev), secrets, CI security, capability/malware/provenance/license review and REUSE. Recurring advisory checks independent of functional tests; daily security/weekly update discovery target or approved evidenced alternative. No automatic update/install/merge/upstream PR/sync. Required scan failures are not passes; relevant high/critical findings, exposed secrets or broken integrity/safety block release; narrowly scoped reviewed triage for eligible findings only.
-- Review check/policy changes against trusted base, no self-authorizing gate changes; no private external scan uploads without consent. Verify release SBOM, integrity/provenance, licenses and platform evidence. Choose minimum adequate tools in D08.
+- Review check/policy changes against trusted base, no self-authorizing gate changes; no private external scan uploads without consent. Verify release SBOM, integrity/provenance, licenses and platform evidence. Review and approve the minimum adequate toolchain before adoption.
 
 ### R14 — Verified compatibility
 
@@ -148,7 +148,7 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 
 ### R15 — Documentation and decisions
 
-- Engineering English, user/tax guidance German; preserve domain identifiers and existing language interfaces. No duplicate bilingual docs. Use concise domain routers, not mandatory central traversal or direct task paths in generic entrypoints. Stable R/A/T/D IDs and single canonical source; relevant cross-references permitted. OKF v0.3 metadata, source evidence, indexes/README pairs and link/traceability validation; no conformance claim without validation.
+- Engineering English, user/tax guidance German; preserve domain identifiers and existing language interfaces. No duplicate bilingual docs. Use concise domain routers, not mandatory central traversal or direct task paths in generic entrypoints. Stable IDs and single canonical sources; distinguish existing requirements, acceptance criteria and records from backlog planning entries. Apply the document-reference convention in the [development workflow](../../CONTRIBUTING.md). OKF v0.3 metadata, source evidence, indexes/README pairs, link and semantic traceability validation; no conformance claim without validation.
 - arc42 current/target views and quality scenarios; MADR decisions when needed with explicit approval. Development governance separate from self-contained runtime skill. Generate actual CLI/MCP references deterministically when introduced; distinguish plans from verified instructions; Diátaxis task guidance tested on installed artifact. User guidance MUST disclose current safety limitations without requiring development docs; avoid implying universal dry-run, harmless sample access or safe automatic save. Preserve evidence in tests/PRs, not redundant review docs.
 
 ### R16 — Repository, review and release

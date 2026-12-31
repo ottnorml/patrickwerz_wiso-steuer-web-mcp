@@ -1,9 +1,10 @@
 # Architecture decisions
 
-- [Decision candidates](../../specs/001-core/index.md) — proposed decisions via the core backlog.
+- [Specification router](../../specs/001-core/index.md) — planning context via the backlog.
 
-No accepted ADRs yet. Create individual MADR records when their decisions
-become necessary; retain D-identities and link related R/A/Q IDs.
+No ADR records yet. List only existing ADR documents here, with their actual
+status. Create records when needed; retain the corresponding planning identity
+and link related requirements, acceptance criteria and quality scenarios.
 
 Each record contains context, drivers, alternatives, outcome, consequences,
 confirmation, status and actual approval evidence. Proposed decisions do not
