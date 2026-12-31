@@ -1,5 +1,5 @@
 name: Spike evidence
-run-name: Spike · ${{ github.ref_name }} · T03 verifier bootstrap
+run-name: Spike · ${{ github.ref_name }} · T03 verifier closure continuation
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   static-evidence:
-    name: T03 / separate verifier closure and TUF data (static only)
+    name: T03 / complete separate verifier closure (static only)
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Resolve wheel metadata and inspect public trust data
+      - name: Continue metadata closure using reviewed prior receipts
         shell: bash
         run: |
           set -euo pipefail

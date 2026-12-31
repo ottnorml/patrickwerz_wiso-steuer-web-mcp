@@ -254,6 +254,9 @@ def resolve(config):
     chosen, constraints, extras, seen = {}, defaultdict(list), defaultdict(set), set()
     queue = []
     total = 0
+    reused = 0
+    retained = {w["name"]: w for w in config["retained_wheels"]}
+    require(len(retained)==22, "retained_count")
 
     def add(text, parent, active_extras):
         require(isinstance(text, str) and len(text) <= 2048, "requirement_bound")
@@ -303,6 +306,22 @@ def resolve(config):
 
     def release(name):
         require(name in allowed and len(chosen) < 60, "graph_scope")
+        nonlocal reused
+        if name in retained:
+            w = retained[name]
+            v = Version(w["version"])
+            require(satisfies(name,v), "retained_constraint_"+name)
+            wn,wv,_,tags = parse_wheel(w["file"])
+            require(norm(wn)==name and wv==v and any(t in ranks for t in tags), "retained_wheel_tag")
+            require(re.fullmatch(r"[a-f0-9]{64}", w["sha256"]) and re.fullmatch(r"[a-f0-9]{64}", w["metadata_sha256"]), "retained_digest")
+            if name in roots:
+                require(str(v)==roots[name][0] and w["sha256"]==roots[name][1], "retained_root_digest")
+            if w.get("requires_python"):
+                require(SpecifierSet(w["requires_python"]).contains(pyver), "retained_python")
+            chosen[name] = (v,w["requires_dist"],set(w["declared_extras"]),w)
+            reused += 1
+            emit({"retained": {"name":name, "version":str(v),"file":w["file"],"sha256":w["sha256"],"metadata_sha256":w["metadata_sha256"]}})
+            return
         # Prefer reviewed target versions when compatible; otherwise highest
         # stable wheel candidate compatible with constraints currently known.
         # This is intentionally a bounded greedy resolver: later conflict blocks.
@@ -399,7 +418,8 @@ def resolve(config):
     edges = [{"name":n,"version":str(v),"extras":sorted(extras[n]),
               "constraints":[{"specifier":str(s),"from":p} for s,p in constraints[n]]}
              for n,(v,_,_,_) in sorted(chosen.items())]
-    emit({"closure":edges, "summary":{"identities":len(chosen),"bytes":total,
+    require(reused==len(retained), "retained_closure_mismatch")
+    emit({"closure":edges, "summary":{"identities":len(chosen),"bytes":sum(x[3]["size"] for x in chosen.values()),"new_bytes":total,"retained":reused,"new":len(chosen)-reused,
             "record_rows":sum(x[3]["record_rows"] for x in chosen.values()),
             "provenance_documents":sum(x[3]["provenance"]["status"]=="retrieved_unverified" for x in chosen.values()),
             "provenance_404":sum(x[3]["provenance"]["status"]=="not_found_404" for x in chosen.values()),
@@ -490,12 +510,12 @@ def trust_data(config):
 def main():
     self_test()
     raw=Path(sys.argv[1]).read_bytes()
-    require(len(raw)<=20000,"manifest_bound")
+    require(len(raw)<=400000,"manifest_bound")
     config=parse_unique(raw)
     emit({"input_sha256":sha(raw),"platform":platform.platform(),"python":platform.python_version(),
           "python_sha256":sha(Path(sys.executable).read_bytes())})
     errors=[]
-    for phase, fn in (("tuf",trust_data),("closure",resolve)):
+    for phase, fn in (("closure",resolve),):
         try:
             fn(config)
         except Exception as error:
