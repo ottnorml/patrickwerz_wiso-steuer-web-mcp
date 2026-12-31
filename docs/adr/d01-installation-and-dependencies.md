@@ -23,17 +23,17 @@ sources:
   resource: https://pypi.org/project/mcp/2.0.0/
   title: MCP SDK 2.0.0 release metadata
 - id: mcprelease
-  resource: https://pypi.org/project/mcp/
-  title: MCP SDK release and publisher metadata
+  resource: https://pypi.org/project/mcp/2.4.1/
+  title: MCP SDK 2.4.1 release and publisher metadata
 - id: hatchpypi
   resource: https://pypi.org/project/hatchling/1.33.0/
   title: Hatchling 1.33.0 release metadata
 - id: pwpypi
-  resource: https://pypi.org/project/playwright/
-  title: Playwright release and publisher metadata
+  resource: https://pypi.org/project/playwright/1.66.1/
+  title: Playwright 1.66.1 release and publisher metadata
 - id: httpxpypi
-  resource: https://pypi.org/project/httpx/
-  title: HTTPX release metadata
+  resource: https://pypi.org/project/httpx/0.29.0/
+  title: HTTPX 0.29.0 release metadata
 - id: typerpypi
   resource: https://pypi.org/project/typer/0.27.1/
   title: Typer 0.27.1 release metadata
@@ -116,35 +116,98 @@ Actual environment: Linux x86_64, CPython 3.13.5, uv 0.10.0, Git 2.47.3. Install
 
 Clean environment (`env -i`), synthetic home/config/state/temp directories, private initially empty uv caches, no configuration or automatic Python downloads. The direct HTTPS probes to the public PyPI MCP/Hatchling metadata and simple index failed with DNS error -3 (temporary failure in name resolution). Fetching a published Hatchling wheel through the artifact download facility also failed. No alternative unreviewed index, inherited cache or proxy was used. Offline resolution ran with `unshare -Urn`; the isolated namespace had only loopback, and parent and child TCP probes failed with network unreachable. Filesystem isolation of arbitrary build/test code was not established; no such code was executed. No project imports, WISO calls, new package installs, browser execution or download.
 
-Executed resolver commands (run in the corresponding temporary directory, with a separate fresh cache per attempt; input files extracted from the manifests):
+#### Reproduction evidence — 2026-12-31
 
-```sh
-uv --no-config --offline --no-python-downloads pip compile --no-build \
-  --default-index https://pypi.org/simple --python /opt/pyvenv/bin/python \
-  "$INPUT" -o "$OUTPUT"
-uv --no-config --offline --no-python-downloads lock --dry-run --no-build \
-  --default-index https://pypi.org/simple --python /opt/pyvenv/bin/python
-uv --no-config --offline --no-python-downloads pip compile --no-build \
-  --default-index https://pypi.org/simple --python-version 3.14 \
-  --python-platform aarch64-apple-darwin "$INPUT" -o "$OUTPUT"
+Retained original manifests and ten diagnostic logs were checked against a new execution. All three SHA-256 values above and the historical Git blob matched; all ten rerun logs were byte-identical to their retained originals. The following records the verified rerun conditions, not an assertion that every historical invocation was identical. Historical HTTPS/download failures above are earlier observations, not repeated artifact downloads.
+
+Reconstruct the staged manifest bytes from the historical blob and the runtime/extra diff above. For the engineering variant, insert the following lines (including the trailing blank line) immediately before `[project.scripts]` in the candidate manifest. Preserve LF and the final newline; check the three digests before running.
+
+```toml
+[dependency-groups]
+test = ["pytest>=8.0", "pytest-socket", "coverage", "ruff", "mypy"]
+docs = ["ruamel.yaml", "markdown-it-py"]
+security = ["pip-audit", "reuse"]
+
 ```
 
-| Executed attempt | Exit | First unavailable dependency |
+Use a new private root (`umask 077; ROOT=$(mktemp -d)`) with directories home, config, state, data, tmp, cache, tool, python, logs, work/baseline, work/candidate and work/engineering. Stage only the respective verified manifest as `pyproject.toml` in each work directory and the required input files below, each requirement on its own LF-terminated line. No source imports or build hooks. Exact input contents in order:
+
+| Work directory / input | Requirements (semicolon separates lines) |
+| --- | --- |
+| baseline/runtime.in | httpx>=0.27; typer>=0.12; mcp>=2.0.0 |
+| candidate/runtime.in | httpx>=0.27; typer>=0.12; mcp>=2.0.0,<3; playwright>=1.44 |
+| candidate/build.in | hatchling |
+| engineering/test.in | pytest>=8.0; pytest-socket; coverage; ruff; mypy |
+| engineering/docs.in | ruamel.yaml; markdown-it-py |
+| engineering/security.in | pip-audit; reuse |
+
+Actual rerun wrapper (Bash; `ROOT` is the fresh staging root above; commands are investigation-only, not an installed-project workflow):
+
+```sh
+run() {
+  local name=$1 dir=$2; shift 2
+  mkdir "$ROOT/cache/$name" || return 2
+  local rc=0
+  (cd "$ROOT/work/$dir" &&
+    env -i PATH=/opt/pyvenv/bin:/usr/bin:/bin HOME="$ROOT/home" \
+      XDG_CONFIG_HOME="$ROOT/config" XDG_STATE_HOME="$ROOT/state" \
+      XDG_DATA_HOME="$ROOT/data" XDG_CACHE_HOME="$ROOT/cache/$name" \
+      TMPDIR="$ROOT/tmp" UV_CACHE_DIR="$ROOT/cache/$name" \
+      UV_TOOL_DIR="$ROOT/tool" UV_PYTHON_INSTALL_DIR="$ROOT/python" \
+      LC_ALL=C.UTF-8 unshare -Urn /opt/pyvenv/bin/uv \
+      --no-config --offline --no-python-downloads "$@" \
+      --default-index https://pypi.org/simple
+  ) > "$ROOT/logs/$name.log" 2>&1 || rc=$?
+  printf '%s exit=%s\n' "$name" "$rc"
+  test "$rc" = 1
+}
+compile() {
+  local name=$1 dir=$2 input=$3
+  run "$name" "$dir" pip compile --no-build \
+    --python /opt/pyvenv/bin/python "$input" \
+    -o "$ROOT/work/$dir/$name.out"
+}
+compile baseline-runtime baseline runtime.in
+compile candidate-runtime candidate runtime.in
+compile candidate-build candidate build.in
+compile engineering-test engineering test.in
+compile engineering-docs engineering docs.in
+compile engineering-security engineering security.in
+run target candidate pip compile --no-build --python-version 3.14 \
+  --python-platform aarch64-apple-darwin runtime.in \
+  -o "$ROOT/work/candidate/target.out"
+for dir in baseline candidate engineering; do
+  run "$dir-lock" "$dir" lock --dry-run --no-build \
+    --python /opt/pyvenv/bin/python
+done
+```
+
+The wrapper is a formatting-equivalent transcription of the executed resolver arguments and environment. Each invocation uses a fresh cache. Exit 1 alone is not sufficient: inspect each diagnostic and absence of generated outputs.
+
+| Rerun / log name | Exit | Missing cache dependency |
 | --- | --- | --- |
-| Historical runtime compile | 1 | httpx |
-| Candidate runtime compile | 1 | httpx |
-| Candidate build requirements compile | 1 | hatchling |
-| Engineering test group compile | 1 | pytest |
-| Engineering docs group compile | 1 | ruamel-yaml |
-| Engineering security group compile | 1 | pip-audit |
-| macOS ARM64 / Python 3.14 candidate metadata compile | 1 | httpx |
-| Historical manifest lock dry-run | 1 | httpx |
-| Candidate manifest lock dry-run | 1 | httpx |
-| Engineering manifest lock dry-run | 1 | httpx |
+| baseline-runtime | 1 | httpx |
+| candidate-runtime | 1 | httpx |
+| candidate-build | 1 | hatchling |
+| engineering-test | 1 | pytest |
+| engineering-docs | 1 | ruamel-yaml |
+| engineering-security | 1 | pip-audit |
+| target (metadata for macOS ARM64 / Python 3.14) | 1 | httpx |
+| baseline-lock | 1 | httpx |
+| candidate-lock | 1 | httpx |
+| engineering-lock | 1 | httpx |
 
-All ten attempts reported cache misses with network disabled. The target metadata-only attempt also warned that Python 3.14 was not installed and 3.13.5 would be used to build dependencies; it is not target execution evidence. The three project lock attempts used manifest-only staging, not a complete checkout. No resolution output, uv.lock or wheel was produced. These failures establish missing accessible package metadata/artifacts, not incompatible requirements. A real build and wheel inspection were not attempted: the build backend could not be resolved and a complete verified source/build environment was not staged.
+All ten logs contained the phrases `was not found in the cache` and `Packages were unavailable because the network was disabled.` The representative runtime diagnostic identified `httpx>=0.27` and concluded unsatisfiability under the offline cache conditions, not a conflict between package constraints. The target log also contained `The requested Python version 3.14 is not available; 3.13.5 will be used to build dependencies instead.` No output requirements file, lock or wheel was found in the fresh staging tree.
 
-Independent public metadata review, not artifact verification: MCP 2.0.0 (MIT, Python >=3.10) documents the required MCPServer import; the release listing showed MCP 2.4.1 (MIT, Python >=3.11) with published provenance. Neither establishes compatibility of the project's SDK usage.[^mcppypi][^mcprelease] Hatchling 1.33.0 (MIT) and Playwright 1.66.1 (Apache-2.0) advertise release provenance and Python >=3.10; HTTPX's 0.29.0 listing identifies BSD licensing, and the Typer 0.27.1 release identifies MIT licensing and vendored Click, which must be included in the eventual inventory.[^hatchpypi][^pwpypi][^httpxpypi][^typerpypi] These observations are not selected versions, proof of artifact integrity, a complete transitive license inventory or clearance. No downloaded bytes, attestation validation, advisory audit or resolved build/runtime/engineering graph exists.
+Network probes rerun separately with `env -i PATH=/opt/pyvenv/bin:/usr/bin:/bin HOME="$ROOT/home" LC_ALL=C.UTF-8`:
+
+- Outside the new network namespace, Python `socket.getaddrinfo("pypi.org", 443)` returned `EAI_AGAIN (-3): Temporary failure in name resolution`.
+- Inside `unshare -Urn /opt/pyvenv/bin/python`, `socket.if_nameindex()` returned only `[(1, 'lo')]`. A TCP socket with a two-second timeout and `connect_ex(("1.1.1.1", 443))` returned `ENETUNREACH (101)` both directly and in a child Python process invoked via `subprocess.run([sys.executable, "-c", code], check=True)` with the same socket probe. No successful connection.
+- This establishes the observed DNS failure and negative network tests, not complete filesystem isolation, exhaustive egress testing, or an online resolver execution. Intentionally offline empty-cache runs cannot establish online resolution or dependency incompatibility.
+
+The original and rerun attempts all reported cache misses with network disabled. The target metadata-only attempt is not target execution evidence. The three project lock attempts used manifest-only staging, not a complete checkout. No resolution output, uv.lock or wheel was produced. These failures establish missing accessible package metadata/artifacts, not incompatible requirements. A real build and wheel inspection were not attempted: the build backend could not be resolved and a complete verified source/build environment was not staged.
+
+Independent public release metadata review (observed 2026-12-31), not artifact verification: MCP 2.0.0 (MIT, Python >=3.10) documents the required MCPServer import; the release listing showed MCP 2.4.1 (MIT, Python >=3.11) with advertised provenance metadata. Neither establishes compatibility of the project's SDK usage.[^mcppypi][^mcprelease] Hatchling 1.33.0 (MIT) and Playwright 1.66.1 (Apache-2.0) advertise release provenance metadata and Python >=3.10; HTTPX 0.29.0 lists the SPDX license expression BSD-3-Clause and no release-file provenance, and the Typer 0.27.1 release identifies MIT licensing and vendored Click, which must be included in the eventual inventory.[^hatchpypi][^pwpypi][^httpxpypi][^typerpypi] These observations are not selected versions, proof of artifact integrity, a complete transitive license inventory or clearance. No downloaded bytes, independently verified publisher identity, artifact integrity check, attestation validation, advisory audit or resolved build/runtime/engineering graph exists.
 
 **Resolution gate remains open.** Continue only in a credential-free isolated environment with reviewed package index/artifact access (or a complete independently reviewed artifact/metadata bundle) and the target interpreter/platform. Verify isolation before executing any build hook or product/test code; resolve and inspect the actual graphs and artifacts, review licenses/provenance and tool versions, then complete the engineering foundation. Do not promote the experimental manifest or manufacture a lock from public listings. The accepted architecture decision is unchanged; no implementation, support, or release authorization follows from this partial investigation.
 
@@ -153,8 +216,8 @@ Independent public metadata review, not artifact verification: MCP 2.0.0 (MIT, P
 [^sdk]: [MCP SDK v2 tool distribution](https://py.sdk.modelcontextprotocol.io/v2/get-started/real-host/).
 [^playwright]: [Playwright browser installation and cache](https://playwright.dev/python/docs/browsers).
 [^mcppypi]: [MCP SDK 2.0.0 release metadata](https://pypi.org/project/mcp/2.0.0/).
-[^mcprelease]: [MCP SDK release and publisher metadata](https://pypi.org/project/mcp/).
+[^mcprelease]: [MCP SDK 2.4.1 release and publisher metadata](https://pypi.org/project/mcp/2.4.1/).
 [^hatchpypi]: [Hatchling 1.33.0 release metadata](https://pypi.org/project/hatchling/1.33.0/).
-[^pwpypi]: [Playwright release and publisher metadata](https://pypi.org/project/playwright/).
-[^httpxpypi]: [HTTPX release metadata](https://pypi.org/project/httpx/).
+[^pwpypi]: [Playwright 1.66.1 release and publisher metadata](https://pypi.org/project/playwright/1.66.1/).
+[^httpxpypi]: [HTTPX 0.29.0 release metadata](https://pypi.org/project/httpx/0.29.0/).
 [^typerpypi]: [Typer 0.27.1 release metadata](https://pypi.org/project/typer/0.27.1/).
