@@ -1,5 +1,6 @@
 ---
 type: Acceptance Criteria
+status: draft
 title: Core acceptance criteria
 description: Observable gates for each requirement and slice.
 tags:

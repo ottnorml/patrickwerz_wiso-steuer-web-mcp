@@ -1,5 +1,6 @@
 ---
 type: Specification
+status: draft
 title: Core specification
 description: Existing capabilities, gaps and normative target behavior.
 tags:

@@ -1,5 +1,6 @@
 ---
 type: Project Constitution
+status: draft
 title: Project Constitution
 description: Development and safety principles for WISO Steuer MCP.
 tags:

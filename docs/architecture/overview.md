@@ -1,5 +1,6 @@
 ---
 type: Architecture
+status: draft
 title: Architecture overview
 description: Tailored arc42 views, boundaries and quality scenarios.
 tags:
