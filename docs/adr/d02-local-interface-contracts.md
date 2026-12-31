@@ -1,6 +1,6 @@
 ---
 type: Architecture Decision
-status: draft
+status: accepted
 title: D02 — Local interface contracts
 description: Observable setup, doctor, login and installed stdio behavior.
 tags:
@@ -21,7 +21,7 @@ sources:
 
 # D02 — Local interface contracts
 
-Approval pending. R02–R04, R06–R08, R10, R12, R14, R15; A02–A04, A08, A12, A14, A15.
+Explicit design approval: 2026-12-31, reviewed revision `18e99fed56832129ba7c2f9ea2867d47c3e355dc`. R02–R04, R06–R08, R10, R12, R14, R15; A02–A04, A08, A12, A14, A15.
 
 ## Context and options
 
@@ -31,9 +31,9 @@ Choose between a small shared local preflight/provisioning boundary and separate
 
 For setup/login, choose a separate operator-controlled local action over trusting MCP arguments or adding an approval service. The operator controls invocation and confirmation outside agent-controlled input. A TTY, flag, prompt response, process identity or worker capability does not authenticate a human. An unrestricted same-UID agent can impersonate the operator: no security guarantee against arbitrary same-UID code execution. Manual local use relies on a trusted operator environment; an agent-accessible environment needs an independently enforced host/OS approval boundary or must refuse the operation. Do not infer this boundary from stdin or a caller-controlled setting. Never expose MCP-triggered setup/login, permanent opt-in or an approval service.
 
-## Proposed decision and contract
+## Decision and contract
 
-These commands and result shapes are proposed, not implemented. Keep existing command names, arguments and tool schemas where safe; add only `setup`, `doctor` and, in the subsequent protocol/background slice, `login --background` to the CLI. Keep `login --timeout` and `initiate_login(timeout_s=300)`; validate an integer timeout of 1–600 seconds (default 300; reject bool, noninteger and out-of-range values) before any process or state action. CLI usage errors exit 2; invalid MCP parameters use the SDK validation error. The range is a proposed contract, not a demonstrated upstream limit.
+These commands and result shapes are specified, not implemented. Keep existing command names, arguments and tool schemas where safe; add only `setup`, `doctor` and, in the subsequent protocol/background slice, `login --background` to the CLI. Keep `login --timeout` and `initiate_login(timeout_s=300)`; validate an integer timeout of 1–600 seconds (default 300; reject bool, noninteger and out-of-range values) before any process or state action. CLI usage errors exit 2; invalid MCP parameters use the SDK validation error. The range is the specified contract, not a demonstrated upstream limit.
 
 ### Output and exit codes
 
