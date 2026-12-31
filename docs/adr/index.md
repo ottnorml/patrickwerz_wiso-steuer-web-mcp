@@ -1,8 +1,10 @@
 # Architecture decisions
 
+- [D01 — Installation and dependencies](d01-installation-and-dependencies.md)
+- [D02 — Local interface contracts](d02-local-interface-contracts.md)
 - [Specification router](../../specs/001-core/index.md) — planning context via the backlog.
 
-No ADR records yet. List only existing ADR documents here by stable identity.
+List only existing ADR documents here by stable identity.
 Create records when needed; retain the corresponding planning identity and link
 related requirements, acceptance criteria and quality scenarios. The record is
 the canonical source of status; use the [document-reference convention](../../CONTRIBUTING.md#document-references).
