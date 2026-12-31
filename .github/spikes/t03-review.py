@@ -207,64 +207,27 @@ def exact_wheel(w):
     require(len(data)==w["size"] and sha(data)==w["sha256"],"wheel_hash")
     return zipfile.ZipFile(io.BytesIO(data))
 
-def version_data(z,path,version):
-    data=z.read(path);require(len(data)<=20000,"version_bound")
-    tree=ast.parse(data,filename="<generated-version>")
-    # Report literal declarations and syntax only. Never evaluate module code.
-    values={}
-    for n in tree.body:
-        if isinstance(n,ast.Assign) and isinstance(n.value,ast.Constant) and isinstance(n.value.value,(str,int,type(None))):
-            for target in n.targets:
-                if isinstance(target,ast.Name):values[target.id]=n.value.value
-        elif isinstance(n,ast.AnnAssign) and isinstance(n.target,ast.Name) and isinstance(n.value,ast.Constant):
-            values[n.target.id]=n.value.value
-    calls=sum(isinstance(n,ast.Call) for n in ast.walk(tree))
-    imports=[a.name for n in ast.walk(tree) if isinstance(n,ast.Import) for a in n.names]
-    imports.extend(n.module or "" for n in ast.walk(tree) if isinstance(n,ast.ImportFrom))
-    require(any(k in ("version","__version__") and v==version for k,v in values.items()),"version_literal_mismatch")
-    require(calls==0 and set(imports)<={"typing","__future__"},"version_generated_shape")
-    return {"path":path,"sha256":sha(data),"size":len(data),"version_literal":version,
-            "call_nodes":calls,"imports":imports,"top_level_types":[type(n).__name__ for n in tree.body]}
-
-def osv(candidates):
-    host="api.osv.dev"; url="https://"+host+"/v1/querybatch"
-    require(0<len(candidates)<=250 and len({(c["name"],c["version"]) for c in candidates})==len(candidates),"rust_scope")
-    body=json.dumps({"queries":[{"package":{"ecosystem":"crates.io","name":c["name"]},"version":c["version"]} for c in candidates]}).encode()
-    opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect(),
-        urllib.request.HTTPSHandler(context=ssl.create_default_context()))
-    with opener.open(urllib.request.Request(url,data=body,headers={"Content-Type":"application/json","User-Agent":"bounded-packaging-evidence/4","Accept-Encoding":"identity"}),timeout=45) as resp:
-        require(resp.status==200 and resp.geturl()==url and resp.headers.get("Content-Encoding","identity")=="identity","osv_response")
-        raw=resp.read(4_000_001);require(len(raw)<=4_000_000,"osv_bound")
-    rows=unique_json(raw)["results"]
-    require(len(rows)==len(candidates) and all(not x.get("next_page_token") for x in rows),"osv_coverage")
-    emit({"rust_osv":{"response_sha256":sha(raw),"count":len(rows),
-         "results":[{"name":w["name"],"version":w["version"],"source_locks":w["source_locks"],
-                     "ids":[v["id"] for v in x.get("vulns",[])]} for w,x in zip(candidates,rows)],
-         "scope":"registry identities from source Cargo.lock; actual binary linkage not established"}})
-
 def main():
     raw=Path(sys.argv[1]).read_bytes();require(len(raw)<=100000,"manifest_bound")
-    cfg=unique_json(raw);require(len(cfg["wheels"])==3,"wheel_count")
-    emit({"input_sha256":sha(raw),"python":platform.python_version(),"platform":platform.platform(),
-          "python_sha256":sha(Path(sys.executable).read_bytes())})
-    errors=[]
-    for w in cfg["wheels"]:
-        try:
-            with exact_wheel(w) as z:
-                if w["name"] in cfg["version_paths"]:
-                    emit({"version_file":{"name":w["name"],**version_data(z,cfg["version_paths"][w["name"]],w["version"])}})
-                else:
-                    names=[p for p in z.namelist() if ".dist-info/" in p and
-                           ("sbom" in p.lower() or p.lower().endswith((".cdx.json",".spdx.json")))]
-                    emit({"rfc3161_sbom_candidates":[{"path":p,"sha256":sha(z.read(p))} for p in names]})
-        except Exception as e:
-            errors.append(w["name"]);emit({"error":w["name"],"code":str(e) if isinstance(e,CheckError) else type(e).__name__})
-    try:osv(cfg["rust_candidates"])
-    except Exception as e:
-        errors.append("rust_osv");emit({"error":"rust_osv","code":str(e) if isinstance(e,CheckError) else type(e).__name__})
-    emit({"summary":{"errors":errors,"resolution_gate":"open","verifier_execution":False}})
-    return int(bool(errors))
-
+    cfg=unique_json(raw);w=cfg["wheel"];require(w["name"]=="rfc3161-client","scope")
+    with exact_wheel(w) as z:
+        path=cfg["sbom"]["path"]
+        require(path=="rfc3161_client-1.0.9.dist-info/sboms/rfc3161-client.cyclonedx.json","sbom_path")
+        data=z.read(path);require(len(data)<=2000000 and sha(data)==cfg["sbom"]["sha256"],"sbom_digest")
+        obj=unique_json(data);require(obj.get("bomFormat")=="CycloneDX","sbom_format")
+        comps=obj.get("components",[]);require(0<len(comps)<=2000,"sbom_count")
+        lock={(x["name"],x["version"]) for x in cfg["source_lock"]["packages"]}
+        comp={(x["name"],x["version"]) for x in comps if x.get("purl","").startswith("pkg:cargo/")}
+        other=[{k:x[k] for k in ("name","version","purl","licenses") if k in x} for x in comps if not x.get("purl","").startswith("pkg:cargo/")]
+        affected=[{"name":x["name"],"version":x["version"],"ids":x["ids"],"present_in_sbom":(x["name"],x["version"]) in comp} for x in cfg["expected_affected"]]
+        emit({"input_sha256":sha(raw),"python":platform.python_version(),"python_sha256":sha(Path(sys.executable).read_bytes())})
+        emit({"rfc3161_sbom":{"sha256":sha(data),"components":len(comps),"cargo_components":len(comp),
+              "metadata_component":{k:obj.get("metadata",{}).get("component",{}).get(k) for k in ("name","version","purl")},
+              "lock_only":[list(x) for x in sorted(lock-comp)],"sbom_only":[list(x) for x in sorted(comp-lock)],
+              "other_components":other,"missing_license_fields":[x["name"] for x in comps if not x.get("licenses")],
+              "affected":affected,"native_build_authenticated":False}})
+    emit({"summary":{"resolution_gate":"open","verifier_execution":False}})
+    return 0
 if __name__=="__main__":
     try:sys.exit(main())
     except Exception as e:

@@ -1,5 +1,5 @@
 name: Spike evidence
-run-name: Spike · ${{ github.ref_name }} · T03 native advisory candidates and generated versions
+run-name: Spike · ${{ github.ref_name }} · T03 RFC3161 SBOM reconciliation
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   static-evidence:
-    name: T03 / source-lock advisory and generated-version checks
+    name: T03 / RFC3161 SBOM reconciliation
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
