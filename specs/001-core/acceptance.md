@@ -1,0 +1,91 @@
+---
+type: Acceptance Criteria
+title: Core acceptance criteria
+description: Observable gates for each requirement and slice.
+tags:
+- testing
+---
+
+# Acceptance criteria
+
+Proposed gates, not passing-test claims. Use synthetic fixtures unless a separately approved isolated real check is required. Apply gates per slice; future scope is not a passed check. Requirements and tasks are located through the [core router](index.md).
+
+### A01 — Installed package
+**Covers:** R01,R05,R15,P05,P09
+
+Fresh no-checkout uvx, tool and wheel installs expose both entry points; help, import, diagnosis and MCP initialize have no browser download or session mutation. Auth-extra compatibility tested per D01. Runtime skill works without development tree; its chosen distribution is verified separately. Test from another cwd and arbitrary source ref.
+
+### A02 — Browser provisioning
+**Covers:** R02,R05,P01,P03,P09
+
+Missing-browser fixture invokes official installer in current interpreter only after consent. Real isolated browser install/launch smoke without Buhl; repeat yields zero downloads. Cancellation, noninteractive denial, corrupt download, network, rights and incompatible browser fail with no session change.
+
+### A03 — Offline diagnosis
+**Covers:** R03,P02,P04,P11
+
+Missing and populated synthetic homes remain unchanged; zero subprocess/network calls. Missing package/binary, unsafe path, session presence and unchecked live state distinguished. Valid structured output contains no private path or secret sentinel.
+
+### A04 — Login and child process
+**Covers:** R04,R07,P02,P03,P04
+
+Fake browser covers success only after persistence, missing binary, cancellation, timeout, launch/profile/state failure. No raw sensitive trace or premature success; child failure observable. No download without explicit consent. Real SSO/2FA only under approved R06/R07.
+
+### A05 — Reproducible distribution
+**Covers:** R05,R13,P09,P15,P18
+
+Clean locked build, inventory direct/transitive/build/browser versions, compare actual uvx resolution and approved constraints; mismatches fail. Inspect wheel/license metadata and preserve upstream notices. No claim that lock alone pins uvx.
+
+### A06 — API and identity boundary
+**Covers:** R06,R14,P02,P03,P10,P11
+
+Parameterized routing for fallback years and special types; runtime config, unknown cluster/version, timeout/malformed JSON, foreign redirect and host tests. Zero credential transfer to foreign origin, no unapproved live calls. Wrong or ambiguous year/type/case refuses affected operation.
+
+### A07 — State protection and recovery
+**Covers:** R07,R10,P01,P02,P04,P11,P12
+
+Temp homes test XDG/override, aliases, symlinks, permissions, corrupt state, conflicting writers, interrupted atomic write and stale locks. No unauthorized original overwrite. Sentinel secrets absent from logs/args/output/intermediates; recovery detects wrong keys/tampering. Migration requires consent and verified recovery; aborted migration preserves originals.
+
+### A08 — Local MCP contract
+**Covers:** R08,R12,P02,P03,P06
+
+Installed stdio client initializes, lists and calls safe tool; stdout protocol only, no unexpected browser/network. Exact permitted tool set and denied unauthorized calls regardless of agent flags. Verify read side effects; unknown ones blocked. Retain interface compatibility or document reviewed differences.
+
+### A09 — File and content safety
+**Covers:** R09,R10,P01,P02,P03,P04,P12
+
+Traversal, symlink, unknown ref, format/size, existing export and prompt injection fixtures fail without unauthorized filesystem/network action. Approved synthetic export creates new owner-only file; no unsolicited transfer or retained chat.
+
+### A10 — Approval and recovery
+**Covers:** R06,R07,R10,P01,P02,P12,P13
+
+Classify effects; unknown or unsupported effects refuse. Missing recovery, consent, stale/replayed approval, wrong case/year, concurrency and unknown generic action yield zero unauthorized writes. Fault at each batch boundary preserves reconciliation evidence and blocks uncertain continuation. Verify independent recovery in isolated target; PDF alone fails. Dynamic transport allowlist tests deny direct/indirect submission without live submission tests.
+
+### A11 — Optional remote boundary
+**Covers:** R08,R11,P03,P04,P09
+
+Default no listener. Approved isolated remote profile tests missing/wrong tokens, audience, scopes, replay, session mismatch, redirects, parallel clients; non-root limited mounts and no host secrets. Local admin separate; read-only gate holds. No unapproved Internet test.
+
+### A12 — Regression and isolation
+**Covers:** R12,P06,P07,P18
+
+Existing tests or justified equivalents execute in locked isolated environment; block unexpected networking and real home access. Relevant red/green regression evidence and coverage with exact revision/tool; no invented results. Test specific safety invariants and installed artifact/protocol.
+
+### A13 — Change-aware CI and licensing
+**Covers:** R05,R12,R13,R16,P15,P16,P17,P18
+
+Test selector on prose-only, Python, dependencies, executable docs/contracts, skill, policy, deleted/renamed files, mixed and unknown changes, incomplete diff and selector edits. Prose-only does not start Python matrix; required jobs execute and final gate rejects missing/failed/cancelled/unknown evidence. Renamed integration role still works. Review gate changes independently. Pin tooling, least permissions, redacted security checks; simulate block findings and stale/failed advisory checks. License inventory and `reuse lint` pass only after reviewed attribution; missing required annotation fails. No automated upstream mutation or release. Release checks include actual SBOM/integrity/license evidence.
+
+### A14 — Support matrix
+**Covers:** R06,R14,P02,P11
+
+Real install/protocol/browser checks for each claimed OS/arch/Python tuple and revision; live SSO/API support separately proved. Parameterized synthetic EST years 2019–2026 do not prove live support. Approved anonymous probes only with effect/recovery checks; unverified combinations labelled as such.
+
+### A15 — Native docs and routing
+**Covers:** R15,P05,P06,P08,P19
+
+Validate metadata, IDs, links, sources and index/README pairs; add/move a spec/task through local routers without changing generic agent entrypoints. A normal task can discover relevant context without loading all docs; review duplicated or irrelevant mandatory reading. No dependency of runtime skill on engineering files. English engineering/German user guidance reviewed; actual examples tested; generated reference drift checked once implemented. Decisions include alternatives, confirmation, actual approval; no fabricated evidence.
+
+### A16 — Portable repository governance
+**Covers:** R06,R16,P08,P15,P16,P17
+
+Exercise integration roles on original, fork and arbitrary names; ambiguous target stops before ref mutation. Optional mirror remains untouched by topic work; no sync or automatic upstream PR. Scoped topic and own commit history checked; inherited upstream history exempt. Review exact head/base, IDs, decisions, checks and approval; no unauthorized merge, rewrite, release or attribution removal.

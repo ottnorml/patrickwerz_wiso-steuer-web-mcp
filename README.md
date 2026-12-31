@@ -248,6 +248,10 @@ uv run wiso-steuer gpt delete <chat_id>
 
 ---
 
+## Entwicklung
+
+Die [Entwicklungsrichtlinien](CONTRIBUTING.md) und die [Spezifikationen](specs/index.md) beschreiben die geplante Weiterentwicklung; die [Architekturdokumentation](docs/index.md) ergänzt sie. Die Benutzeranleitungen und der Runtime-Skill bleiben davon unabhängig.
+
 ## Lizenz
 
 MIT – siehe [LICENSE](LICENSE).

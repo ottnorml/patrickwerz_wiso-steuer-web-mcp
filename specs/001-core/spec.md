@@ -1,0 +1,135 @@
+---
+type: Specification
+title: Core specification
+description: Existing capabilities, gaps and normative target behavior.
+tags:
+- specification
+- wiso
+- mcp
+sources:
+- id: baseline
+  resource: https://github.com/patrickwerz/wiso-steuer-web-mcp/tree/f524855a5c8a5168d2e487fe9d4444e446743c68
+  title: Historical upstream source tree
+- id: packaging
+  resource: https://github.com/patrickwerz/wiso-steuer-web-mcp/blob/f524855a5c8a5168d2e487fe9d4444e446743c68/pyproject.toml
+  title: Package metadata
+- id: tests
+  resource: https://github.com/patrickwerz/wiso-steuer-web-mcp/tree/f524855a5c8a5168d2e487fe9d4444e446743c68/tests
+  title: Existing test suite
+---
+
+# Core specification
+
+Status: proposed design; not implementation or release approval. Navigate via the [core router](index.md). Apply the [constitution](../../CONSTITUTION.md). Requirements become binding on adoption.
+
+## Current state and evidence
+
+Historical baseline: `f524855a5c8a5168d2e487fe9d4444e446743c68`, package version 0.1.0, shared upstream/fork revision at the review. Evidence is static source inspection plus the reported macOS ARM64/Python 3.14 installation error; no executed tests, coverage, dependency resolution, real browser smoke or live API verification. See the [baseline source](https://github.com/patrickwerz/wiso-steuer-web-mcp/tree/f524855a5c8a5168d2e487fe9d4444e446743c68). Preserve this historical observation; derive current implementation status from code, tests and actual evidence rather than maintaining a parallel status list.
+
+| Existing capability to retain | Observed gap | Requirements |
+| --- | --- | --- |
+| Hatchling package, Typer CLI, `wiso-steuer` and `wiso-steuer-mcp` entry points | Optional Playwright and separate browser download; raw launch error; background spawn can report premature success | R01–R05 |
+| HTTPX REST client with runtime discovery, rotating state, mock transport and year routing | Undocumented API; unverified year/host contracts and implicit defaults | R06,R14 |
+| Visible Buhl SSO/2FA, persistent JSON and dedicated profile | Plaintext credentials; non-atomic writes, shared active case, uncertain logout/locking | R04,R07 |
+| 36 stdio MCP tools; declaration lifecycle, navigation/search, parsing, calculation, validation, VaSt, SteuerGPT and receipt/preview workflows | No real protocol test or enforced profile-wide authorization; generic actions and possible read side effects | R08–R10,R12 |
+| Dry-run, overwrite checks, no known submission endpoints, anonymous sample cases | Caller-controlled guardrails, arbitrary file paths, incomplete recovery and static negative checks | R09,R10,R12 |
+| German runtime skill, mapping guide and staging schema | Skill not included in Python wheel; instructions can assume saving or editor changes are harmless | R01,R08,R10,R15 |
+| MIT license, README and 32 test functions | No lockfile, CI, measured coverage or per-file licensing review | R05,R12–R16 |
+
+Declared dependencies at baseline: Python >=3.12; `httpx>=0.27`, `typer>=0.12`, `mcp>=2.0.0`; optional `auth` (`playwright>=1.44`) and `dev` (`pytest>=8.0`); build `hatchling` without a stated bound. Test functions: client 11, guardrails 4, MCP/CLI 8, parser 5, safety 4. Counts are not test results. Client uses `httpx.MockTransport`; MCP registry tests depend on private SDK internals. No dedicated installation, protocol or session suite. Inspect the immutable baseline `pyproject.toml`, `tests/`, `src/wiso_steuer_mcp/` and `skill/` for detail.
+
+## Goal and scope
+
+Evolve the existing local CLI, MCP server and independent runtime skill with minimal upstream-compatible changes. First deliver checkout-independent installation, explicit Chromium provisioning, offline diagnosis and controlled login failures in isolated fixtures; then establish a verified local read-only profile. Preserve useful public behavior unless a reviewed migration or safety correction requires a change. WISO remains responsible for tax calculations.
+
+Optional later capabilities: single-user container/remote MCP and controlled mutations only after their gates. No automatic tax submission, tax engine, 2FA bypass, multi-tenant SaaS, mandatory remote service, automatic upstream synchronization or integration PR, runtime self-update, unrelated rewrite or speculative infrastructure. Live calls require approval; ordinary CI uses no real tax data.
+
+## Requirements
+
+### R01 — Checkout-independent installation
+
+- MUST support CLI and MCP installation via `uvx`, `uv tool install` and a wheel from an explicit package/source reference without a checkout, manual venv or cwd dependency. Retain package name and entry points.
+- Standard install provides the Python components needed for regular login. Decide optional-extra compatibility in D01; do not download browser binaries at install, import, help or handshake.
+- Document mutable development references versus reviewed immutable revisions; no embedded fork or branch assumptions. The runtime skill remains independently consumable without development docs; distribution without checkout is a separate D01 choice, not a promise that it is already in the wheel.
+
+### R02 — Explicit browser setup
+
+- `wiso-steuer setup` checks and provisions the Chromium version required by the actual Playwright environment on explicit operator request. Idempotent: no unnecessary downloads or state edits. Prefer official installation through the current interpreter, without shell, sudo or foreign sources.
+- No Buhl login, unapproved download, replacement of unrelated profiles or tax mutation. Cancellation, permission/cache/network/version/partial-download/launch failures yield controlled errors; no success until required checks complete. Interactive login may offer explicit consent; noninteractive/agent paths cannot silently consent.
+
+### R03 — Non-mutating diagnosis
+
+- `wiso-steuer doctor` defaults to offline inspection of package/Python/Playwright versions, expected binary, configured paths, permissions and local session presence. No network, subprocess/browser start, directory creation, login or write; no private paths or secrets in normal output.
+- Distinguish ok, missing, unsupported, error and not checked. Binary presence is not launch verification. Online checks require separate authorization under R06.
+
+### R04 — Login and structured failures
+
+- Visible dedicated browser, user completes SSO/2FA; no password arguments or bypass. Missing browser produces guidance, optional interactive consent, never implicit download on MCP/noninteractive invocation.
+- Distinguish timeout, cancellation, launch, missing dependencies, profile conflicts and persistence failures. No raw sensitive traceback; success only after confirmed authentication and secure persistence. Background login preflights and reports observed progress/failure, not success from process spawn alone; bounded redacted child status.
+- Preserve JSON/exit behavior where safe; D02 defines exact contracts and migration before changes. No remote browser start without local operator authorization.
+
+### R05 — Packaging and dependencies
+
+- Explicit runtime/build/optional/dev dependencies, pinned reviewed toolchain and versioned lock for development/CI. Separate build/run; test compatible SDK/Python/Playwright versions rather than inventing bounds.
+- Verify actual uvx resolution separately; project lock does not pin consumer resolution. Review graph, provenance, licenses and changes; inventory build/browser and released artifacts with integrity data. No runtime self-update.
+- Preserve distribution license/attribution, existing notices and public identity; REUSE adoption requires reviewed ownership/license mapping and verified lint, not blanket guessed attribution.
+
+### R06 — Upstream, API and version boundaries
+
+- Prefer official interfaces; approve D03 after API/contract/license/risk review before live calls. No claim of Buhl endorsement. Offline synthetic transports allowed before approval; live checks explicitly scoped.
+- Central host/operation allowlist; no credentials to foreign redirects/origins. Unknown contracts, versions or years block affected operations. Preserve compatibility of CLI, MCP schemas, config, state and skill except documented, reviewed safety changes.
+- Baseline fallback product years 2020–2027 imply EST tax-year candidates 2019–2026; `FREIBETRAG`, `FSE`, `VA` use the same year. No support claim from routing alone. Explicit or verified active year/type/case identity; no silent defaults for case-specific actions.
+
+### R07 — Credentials, sessions and paths
+
+- No secrets or personal data in logs, args, telemetry, fixtures or plaintext recovery intermediates. Use established authenticated encryption or verified credential store; equivalent protection for browser persistence or short-lived profile. Plaintext baseline is not a production assurance.
+- Portable XDG-aware paths, absolute explicit overrides, preserve `WISO_SESSION_DIR` compatibility where safe; no ambiguous aliases/symlinks. Owner-only access, atomic writes, cross-process locks and consistent case binding. Unknown state or competing writers fail closed; no forced kills.
+- No silent session migration/overwrite/deletion. Distinguish local logout/profile cleanup from server revocation; preserve original and require recovery/consent under R10.
+
+### R08 — Local MCP and least privilege
+
+- Default local stdio, no network listener/tunnel. Test installed protocol initialize, tools/list and safe tools/call. Server-enforced exact allowlist for verified read-only profile; deny unknown, generic write/admin/delete/submission actions and credential export.
+- Assess actual backend and local side effects rather than method names or HTTP verbs. Tool descriptions, caller flags and skill prompts are not authorization. Agent content cannot elevate capabilities. Preserve compatible public interfaces where safe; document deliberately disabled operations.
+
+### R09 — File and content boundaries
+
+- Upload/export only via authorized isolated roots, registered file references, verified ownership/rights, resolved paths/links, type/size and resource bounds. Exclusive owner-only output; no clobber or unsolicited external transfer.
+- Treat receipts, tool responses and SteuerGPT output as untrusted. Enforce policy independent of model compliance. Minimize personal data returned; no retained SteuerGPT chat without consent. Local MCP does not imply local AI processing.
+
+### R10 — Mutations, recovery and approval
+
+- Classify operation by verified side effects: offline observation, local setup, authentication, backend observation, reversible maintenance, data mutation, destructive mutation, forbidden submission. Setup/SSO are explicit local admin actions; assess changes to existing durable state, obtain recovery records and separate consent where applicable. Unknown classification blocks execution.
+- Destructive operations require independently recoverable, verified full backup and explicit approval; reversible maintenance requires verified prior recovery records and separate consent. Case mutations require verified target, data revision, scope, effects and recovery; if external recovery is unavailable, keep affected mutation disabled. Preview PDF is not full backup.
+- Separate immutable plan and independent operator approval from execution; bind approval to exact changes, case/type/year and revision, expiry and single use. Reject drift/replay. Stop on partial failure or unknown dialog; reconcile verified applied changes, no unproved rollback. Redacted audit evidence. Never implement or permit binding ELSTER/ABA/form submission, including indirect actions.
+
+### R11 — Optional remote operation
+
+- After verified local read-only gates and D05 approval only: single-user non-root container, bounded mounts/state/secrets, explicit admin setup and health. Official Streamable HTTP, TLS for external connection, verified authentication/audience/scopes and default-deny session-bound authorization; no public default or unapproved tunnel.
+- Buhl login separately authorized locally; no Buhl credentials to MCP clients. Initially remote read-only. Add no database, web approval app or multi-tenant architecture without need and decision.
+
+### R12 — Test strategy and isolation
+
+- Retain 32 existing test functions or justified equivalent; characterize useful behavior, not unsafe behavior. TDD with real red/green evidence. Offline deterministic synthetic home and transport, block unexpected network and production state; isolated IPC/loopback only where needed.
+- Add install, browser, session/locking, path, redaction, redirects, malformed responses, year/case routing, typed monetary/identifier and ambiguity tests. Exercise real wheel/uvx and MCP protocol; do not rely solely on private SDK registry. Measure coverage without invented target; targeted adversarial/fault tests protect safety invariants.
+- Select required tests by change impact under R13; keep full small Python suite for affected code rather than speculative per-function selection.
+
+### R13 — Quality, licensing and DevSecOps
+
+- One reproducible local/CI check interface; branch-independent triggers, least privileges, pinned actions/tools, isolated untrusted PRs. Change detection accounts for additions, edits, deletions, renames, multiple groups and relevant dependencies; unknown/incomplete diff runs conservative applicable checks or blocks. Stable final gate distinguishes passed, not applicable, failed/cancelled/unknown. No Python matrix for prose-only edits; executable examples, schemas, skill or policy changes invoke relevant checks. CI selection itself is tested.
+- Applicable gates: lock/build, tests, lint/types, SAST, SCA (runtime/build/dev), secrets, CI security, capability/malware/provenance/license review and REUSE. Recurring advisory checks independent of functional tests; daily security/weekly update discovery target or approved evidenced alternative. No automatic update/install/merge/upstream PR/sync. Required scan failures are not passes; relevant high/critical findings, exposed secrets or broken integrity/safety block release; narrowly scoped reviewed triage for eligible findings only.
+- Review check/policy changes against trusted base, no self-authorizing gate changes; no private external scan uploads without consent. Verify release SBOM, integrity/provenance, licenses and platform evidence. Choose minimum adequate tools in D08.
+
+### R14 — Verified compatibility
+
+- Candidate macOS ARM64/Python 3.14 first, then macOS/Linux Python 3.12–3.14; Windows unconfirmed. Record actual OS/arch, uv, Python, SDK, browser and revision; separate install/protocol, browser and live SSO/API support. No untested tuple advertised as supported.
+- Synthetic year routing/parser 2019–2026 first; real anonymous sample probes only separately approved with side effect/recovery boundary. Unknown live contract fails closed. Reassess evidence before release.
+
+### R15 — Documentation and decisions
+
+- Engineering English, user/tax guidance German; preserve domain identifiers and existing language interfaces. No duplicate bilingual docs. Use concise domain routers, not mandatory central traversal or direct task paths in generic entrypoints. Stable R/A/T/D IDs and single canonical source; relevant cross-references permitted. OKF v0.3 metadata, source evidence, indexes/README pairs and link/traceability validation; no conformance claim without validation.
+- arc42 current/target views and quality scenarios; MADR decisions when needed with explicit approval. Development governance separate from self-contained runtime skill. Generate actual CLI/MCP references deterministically when introduced; distinguish plans from verified instructions; Diátaxis task guidance tested on installed artifact. Preserve evidence in tests/PRs, not redundant review docs.
+
+### R16 — Repository, review and release
+
+- Upstream-compatible, owner/remote/branch-independent code, docs and CI; resolve role configuration and confirmed integration target, preserve optional mirror and upstream history. No automatic upstream sync, integration PR or merge. No hidden repo-specific defaults. Scoped topic branches, English Conventional Commits and atomic changes; validate own introduced history, not imported historical commits.
+- Review exact head/base, R/A/T references, applicable decisions, actual results and findings; explicit owner merge/release approval. Keep curated changelog/SemVer, no invented dates/tags; preserve MIT notices and verified SPDX mapping. No publication before license/security/compatibility/provenance review.
