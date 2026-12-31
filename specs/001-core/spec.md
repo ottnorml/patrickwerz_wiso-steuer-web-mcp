@@ -72,7 +72,7 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 
 - MUST support CLI and MCP installation via `uvx`, `uv tool install` and a wheel from an explicit package/source reference without a checkout, manual venv or cwd dependency. Retain package name and entry points.
 - Standard install provides the Python components needed for regular login. Review and specify optional-extra compatibility before implementation; do not download browser binaries at install, import, help or handshake.
-- Document mutable development references versus reviewed immutable revisions; no embedded fork or branch assumptions. The runtime skill remains independently consumable without development docs; distribution without checkout requires a separate reviewed packaging decision, not a promise that it is already in the wheel.
+- Document mutable development references versus reviewed immutable revisions; no embedded fork or branch assumptions. The runtime skill remains independently consumable without development docs. Resolve checkout-independent skill distribution as part of the reviewed packaging decision; do not assume inclusion in the wheel.
 
 ### R02 — Explicit browser setup
 
@@ -88,7 +88,7 @@ Optional later capabilities: single-user container/remote MCP and controlled mut
 
 - Visible dedicated browser, user completes SSO/2FA; no password arguments or bypass. Missing browser produces guidance, optional interactive consent, never implicit download on MCP/noninteractive invocation.
 - Distinguish timeout, cancellation, launch, missing dependencies, profile conflicts and persistence failures. No raw sensitive traceback; success only after confirmed authentication and secure persistence. Background login preflights and reports observed progress/failure, not success from process spawn alone; bounded redacted child status.
-- Preserve JSON/exit behavior where safe; Define and review exact contracts and migration before changes. No remote browser start without local operator authorization.
+- Preserve JSON/exit behavior where safe; define and review exact contracts and migration before changes. No remote browser start without local operator authorization.
 
 ### R05 — Packaging and dependencies
 

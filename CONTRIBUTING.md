@@ -15,11 +15,21 @@ Do not translate existing interfaces or duplicate whole documents for style.
 
 Keep future work and decision candidates in the backlog. Its planning IDs identify
 entries, not existing task specifications or ADRs. Outside the backlog, cite only
-existing artifacts; express unresolved prerequisites in terms of required behavior,
-decisions or evidence. Link existing task/ADR records through their domain routers
-or relevant direct references, respecting their actual lifecycle status. Create
-records when needed, never placeholders to satisfy references. Review and validate
-both target existence and reference meaning, not just matching IDs.
+existing artifacts; express unresolved prerequisites as required behavior,
+decisions or evidence. Declare each task/ADR ID in its record's title or metadata.
+Cite the ID in a direct Markdown link to the record, or cite the ID with a link
+to its domain router, which maps that ID uniquely to the record. A backlog entry
+alone is not a record. Create records only when needed, never placeholders to
+satisfy references.
+
+The record is the canonical source of lifecycle status and approval evidence.
+Use explicit status metadata where applicable; routers and backlog entries link
+to the record rather than independently maintain its status. Any displayed
+status must be derived from or checked against the record. A draft can be cited
+as a proposal but cannot authorize implementation; acceptance requires actual
+approval evidence. Automate existence, identity, link and explicit status
+consistency checks; review the meaning and authorization claims in prose during
+review. Do not ban valid references to existing records or add a second registry.
 
 ## Git and review
 

@@ -30,7 +30,7 @@ P0/P0+ prove installability, not safe production operation. P1/P1+ are prerequis
 
 ## Decision candidates
 
-The IDs below identify planning entries, not ADR documents or accepted decisions. Use the [decision router](../../docs/adr/index.md) to find existing records. Create and link an individual MADR when needed, retaining its planning ID; update the entry to reflect the actual record and status. A candidate does not authorize implementation.
+The IDs below identify planning entries, not ADR documents or accepted decisions. Use the [decision router](../../docs/adr/index.md) to find existing records. Create and link an individual MADR from its planning entry when needed, retaining its planning ID. The record is the canonical source of lifecycle status and approval evidence; do not maintain a separate status in the backlog. A candidate or draft does not authorize implementation.
 
 | ID | Question and options | Confirmation |
 | --- | --- | --- |
