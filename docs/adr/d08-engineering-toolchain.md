@@ -1,6 +1,6 @@
 ---
 type: Architecture Decision
-status: draft
+status: accepted
 title: D08 — Engineering toolchain
 description: Minimal reproducible development, verification and supply-chain controls.
 tags:
@@ -66,7 +66,7 @@ sources:
 
 # D08 — Engineering toolchain
 
-Approval pending. R05, R12–R16; A05, A12–A16. The [core specification](../../specs/001-core/spec.md) and [acceptance criteria](../../specs/001-core/acceptance.md) define the required outcomes. This record selects a minimal toolchain design, not actual resolved versions, compliance or implementation evidence.
+Explicit design approval: 2026-12-31, reviewed revision `e31e06b0f84387acffc0829688b13df8c1d51b05`. R05, R12–R16; A05, A12–A16. The [core specification](../../specs/001-core/spec.md) and [acceptance criteria](../../specs/001-core/acceptance.md) define the required outcomes. This record selects a minimal toolchain design, not actual resolved versions, compliance or implementation evidence.
 
 ## Context and decision drivers
 
@@ -80,7 +80,7 @@ The historical package has Hatchling, pytest and 32 test functions, no committed
 
 Choose the first option. The second duplicates orchestration or requires an additional platform; the third cannot provide portable, reproducible mandatory checks. Native GitHub protections can complement, not replace, portable checks. Add another tool only for a demonstrated coverage gap.
 
-## Proposed decision
+## Decision
 
 ### Development and code quality
 
@@ -148,7 +148,7 @@ The design adds development-only tools with separate responsibilities. No new ru
 
 Observed local investigation: Linux x86_64, Python 3.13.5, uv 0.10.0, Git 2.47.3, pytest 9.0.2, Coverage.py 7.13.3, ruamel.yaml 0.18.17, markdown-it-py 4.2.0 and Playwright 1.57.0. uv help exposes locked sync/export, isolated groups, CycloneDX export and lock dry-run/upgrade flags (syntax only). A tiny synthetic parser probe rejected duplicate YAML keys and recognized a table link while ignoring code examples; not a repository validator. pytest-socket, Ruff, mypy, pip-audit, reuse, Gitleaks, actionlint, zizmor, Hatchling and MCP were unavailable locally. No new packages installed, no repository test, actual dependency resolution, scanner run, CI or platform acceptance performed. Local versions are observations, not selected pins.
 
-After design approval and confirmation of applicable governance/roles, perform the bounded packaging investigation using the accepted installation and interface decisions. Record actual resolution/build evidence, candidate tool versions/licenses/provenance and isolation capability, then review the executable foundation before product implementation. Preserve the unresolved installation evidence if blocked; do not generate a fabricated lock. Complete the applicable A05/A12/A13/A15/A16 subsets with real checks before proceeding; release evidence remains separate.
+After confirmation of applicable governance/roles, perform the bounded packaging investigation using the accepted installation and interface decisions. Record actual resolution/build evidence, candidate tool versions/licenses/provenance and isolation capability, then review the executable foundation before product implementation. Preserve the unresolved installation evidence if blocked; do not generate a fabricated lock. Complete the applicable A05/A12/A13/A15/A16 subsets with real checks before proceeding; release evidence remains separate.
 
 [^uv]: [uv locking and synchronization](https://docs.astral.sh/uv/concepts/projects/sync/).
 [^uvcli]: [uv command reference](https://docs.astral.sh/uv/reference/cli/).
