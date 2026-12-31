@@ -512,6 +512,95 @@ Root and targets advertised thresholds of 3 of 5; timestamp and snapshot thresho
 
 Remaining work before a verifier can be executed: independent closure/tool bootstrap review, exact alternative origin evidence (including unresolved source tags), source and wheel capability/attribution review with native/vendor dependency and current advisory evidence, independent production trust anchor and authenticated TUF refresh plan, explicit expected publisher/workflow/source-commit policy, and process/descendant isolation proof. Zero cryptographic verifications so far. A separate bounded execution authorization is still required; no target graph, product or release approval follows. The T02 resolution gate remains open.
 
+
+#### Focused verifier review and bootstrap evidence — 2026-12-31
+
+Four additional static runs used the existing workflow ID 475635054, CPython 3.12.3 and the earlier sanitized read-only Linux runner pattern. No candidate package code, verifier, build hook or product code was executed. Each reacquisition was limited to a new check on the previously pinned bytes; no target graph changed.
+
+| Run (job) | Investigation revision | Result |
+| --- | --- | --- |
+| [5 (164048072916)](https://github.com/ottnorml/patrickwerz_wiso-steuer-web-mcp/actions/runs/52983467975/job/164048072916) | `d85ae78eb4c08cb75db51f580e6b4539da7a23f4` | 29 wheel AST/notice/ELF reviews, targeted source comparisons, production root repository cross-check and OSV batch |
+| [6 (164049649120)](https://github.com/ottnorml/patrickwerz_wiso-steuer-web-mcp/actions/runs/52983940096/job/164049649120) | `e4598a44280d6fcbc2c0969640e582b655393798` | 15 remaining source comparisons, embedded SBOMs and root history |
+| [7 (164051157417)](https://github.com/ottnorml/patrickwerz_wiso-steuer-web-mcp/actions/runs/52984395223/job/164051157417) | `f491681eec557a6902159522ecdbf6b852e5e97c` | two generated version files, RFC3161 SBOM discovery, 190 Rust registry candidate advisory queries |
+| [8 (164051988486)](https://github.com/ottnorml/patrickwerz_wiso-steuer-web-mcp/actions/runs/52984640341/job/164051988486) | `9ec58e55d280f673266262cfcf3fd48338b4fd77` | RFC3161 embedded SBOM reconciliation |
+
+Run input digests (respectively): `bcdae9a2a3a1d774eeb50b079fbf43f8acde85858de51e186b3eceae17f549d6`, `1f443e857336f613e3bd49c1e8a35f7d1b7624c093ce15de4aad9bfb0ce80a5e`, `0c09e12b2e496ca9a76aac0a180d730d9732f8f1604f810c3dd06c799a365552`, `100d023d10bd1bcc3890a7ab537772caa52145d0bd4990a9d325353c952a3760`.
+
+Source comparison of non-native package members (excludes distribution metadata and native binaries; ZIPs read in memory, source symlinks skipped without dereferencing): 1,224/1,226 exact matches across 29 distributions, no differing or ambiguous members, 27 complete within this scope. The two missing files are build-generated version modules: urllib3 `_version.py` and platformdirs `version.py`. Their exact build manifests configure those paths; static AST checks of the wheel modules found the expected version literals, zero call nodes and only future imports (SHA-256 `829453f1811d3b6bad72f7c3aaeaf64f2fb1a79af66bd54e53574b34a21d9696` and `b609d6e572335aeb3a734f59a1ae30fb1753f76fb4723ed9b96aeec6b3974a8e`). This is not a reproduced build. The corrected sigstore-rekor-types source repository is sigstore/sigstore-rekor-types; its 14 compared members match. Source tag/commit and byte comparisons establish useful correspondence, not publisher authentication or native build provenance.
+
+| Distribution | Source revision | Matched members | Source ZIP SHA-256 |
+| --- | --- | ---: | --- |
+| annotated-types | [`542f06d36e28f7192eae1cf74340afe638924130`](https://github.com/annotated-types/annotated-types/tree/542f06d36e28f7192eae1cf74340afe638924130) | 3/3 | `4a1ce93e153ff8e14fbc50bf6f90b2f7687a737696f96d42f12b8bc9a595beb7` |
+| cffi | [`fd33e7700f0ebafe6f30bd5053f13327221b77a2`](https://github.com/python-cffi/cffi/tree/fd33e7700f0ebafe6f30bd5053f13327221b77a2) | 24/24 | `4fec9c3c187e8edb50d4c83c7796df456de031a7232dc22255d509eeb61983fa` |
+| cryptography | [`0221b028c126b682abadbc37f56f6ca2a2a453f3`](https://github.com/pyca/cryptography/tree/0221b028c126b682abadbc37f56f6ca2a2a453f3) | 112/112 | `17f56b7ea0515f8b48060f9bfbd883421faa827291c315fb175faf9867d82033` |
+| dnspython | [`854bedd6d641cb42785d26ca674ed2c0f20131e0`](https://github.com/rthalley/dnspython/tree/854bedd6d641cb42785d26ca674ed2c0f20131e0) | 162/162 | `fdcabca99246f51968059046d78159d881dc87f75cdf39087cca0a6c36e948bb` |
+| email-validator | [`97a88cb6474c05cf29f1f9e5e7033e67063a2358`](https://github.com/JoshData/python-email-validator/tree/97a88cb6474c05cf29f1f9e5e7033e67063a2358) | 10/10 | `9511a8fdf6dc3db6a80830682f118d3751ea480d119936853c60069eb146a0ba` |
+| id | [`4b37edb7db3b29aa2d147205a9466912ffd0c9b7`](https://github.com/di/id/tree/4b37edb7db3b29aa2d147205a9466912ffd0c9b7) | 5/5 | `26017d8740b023575eb9b5fb71d026301e6e30f9e8e99830dffd5d5c8d0d4aba` |
+| idna | [`cb49ceaf1293768c75fb9489befcafaaa327d89a`](https://github.com/kjd/idna/tree/cb49ceaf1293768c75fb9489befcafaaa327d89a) | 11/11 | `a653752517cd121a87e239d6c88b8a1d17300503d9e98390b5a9816663ddd73c` |
+| markdown-it-py | [`08b742a244a729969f627d749039567b9f5789ed`](https://github.com/executablebooks/markdown-it-py/tree/08b742a244a729969f627d749039567b9f5789ed) | 68/68 | `352a30ee75dab4e100fc750a11d860c467def118187bca6894a38005e27b4562` |
+| mdurl | [`596bf1c8752de45fa576a52c315d6d8cc5bb1a4e`](https://github.com/executablebooks/mdurl/tree/596bf1c8752de45fa576a52c315d6d8cc5bb1a4e) | 7/7 | `1134c84df9e6ee827c61475894566e017296866d1b456beae8475c8b5cade237` |
+| packaging | [`19a13d0652ab358ac6be3f069a7fb2f1b304ac73`](https://github.com/pypa/packaging/tree/19a13d0652ab358ac6be3f069a7fb2f1b304ac73) | 23/23 | `b70a9c8aa5005b45baceb1f18a314f12890a483e14e789c41d2a7f9942ef7c4f` |
+| platformdirs | [`47422a946bd8ac67c1bd3a63794dcbecf594b92a`](https://github.com/tox-dev/platformdirs/tree/47422a946bd8ac67c1bd3a63794dcbecf594b92a) | 15/16 | `a898ec044fb9d5b8e26064700014a4857d1a0683e84a366f7369f46aff6222ef` |
+| pycparser | [`3ec766b7cd94724cba714296509604597ea4ce4e`](https://github.com/eliben/pycparser/tree/3ec766b7cd94724cba714296509604597ea4ce4e) | 8/8 | `872df5dd94418591ea0f2f1739444a73c2a1d98aad759df00f32a32fc59196fc` |
+| pydantic | [`1642a816171707dd8c58da6fff8061a59348402c`](https://github.com/pydantic/pydantic/tree/1642a816171707dd8c58da6fff8061a59348402c) | 108/108 | `a77b853c5ed76a73ee803d1d3762203ef98d950340d0b7b0884d722baddd280e` |
+| pydantic-core | [`1642a816171707dd8c58da6fff8061a59348402c`](https://github.com/pydantic/pydantic/tree/1642a816171707dd8c58da6fff8061a59348402c) | 5/5 | `a77b853c5ed76a73ee803d1d3762203ef98d950340d0b7b0884d722baddd280e` |
+| pygments | [`64507438bea2cfa7407900a05c14b18310549f2e`](https://github.com/pygments/pygments/tree/64507438bea2cfa7407900a05c14b18310549f2e) | 343/343 | `be27bdbe89fabdbd77859fe34a0ec8d3d57c24d468b05145bb309bf3a59c678e` |
+| pyjwt | [`7d5ef55e42ce42221f58dc49943e92ccad1fa66a`](https://github.com/jpadilla/pyjwt/tree/7d5ef55e42ce42221f58dc49943e92ccad1fa66a) | 13/13 | `3d8d6bb68ae5d38d875ab32215863417e8e8aa7087e7821ae572b3fdaa6ed78e` |
+| pypi-attestations | [`7951517b72588dd75973cf33d526bb0c620a81bd`](https://github.com/pypi/pypi-attestations/tree/7951517b72588dd75973cf33d526bb0c620a81bd) | 5/5 | `d95791484651d6b14627a5621bd4131ad993444c5f62c78726bd69daead97306` |
+| rfc3161-client | [`0b64b07260532624957e1dce2186a128c97de8aa`](https://github.com/trailofbits/rfc3161-client/tree/0b64b07260532624957e1dce2186a128c97de8aa) | 8/8 | `f74a92ddeefd09f71e6351b35f9b368cb0764cb8b0bf3842190d07cf5e072fa2` |
+| rfc3986 | [`7a64092490c1b3c4f354b9b14d060fa758d66848`](https://github.com/python-hyper/rfc3986/tree/7a64092490c1b3c4f354b9b14d060fa758d66848) | 13/13 | `85262e9e8c1a1f9ab0c71127a896d50d2155ce3c40ad746b2990b963cbed1e58` |
+| rfc8785 | [`4d9b161f6054301d98d0566e813d020fb019ee10`](https://github.com/trailofbits/rfc8785.py/tree/4d9b161f6054301d98d0566e813d020fb019ee10) | 3/3 | `7337b807d0a354589cdab84d9d3c360e1019729ed45101c98d10ec3536d2e65d` |
+| rich | [`6ac483cbea39cab124dfd3483bba70ffafb71050`](https://github.com/Textualize/rich/tree/6ac483cbea39cab124dfd3483bba70ffafb71050) | 101/101 | `acbc7ee9b9de8eaab982f04cf25f7fa29c31d45c64e359eca5a4ebf32c71db39` |
+| securesystemslib | [`040b9a93d50ebfb20aa2780035b9081950e06114`](https://github.com/secure-systems-lab/securesystemslib/tree/040b9a93d50ebfb20aa2780035b9081950e06114) | 45/45 | `ed495c4bdefacb284a953aa8f274d2e86532132ad0e0459f7c9827e7f481e258` |
+| sigstore | [`c2e3f93e0cbc27afdc2a52ed002e16a164c03c48`](https://github.com/sigstore/sigstore-python/tree/c2e3f93e0cbc27afdc2a52ed002e16a164c03c48) | 37/37 | `18188f25f553d40a41a19c1fc6194defea089cd33c379315f88814e61d0a9f50` |
+| sigstore-models | [`37298a877cea18c487e7bb8dcee067b759a87b6c`](https://github.com/astral-sh/sigstore-models/tree/37298a877cea18c487e7bb8dcee067b759a87b6c) | 17/17 | `867608f0b498b96e21296934860897892188c4a136abe253a14d752533c11254` |
+| sigstore-rekor-types | [`da0fb863dd8dca56f2c114f6fdc1df80230c1954`](https://github.com/sigstore/sigstore-rekor-types/tree/da0fb863dd8dca56f2c114f6fdc1df80230c1954) | 14/14 | `325cf0a195f8fe7ca8c116eb8144ee608622065f7f49a8f27527558b67a561a2` |
+| tuf | [`49eb1da48c58cf0cbb0f2e490f7ad39fbd8c1f15`](https://github.com/theupdateframework/python-tuf/tree/49eb1da48c58cf0cbb0f2e490f7ad39fbd8c1f15) | 21/21 | `3fd3a2e707b2f256aca9a1f5bc7cd9ada924df32d23cffa19f802ef387e11190` |
+| typing-extensions | [`f29cd28d8ed7642cafb1d18daf5aa41be6a5c0aa`](https://github.com/python/typing_extensions/tree/f29cd28d8ed7642cafb1d18daf5aa41be6a5c0aa) | 1/1 | `79932990403cf6813c6134e6718c11fb86efc8c3cdefbeb108e9d61a1ff0917d` |
+| typing-inspection | [`ac51ff60a324975c2217a977362f99f28e2d9993`](https://github.com/pydantic/typing-inspection/tree/ac51ff60a324975c2217a977362f99f28e2d9993) | 5/5 | `115f76457c9db55f80a5fd6db66b21b48f62fa7dec0c2fb9e877d38039fa3612` |
+| urllib3 | [`2cb4be9effbdb919d95b20b7142d71826f5d103b`](https://github.com/urllib3/urllib3/tree/2cb4be9effbdb919d95b20b7142d71826f5d103b) | 37/38 | `3246e4708826f0df62d0763a5f0c98c93205d1fc7e8875c8606a2ba07bdea6f7` |
+
+AST scan parsed 1,143 Python members without parse errors. Network, process, dynamic import and credential/environment call candidates were recorded; heuristic classifications include false positives (e.g. built-in id and non-network uses of ssl/urllib). This is not reachability analysis. Sigstore OIDC/signing, TUF fetchers, id ambient credentials/processes, securesystemslib GPG/KMS, DNS, plugin loading and CFFI/native code remain relevant capability boundaries. License text candidates (40 paths, including source false positives) and source matches are recorded in the runs. All nine previously unavailable provenance identities have now been compared on non-native package members; two of these contain native binaries (cffi, pydantic-core), which remain outside source correspondence. rfc3986's abbreviated Apache notice and RFC3161's tsp-asn1 workspace component (no separate license field in SBOM or Cargo manifest, top-level Apache-2.0 text) require obligation review; missing fields do not establish noncompliance. No blanket license clearance.
+
+**Native and advisory findings.** Four ELF64 dynamic tables were parsed without loading libraries. No RPATH/RUNPATH or dynamic libssl/libcrypto/libffi entry was found. This does not rule out static linkage, dynamic loading or hidden dependencies. The cryptography wheel contains CycloneDX SBOMs `4dacfffde867539e38f842d173ba0c2a23cbd31dd38d9c5b05fe2841f25eb37f` (40 Rust components, matching 41 source-lock entries except root) and `ab945da31f1bf46a8207c8293b1d7f088759228ba482bfc5ce36ca72dd56e552` (OpenSSL 4.1.1, corroborated by binary string). Pydantic-core SBOM `5561ce3d6e8d2e07d202908fb0f713bc7e18dc2c141a14560bda955e01098850` lists 101 Rust components, matching 102 source-lock entries except root. RFC3161-client SBOM `4ca6c343717dac10c513020a276e258096cb4e75dddc96ec3900622c830eec4c` lists 45 of 77 source-lock identities; 32 lock-only (including root); no SBOM-only entries. Its source config enables vendored OpenSSL and Cargo.lock includes openssl-src 300.6.0+3.6.2; actual linked version remains unconfirmed. CFFI libffi version remains unresolved. SBOMs are publisher-provided declarations, not authenticated build attestations.
+
+OSV on 29 verifier PyPI identities returned zero affected identities (response SHA-256 `64f1c6b2af1f550b97719da740700287dfd5c632d62b38a32f68c0bd65971062`). A separate OSV batch on 190 distinct public registry identities from the three Rust source locks returned five affected name/version pairs (response SHA-256 `8c82234f7ce9007d5ee3e92edd3a3794be7f808c9c555911d49dd93063e25b73`):
+
+| Candidate | Source lock | Advisory identifiers |
+| --- | --- | --- |
+| anyhow 1.0.102 | rfc3161-client | RUSTSEC-2026-0190 |
+| block-buffer 0.12.0 | rfc3161-client | GHSA-qwgh-2vcv-g2f7 |
+| serde_json 1.0.149 | rfc3161-client | RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659 |
+| serde_json 1.0.151 | pydantic-core | RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659 |
+| url 2.5.8 | pydantic-core | RUSTSEC-2026-0592 |
+
+Pydantic-core's two affected pairs are present in its embedded SBOM; RFC3161's block-buffer is present, whereas anyhow and serde_json 1.0.149 are lock-only. Absence from the SBOM is not proof of absence from the binary. Actual affected-path applicability, upstream mitigations, OpenSSL and libffi advisories and attribution remain open. No execution clearance follows from the green collection jobs.
+
+**Independent bootstrap candidate.** The immutable [root-signing repository revision](https://github.com/sigstore/root-signing/tree/c2f8b701c96d69c30d2da77bf82d361075df1f2d) matches the observed root v16 and both trust target hashes. [Sigstore's bootstrap instructions](https://github.com/sigstore/docs/blob/f889f034e4b70f558ab15c171a04e684583fb2e9/content/en/cosign/system_config/installation.md#L150) describe starting at root v10 because of a backward-incompatible change, and manual verification from the original public ceremony. An independent downstream project [Shipyard](https://github.com/submariner-io/shipyard/blob/c7d87a5c1df0c5a443d88daf51d91aa4858464da/package/Dockerfile.shipyard-dapper-base#L103) pins root v10 SHA-256 `836bff947925edfc23eb9ce17af66fb1e43bb5e2bdd240520985ae52b585eae9`; the fetched historical root matches this published pin. The full root history 1–16 was acquired, with sequential version and signature key-ID presence checks against previous and new root roles (threshold 3 of 5; ECDSA P-256). No signature or key authenticity verification occurred. Historical expired roots are not acceptable final roots.
+
+| Root version | SHA-256 | Previous-role signature IDs present |
+| ---: | --- | ---: |
+| 1 | `cd7549b15e7b4e660a89c950bca1bce262a524a5cf909952b66951b5c8667bc6` | — |
+| 2 | `f5ad897c9414cca99629f400ac3585e41bd8ebb44c5af07fb08dd636a9eced9c` | 5 |
+| 3 | `f612679ba5a4d31421e65068faa035ea363257edcaf22a555b9c49d189a2d4ef` | 3 |
+| 4 | `db9f88395e55e837c6926a5774f1031fd37faccdae828cc0e39304b63bb0378f` | 4 |
+| 5 | `e2a930b2d1d4053dd56e8faf66fd113658545d522e35d222ccf58fea87ccccf4` | 4 |
+| 6 | `62ec47d19857cb6cecf385ad72290c21f7600eea11b98576ea69dcadb1affea5` | 5 |
+| 7 | `c86f493b010dc9656004c86029570b2cf9b1f9ce2c57e2e0ce91fbb008067570` | 4 |
+| 8 | `1c86543d6777efe42d609b4e45f9fa1904c1c412bb5e2d3b64128e8b042fc641` | 4 |
+| 9 | `d9a9799ffe80d937ef4a641e2111a71163712ca6298224dee7d60f57021cd403` | 5 |
+| 10 | `836bff947925edfc23eb9ce17af66fb1e43bb5e2bdd240520985ae52b585eae9` | 5 |
+| 11 | `641adcaddce7b4af7d7ce81d8b58fa5dc871f13af48097dbf543597677702587` | 5 |
+| 12 | `5fe1e509a47277183a004745942c0a116379297da9f1cca529774320f1a5dfab` | 5 |
+| 13 | `39277f1fbd482f84d924b6cb77748f62ab0f031b3b5b9b29e681dae056c32250` | 5 |
+| 14 | `c8c41ec13f06ccabf5b48541ee2550098b4c7b5349e1d180390c29a7d5c2642c` | 5 |
+| 15 | `73747011d0857ada15479a16c4cae0f3ed03aac698b523b97e1de314ac9d9ca8` | 5 |
+| 16 | `27aea7e372aa7864065174f0661784fcf8b0e28b1dbfebeada31a0f1fb19167f` | 5 |
+
+The independent downstream hash is corroboration, not an operator-approved trust anchor or proof of the original ceremony. A future approved verification must establish trust in the initial pin independently, verify both old/new signature thresholds and canonical serialization for sequential root rotation, enforce final expiry/rollback and timestamp/snapshot/targets signature/hash links, then freeze authenticated trust bytes for isolated offline use. Do not use the unreviewed candidate's own embedded root as its sole bootstrap. No TUF or provenance signatures have been validated.
+
+The requested deeper static review has produced useful evidence and new blockers, but the recursive verifier investigation should be reassessed for proportionality before further expansion. No change to the accepted governance or D01/D08 requirements, no waiver, and no new gate closure is implied. The temporary workflow and inputs are removed from the proposed integration tree. Full raw payloads are not retained; exact run revisions, digests and structured summaries above are the durable evidence. Product and verifier execution remain subject to the existing approvals.
+
 [^uv]: [uv tool environments](https://docs.astral.sh/uv/concepts/tools/).
 [^uvcli]: [uv command reference](https://docs.astral.sh/uv/reference/cli/).
 [^sdk]: [MCP SDK v2 tool distribution](https://py.sdk.modelcontextprotocol.io/v2/get-started/real-host/).
