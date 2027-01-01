@@ -1,0 +1,180 @@
+name: Spike evidence
+run-name: Spike · T02 · final engineering metadata delta
+on:
+  push:
+    branches:
+      - chore/spike-t03-linux-packaging
+permissions: {}
+jobs:
+  static-evidence:
+    name: T02 / public metadata only
+    runs-on: ubuntu-26.04
+    timeout-minutes: 8
+    steps:
+      - name: Compare release listings without artifact downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          printf 'tested_revision=%s\n' "$GITHUB_SHA"
+          scratch="$(mktemp -d)"
+          trap 'rm -rf -- "$scratch"' EXIT
+          mkdir "$scratch/home"
+          cat > "$scratch/metadata.py" <<'PY'
+          """Bounded release-listing comparison; no candidate artifact retrieval or execution."""
+          import datetime
+          import hashlib
+          import importlib
+          import json
+          import platform
+          import re
+          import ssl
+          import sys
+          import urllib.parse
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+          
+          TARGET = {
+              "ast-serialize": "0.13.1", "cffi": "2.1.1",
+              "charset-normalizer": "3.5.3", "coverage": "7.18.1",
+              "cryptography": "51.0.1", "greenlet": "3.5.6", "librt": "0.17.0",
+              "markupsafe": "3.0.4", "msgpack": "1.2.4", "mypy": "2.5.0",
+              "playwright": "1.66.1", "pydantic-core": "2.50.5",
+              "rpds-py": "2026.12.2", "ruff": "0.17.8", "tomli": "2.5.0",
+          }
+          PRIOR = {"ast-serialize":["ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","9f99786e0d62082a5b121b3437f3167562133711df22128de1e9886f57f0b226",1313260],"cryptography":["cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl","17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54",4922676],"playwright":["playwright-1.66.1-py3-none-manylinux1_x86_64.whl","e7914239af3b60589b8f6c19ee6fb04a9d65ee094d1be30e7e839f5e71440aa7",54767847],"ruff":["ruff-0.17.8-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl","c7bd5ecaa7d7546b337e0219be60a935b1bb9ef390fa337c7879b691bc022824",10681754]}
+          REQUIREMENTS = {"ast-serialize":"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b","cffi":"da81ea460afeb2fb4f2c42f8be545afef7c2095311d65cdfdf1bfef35595d2d5","charset-normalizer":"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b","coverage":"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b","cryptography":"59b42abccfe029f24d8ac92721d658989668616ddd4fc3b1ffbb373aa008a2a7","greenlet":"6aadce5678de206baa11722d036f52d4dbf0e048c1255bea7ee7926e1c8fc1f5","librt":"497ccf78f364af9bb99996842a0eb0b209bad26be6eff3bb1e8fa78943eedc54","markupsafe":"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b","msgpack":"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b","mypy":"13c5e6fd9ea73ef813e785cca30f221f7cd5fa00e2aa87c706975b250c71c323","playwright":"d7a598243b6ebf60b053ce6eb8b72054f11915e2a141dcff68695aeb37e0fe5a","pydantic-core":"a3be53d8407a9fd0979d5a091385bd1d64d631a10bbf1d98fe6f699919d12900","rpds-py":"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b","ruff":"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b","tomli":"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"}
+          def require(ok, reason):
+              if not ok:
+                  raise RuntimeError(reason)
+          
+          def sha(b):
+              return hashlib.sha256(b).hexdigest()
+          
+          def emit(value):
+              print("evidence " + json.dumps(value, sort_keys=True, ensure_ascii=True), flush=True)
+          
+          def pairs(items):
+              result = {}
+              for key, value in items:
+                  require(key not in result, "duplicate JSON key")
+                  result[key] = value
+              return result
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          
+          def listing(name, version):
+              require(TARGET.get(name) == version, "unapproved identity")
+              url = "https://pypi.org/pypi/" + name + "/" + version + "/json"
+              opener = urllib.request.build_opener(
+                  urllib.request.ProxyHandler({}), NoRedirect(),
+                  urllib.request.HTTPSHandler(context=ssl.create_default_context()),
+              )
+              with opener.open(urllib.request.Request(url, headers={
+                  "User-Agent": "bounded-packaging-evidence/1", "Accept-Encoding": "identity",
+              }), timeout=20) as res:
+                  require(res.status == 200 and res.geturl() == url, "unexpected response")
+                  require(res.headers.get("Content-Encoding", "identity") == "identity", "encoding")
+                  raw = res.read(4_000_001)
+                  require(len(raw) <= 4_000_000, "listing bound")
+              return json.loads(raw, object_pairs_hook=pairs), sha(raw)
+          
+          def main():
+              require(sys.flags.isolated and sys.flags.no_site, "python flags")
+              require(platform.system() == "Linux" and platform.machine() == "x86_64"
+                      and sys.version_info[:3] == (3, 14, 4), "unreviewed runner tuple")
+              directory = Path("/usr/lib/python3/dist-packages")
+              require((directory / "packaging/__init__.py").is_file(), "system parser unavailable")
+              sys.path.append(str(directory))
+              mods = {n: importlib.import_module(n) for n in (
+                  "packaging", "packaging.tags", "packaging.utils", "packaging.version",
+                  "packaging.specifiers", "packaging.requirements")}
+              for m in mods.values():
+                  require(Path(m.__file__).resolve().is_relative_to(directory.resolve()), "parser origin")
+              tags, utils, version, spec = (mods["packaging."+n] for n in ("tags","utils","version","specifiers"))
+              ranks = {tag: i for i, tag in enumerate(tags.sys_tags())}
+              emit({"kind":"runner", "python":platform.python_version(), "arch":platform.machine(),
+                    "libc":platform.libc_ver(), "python_sha256":sha(Path(sys.executable).resolve().read_bytes()),
+                    "parser_version":mods["packaging"].__version__,
+                    "parser_sha256":{n:sha(Path(m.__file__).read_bytes()) for n,m in mods.items()},
+                    "at":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                    "scope":"15 exact public release JSON listings only; no wheel bytes"})
+              require(not (utils.parse_wheel_filename("sample-1.0-cp314-cp314-macosx_11_0_arm64.whl")[3] & ranks.keys()), "foreign tag accepted")
+              require(bool(utils.parse_wheel_filename("sample-1.0-py3-none-any.whl")[3] & ranks.keys()), "universal tag rejected")
+              for name, ver in TARGET.items():
+                  doc, digest = listing(name, ver)
+                  info = doc["info"]
+                  require(sha(json.dumps(info.get("requires_dist"),sort_keys=True).encode()) == REQUIREMENTS[name], "release requirement metadata drift")
+                  require(utils.canonicalize_name(info["name"]) == name and version.Version(info["version"]) == version.Version(ver), "release identity")
+                  candidates = []
+                  for f in doc["urls"]:
+                      if f["packagetype"] != "bdist_wheel" or f.get("yanked", False):
+                          continue
+                      fn = f["filename"]
+                      wn, wv, _, wt = utils.parse_wheel_filename(fn)
+                      require(wn == name and wv == version.Version(ver), "wheel identity")
+                      supported = wt & ranks.keys()
+                      rp = f.get("requires_python") or info.get("requires_python")
+                      if not supported or (rp and not spec.SpecifierSet(rp).contains(platform.python_version())):
+                          continue
+                      require(re.fullmatch(r"[a-zA-Z0-9_.-]+[.]whl", fn) and re.fullmatch(r"[0-9a-f]{64}", f["digests"]["sha256"]) and isinstance(f["size"], int) and f["size"] > 0, "file metadata")
+                      require(urllib.parse.urlsplit(f["url"]).scheme == "https" and urllib.parse.urlsplit(f["url"]).netloc == "files.pythonhosted.org", "artifact origin")
+                      candidates.append((min(ranks[t] for t in supported), fn, f["digests"]["sha256"], f["size"], rp))
+                  require(bool(candidates), "no compatible listed wheel: "+name)
+                  candidates.sort()
+                  chosen = candidates[0]
+                  if name in PRIOR:
+                      exact = [c for c in candidates if c[1:4] == tuple(PRIOR[name])]
+                      require(len(exact) == 1, "prior Linux receipt changed: "+name)
+                      chosen = exact[0]
+                  emit({"kind":"wheel_candidate", "name":name, "version":ver, "filename":chosen[1],
+                        "sha256":chosen[2], "bytes":chosen[3], "requires_python":chosen[4],
+                        "release_json_sha256":digest, "compatible_count":len(candidates),
+                        "prior_static_receipt":name in PRIOR, "wheel_bytes_fetched":False,
+                        "release_license_expression":info.get("license_expression"),
+                        "release_requirements_sha256":sha(json.dumps(info.get("requires_dist"),sort_keys=True).encode()),
+                        "release_vulnerability_count":len(doc.get("vulnerabilities", []))})
+              tools_metadata()
+              emit({"kind":"summary", "listings":len(TARGET), "prior_static_receipts":len(PRIOR),
+                    "new_candidate_files":len(TARGET)-len(PRIOR), "new_wheel_downloads":0,
+                    "gate_closed":False})
+          
+          def tools_metadata():
+              # Public release metadata only. No asset URL is opened.
+              for repo, selector, pattern in (
+                  ("astral-sh/uv", "tags/0.14.0", r"uv-x86_64-unknown-linux-gnu\.tar\.gz"),
+                  ("gitleaks/gitleaks", "latest", r"gitleaks_[0-9.]+_linux_x64\.tar\.gz"),
+                  ("rhysd/actionlint", "latest", r"actionlint_[0-9.]+_linux_amd64\.tar\.gz"),
+                  ("zizmorcore/zizmor", "latest", r"zizmor-x86_64-unknown-linux-gnu\.tar\.gz"),
+              ):
+                  url = "https://api.github.com/repos/" + repo + "/releases/" + selector
+                  opener = urllib.request.build_opener(
+                      urllib.request.ProxyHandler({}), NoRedirect(),
+                      urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+                  try:
+                      with opener.open(urllib.request.Request(url, headers={
+                          "User-Agent":"bounded-packaging-evidence/1",
+                          "Accept":"application/vnd.github+json",
+                          "Accept-Encoding":"identity"}), timeout=20) as res:
+                          require(res.status == 200 and res.geturl() == url, "release response")
+                          raw = res.read(4_000_001)
+                      require(len(raw)<=4_000_000, "release metadata bound")
+                      release=json.loads(raw, object_pairs_hook=pairs)
+                      require(not release["draft"] and not release["prerelease"], "not stable")
+                      assets=[a for a in release["assets"] if re.fullmatch(pattern, a["name"])]
+                      emit({"kind":"tool_listing","repo":repo,"tag":release["tag_name"],
+                            "published_at":release["published_at"],"release_id":release["id"],
+                            "release_json_sha256":sha(raw),
+                            "assets":[{"filename":a["name"],"bytes":a["size"],"digest":a.get("digest"),"id":a["id"]} for a in assets],
+                            "matching_assets":len(assets),"asset_bytes_fetched":False,
+                            "other_linux_names":[a["name"] for a in release["assets"] if "linux" in a["name"].lower()][:30] if not assets else []})
+                  except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+                      emit({"kind":"tool_listing_unavailable","repo":repo,"reason":type(exc).__name__,"code":getattr(exc,"code",None)})
+          
+          if __name__ == "__main__":
+              main()
+          PY
+          env -i PATH=/usr/bin:/bin HOME="$scratch/home" TMPDIR="$scratch" LC_ALL=C.UTF-8 /usr/bin/python3 -I -S "$scratch/metadata.py"
