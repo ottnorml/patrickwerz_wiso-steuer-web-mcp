@@ -723,6 +723,40 @@ The actual build boundary used the same no-new-privs and unprivileged bubblewrap
 
 Independent review of structured job receipts reconciled all six filename/hash/size entries against the original manifest, exact output hash, member count and comparison, probe records and stage order. This extends the candidate wheel build and bounded isolation evidence across two Linux interpreter environments. It is not universal confinement, actual installed CLI/MCP/browser compatibility, a retained CI wheelhouse or a released artifact; scratch outputs were removed and no artifact upload performed. No runtime import, browser, WISO, credential/state access, sdist, uv lock/sync, consumer install or regression suite. The temporary workflow is removed from the proposed integration tree. The T02 resolution gate and applicable T03 foundation remain open: reconcile the intended actual engineering runtime graph and material outstanding findings, review/pin actual uv and mandatory scanner inputs and create/verify the lock and consumer/build constraints; require the applicable scoped execution authorization and demonstrated confinement before runtime/engineering code execution. No new standalone verifier or recursive review needed for this successful build.
 
+
+#### Final engineering-platform metadata delta — 2027-01-01
+
+[Run 53141800366, job 164561053179](https://github.com/ottnorml/patrickwerz_wiso-steuer-web-mcp/actions/runs/53141800366/job/164561053179), exact workflow revision `650747c2a132027516c8d829764d16289203d68a`, workflow blob `641c0cddef6c8ff7dc2f0c868aa86e93c34bef23`, succeeded on Ubuntu 26.04 x86_64, CPython 3.14.4 (same executable SHA-256 as the successful candidate build), glibc 2.43, pre-existing system packaging 26.0 (parser digests in log). At `2027-01-01T12:59:17.383545+00:00`, query only 15 exact previously reviewed public PyPI release listings, with no redirects/proxies, bounded JSON, duplicate-key rejection and actual runner tag/Requires-Python checks. No checkout, token permissions empty, no candidate bytes downloaded or candidate tools run. All 15 release Requires-Dist metadata digests match the preceding Linux 3.12.3 listing records. All 15 release vulnerability arrays empty at observation time, not an installed/native or complete advisory audit.
+
+Retain four exact Linux files (ast-serialize, cryptography, Playwright, Ruff; all filename/length/hash and supported tags confirmed). Together with the 67 previously reviewed universal files this yields 71 reusable static receipts. The 11 replacement file candidates below preserve all release identities and use normal CPython 3.14 x86_64 wheels, not free-threaded or foreign platform files. The actual file bytes and METADATA remain unverified. No new resolution or version change.
+
+| Replacement wheel | Bytes | Published SHA-256 |
+| --- | ---: | --- |
+| `cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 221525 | `b0431303acaea1089ad4b3e9ce4e6518193def1118d4073ca848635ee4ea2e96` |
+| `charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl` | 257076 | `ee9de080e8d6221bbe4ba2667367b1cee0f47a53f60ffc5e431b698cd2f2b214` |
+| `coverage-7.18.1-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl` | 266651 | `163e0836e1f2539060f78aea4053597990cefb2a86ce98eb800704de3f7be80a` |
+| `greenlet-3.5.6-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl` | 670773 | `9a09d59bef1db94f384b5bcc2d523694d338f3df6b757aeeaf7baca5d0c0be88` |
+| `librt-0.17.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl` | 613660 | `de7dd4d3ec15cf15299cd30839773f58d6dc109a057cb2c797bb11fba478721b` |
+| `markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl` | 23049 | `a8e9f292fcda89b324f2f5c91d13f1424a153e40fc2756f38ee23b15835ff300` |
+| `msgpack-1.2.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl` | 465078 | `5d65b791ce4283e02b6267742ad540899155e1b32887b9cbdda47f38f5a076b5` |
+| `mypy-2.5.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl` | 15266867 | `605d38296399a280a6cd59a9adcaa5d07559895b165b097ba38a5aa2dc9ea1ca` |
+| `pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 2269323 | `88b543705849d0c59343f97c38296dbf59eb7b3c9565bd4fe1ed638ba38da5ed` |
+| `rpds_py-2026.12.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 371393 | `94f02e36e78c3da7d0b2121d5ceb98602c459f3ff73da535482ebf8d1579b60b` |
+| `tomli-2.5.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl` | 283228 | `7ac2027d37c3afbdf4bdd377f2676f6f1d2122a5be1f1137b49dced590b37e75` |
+
+Total 20708623 bytes. Listing metadata and digest receipts are available at the run revision. These eleven exact identities, not arbitrary package upgrades or source builds, bound any separately proposed delta acquisition.
+
+Select standalone tool candidates from official GitHub release metadata: retain uv 0.14.0 from the observed macOS resolution, and the stable published releases for the three required scanners at observation time. No archive bytes acquired, no commands run, no release authentication, archive/native/license or advisory clearance inferred. GitHub API release-asset SHA-256 is a published digest, not a local verification.
+
+| Tool / tag | Exact Linux release asset | Bytes | Published SHA-256 |
+| --- | --- | ---: | --- |
+| [astral-sh/uv 0.14.0](https://github.com/astral-sh/uv/releases/tag/0.14.0) | `uv-x86_64-unknown-linux-gnu.tar.gz` | 17300110 | `5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9` |
+| [gitleaks/gitleaks v8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) | `gitleaks_8.30.1_linux_x64.tar.gz` | 8230402 | `551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb` |
+| [rhysd/actionlint v1.7.12](https://github.com/rhysd/actionlint/releases/tag/v1.7.12) | `actionlint_1.7.12_linux_amd64.tar.gz` | 2353908 | `8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8` |
+| [zizmorcore/zizmor v1.34.0](https://github.com/zizmorcore/zizmor/releases/tag/v1.34.0) | `zizmor-x86_64-unknown-linux-gnu.tar.gz` | 10230636 | `00033f081cb32597a3b65c1eb127d463fa2ea3a568ff3f0c0a0b7eeb4c0fed50` |
+
+Four archive candidates total 38115056 bytes. These are proposals for the required D08 tools, not approved pins for execution. Existing Python tool versions remain the reviewed engineering inventory. Reuse the successful candidate build and synthetic isolation; do not repeat unrelated investigation. Next obtain narrowly scoped acquisition approval for these exact delta files and tool archives, review their actual contents and applicable material findings (including the previously identified native and notice issues), then separately approve only the necessary reviewed resolution/locked provisioning and synthetic checks. Reacquire previously inspected files only as required for actual provisioning, with exact hashes and separate bounded approval; no assumption that CI retained a wheelhouse. Use official release sources, no browser or optional verifier, no new versions unless an actual blocker warrants review. Actual lock, constraints, installed inventories, applicable regular checks and T02/T03 gates remain open. No live access or product execution authorized. Temporary metadata workflow removed.
+
 [^uv]: [uv tool environments](https://docs.astral.sh/uv/concepts/tools/).
 [^uvcli]: [uv command reference](https://docs.astral.sh/uv/reference/cli/).
 [^sdk]: [MCP SDK v2 tool distribution](https://py.sdk.modelcontextprotocol.io/v2/get-started/real-host/).
